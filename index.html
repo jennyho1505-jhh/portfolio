@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jenny Ho — Research Portfolio: Protein Engineering &amp; Protein Biochemistry</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f5f1;
+    --surface-1:#ffffff;
+    --surface-2:#fbfaf8;
+    --ink:#161513;
+    --ink-2:#5c5a55;
+    --ink-3:#8b8880;
+    --rule:#e3dfd8;
+    --rule-strong:#c9c4ba;
+    --accent:#1b64be;
+    --accent-soft:#eaf1fb;
+    --series-1:#257de0;
+    --series-2:#f47230;
+    --good:#0aac23;
+    --warn:#b46a06;
+    --grid:#e7e7e7;
+    --baseline:#c2c2c2;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --maxw:1080px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      --paper:#0d0d0c;
+      --surface-1:#191919;
+      --surface-2:#141413;
+      --ink:#efefef;
+      --ink-2:#a8a5a0;
+      --ink-3:#7d7a75;
+      --rule:#2c2b29;
+      --rule-strong:#413f3c;
+      --accent:#6aabf1;
+      --accent-soft:#17243a;
+      --series-1:#338ced;
+      --series-2:#e76624;
+      --good:#0aac23;
+      --warn:#fbb315;
+      --grid:#303030;
+      --baseline:#474747;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  @media (max-width:640px){.wrap{padding:0 18px}}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule);
+  }
+  .topbar-in{max-width:var(--maxw);margin:0 auto;padding:10px 28px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+  .brandmark{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+  .navlinks{display:flex;gap:4px;flex-wrap:wrap;overflow-x:auto}
+  .navlinks a{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-decoration:none;
+    color:var(--ink-2);padding:5px 9px;border-radius:5px;white-space:nowrap;
+  }
+  .navlinks a:hover{background:var(--accent-soft);color:var(--accent)}
+  @media (max-width:760px){.brandmark{display:none}.topbar-in{padding:8px 18px}}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:64px 0 48px;border-bottom:1px solid var(--rule)}
+  .eyebrow{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 20px;
+  }
+  h1{
+    font-size:clamp(2.1rem,5.2vw,3.5rem);line-height:1.07;letter-spacing:-.025em;
+    font-weight:700;margin:0 0 20px;max-width:21ch;
+  }
+  .standfirst{font-size:clamp(1.02rem,2.1vw,1.2rem);color:var(--ink-2);max-width:62ch;margin:0 0 32px}
+  .idblock{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));
+    gap:0;border-top:1px solid var(--rule);
+  }
+  .idblock div{padding:14px 22px;border-right:1px solid var(--rule)}
+  .idblock div:first-child{padding-left:0}
+  .idblock div:last-child{border-right:none}
+  .idblock dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 4px}
+  .idblock dd{margin:0;font-size:14.5px;font-weight:500}
+  @media (max-width:640px){
+    header.hero{padding:40px 0 32px}
+    .idblock div{border-right:none;padding:10px 0;margin-right:0;width:100%;border-bottom:1px solid var(--rule)}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0;border-bottom:1px solid var(--rule)}
+  section:last-of-type{border-bottom:none}
+  .sectnum{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--ink-3);display:block;margin-bottom:10px}
+  h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:0 0 14px;max-width:28ch}
+  h3{font-size:1.02rem;font-weight:600;margin:32px 0 10px;letter-spacing:-.01em}
+  .lede{font-size:1.06rem;color:var(--ink-2);max-width:68ch;margin:0 0 8px}
+  p{max-width:70ch}
+  a{color:var(--accent)}
+
+  /* ---------- stat row ---------- */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin:8px 0 0}
+  .stat{background:var(--surface-1);padding:20px 18px}
+  .stat .v{font-size:1.75rem;font-weight:700;letter-spacing:-.03em;line-height:1.1;display:block}
+  .stat .v sup{font-size:.58em;font-weight:600}
+  .stat .u{font-family:var(--mono);font-size:11px;color:var(--ink-3);display:block;margin-top:2px}
+  .stat .l{font-size:13px;color:var(--ink-2);margin-top:9px;display:block;line-height:1.4}
+
+  /* ---------- experience rows ---------- */
+  .poslist{margin-top:26px;border-top:1px solid var(--rule)}
+  .pos{display:grid;grid-template-columns:152px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--rule)}
+  .pos .when{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);padding-top:4px;line-height:1.7}
+  .pos .when b{display:block;color:var(--accent);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;margin-bottom:5px}
+  .pos h3{margin:0 0 3px;font-size:1.12rem;font-weight:700;letter-spacing:-.015em}
+  .pos .where{font-size:13.5px;color:var(--ink-3);margin:0 0 11px;font-family:var(--mono)}
+  .pos p.sum{margin:0 0 12px;font-size:14.6px;color:var(--ink-2)}
+  .pos ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .pos ul li{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--rule);border-radius:4px;padding:3px 8px}
+  .pos a.jump{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;display:inline-block;margin-top:13px}
+  .pos a.jump:hover{text-decoration:underline}
+  @media (max-width:640px){.pos{grid-template-columns:1fr;gap:12px}}
+
+  /* ---------- cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));gap:16px;margin-top:24px}
+  .card{background:var(--surface-1);border:1px solid var(--rule);border-radius:9px;padding:20px}
+  .card h4{margin:0 0 8px;font-size:14.5px;font-weight:600;letter-spacing:-.005em}
+  .card p{margin:0;font-size:14px;color:var(--ink-2);max-width:none}
+  .cardtag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:9px}
+
+  /* ---------- sequence / mono bits ---------- */
+  code,.seq{font-family:var(--mono);font-size:13px}
+  .seq{background:var(--surface-2);border:1px solid var(--rule);border-radius:5px;padding:2px 7px;white-space:nowrap;display:inline-block}
+  .seq b{color:var(--accent);font-weight:600}
+
+  /* ---------- construct diagram ---------- */
+  .figure{margin:28px 0 0;background:var(--surface-1);border:1px solid var(--rule);border-radius:9px;padding:22px}
+  .figure figcaption{font-size:13px;color:var(--ink-2);margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);max-width:78ch}
+  .figure figcaption b{color:var(--ink);font-weight:600}
+  .scroller{overflow-x:auto;padding-bottom:4px}
+  .scroller svg{display:block}
+  .chartsvg{width:100%;height:auto;min-width:600px}
+  #svg-expr{min-width:760px}
+
+  /* ---------- cv ---------- */
+  .cvcontact{font-family:var(--mono);font-size:13px;color:var(--ink-2);margin:20px 0 0}
+  .cvcontact a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .cv{margin-top:14px;border-top:1px solid var(--rule)}
+  .cvrow{display:grid;grid-template-columns:150px 1fr;gap:26px;padding:20px 0;border-bottom:1px solid var(--rule)}
+  .cvrow .cvwhen{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);padding-top:3px;letter-spacing:.04em}
+  .cvrow h4{margin:0 0 3px;font-size:15.2px;font-weight:600;letter-spacing:-.01em}
+  .cvrow h4 span{font-weight:400;color:var(--ink-2)}
+  .cvrow .cvsub{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:0 0 9px}
+  .cvrow .cvsub a{color:var(--accent);text-decoration:none}
+  .cvrow .cvsub a:hover{text-decoration:underline}
+  .cvrow ul{margin:0;padding:0 0 0 17px}
+  .cvrow li{font-size:14.2px;color:var(--ink-2);margin-bottom:6px;line-height:1.55}
+  .cvrow li:last-child{margin-bottom:0}
+  @media (max-width:760px){.cvrow{grid-template-columns:1fr;gap:10px}}
+
+  .grouphead{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;font-weight:500}
+  .poslist{margin-top:14px}
+
+  /* ---------- brief blocks ---------- */
+  .brief{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:30px 0;border-top:1px solid var(--rule)}
+  .brief:first-of-type{margin-top:26px}
+  .brief .brieftag{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);padding-top:5px;line-height:1.7}
+  .brief .brieftag b{display:block;color:var(--accent);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;margin-bottom:5px}
+  .brief h3{margin:0 0 10px;font-size:1.12rem;font-weight:700;letter-spacing:-.015em}
+  .brief p{font-size:14.6px;color:var(--ink-2);margin:0 0 11px;max-width:72ch}
+  .brief p b{color:var(--ink);font-weight:600}
+  .brief p.under{font-size:13.4px;color:var(--ink-3);border-left:2px solid var(--accent);padding-left:12px;margin-bottom:14px}
+  .brief p.under b{color:var(--ink-2)}
+  .brief p.under a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .brief p.under a:hover{border-bottom-color:var(--accent)}
+  .brief .evidence{margin-top:18px}
+  @media (max-width:760px){.brief{grid-template-columns:1fr;gap:12px}}
+
+  /* ---------- evidence viewer ---------- */
+  .evthumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:11px}
+  .evthumb{display:block;border:1px solid var(--rule);border-radius:7px;overflow:hidden;background:var(--surface-1);cursor:zoom-in;padding:0;width:132px;flex:none;text-align:left}
+  .evthumb img{display:block;width:100%;height:84px;object-fit:cover;object-position:top;background:#f0eeea}
+  .evthumb span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;color:var(--ink-3);padding:6px 7px;text-align:left;line-height:1.35}
+  .evthumb span b{display:block;font-family:var(--sans);font-size:11px;font-weight:600;color:var(--ink);margin-bottom:3px;line-height:1.3}
+  .evthumb:hover{border-color:var(--accent)}
+  .evthumb:hover span{color:var(--accent)}
+  #lb{position:fixed;inset:0;z-index:100;background:rgba(8,8,8,.92);display:none;align-items:center;justify-content:center;padding:28px}
+  #lb.open{display:flex}
+  #lb img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain;border-radius:4px;background:#fff}
+  #lb .lbbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:16px}
+  #lb .lbcap{font-family:var(--mono);font-size:12px;color:#d8d8d8;line-height:1.5}
+  #lb button{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:6px;padding:8px 13px;cursor:pointer;flex:none}
+  #lb button:hover{background:rgba(255,255,255,.22)}
+  #lb button[disabled]{opacity:.3;cursor:default}
+  #lb .lbnav{display:flex;align-items:center;gap:8px;flex:none}
+  #lb .lbcount{font-family:var(--mono);font-size:12px;color:#d8d8d8;min-width:56px;text-align:center}
+  @media (max-width:640px){#lb .lbcap{font-size:10.5px}#lb{padding:14px}#lb img{max-height:calc(100vh - 120px)}}
+
+  /* ---------- evidence ---------- */
+  .evidence{margin:26px 0 0;border:1px solid var(--rule);border-radius:9px;background:var(--surface-2);padding:16px 18px}
+  .evidence .evlabel{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:11px}
+  .evidence ul{margin:0;padding:0;list-style:none}
+  .evidence li{font-size:13.6px;color:var(--ink-2);padding:8px 0;border-top:1px solid var(--rule);line-height:1.55}
+  .evidence li:first-child{border-top:none;padding-top:0}
+  .evidence li:last-child{padding-bottom:0}
+  .evidence li b{color:var(--ink);font-weight:600}
+  .evidence li a{overflow-wrap:anywhere;word-break:break-word}
+  .clinks a{overflow-wrap:anywhere}
+  .evidence li .kind{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--rule);border-radius:4px;padding:2px 6px;margin-right:9px;white-space:nowrap}
+
+  /* ---------- micrograph gallery ---------- */
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:16px;margin-top:24px}
+  .shots .shot{margin:0;background:var(--surface-1);border:1px solid var(--rule);border-radius:9px;overflow:hidden}
+  .shots .shot img{display:block;width:100%;height:auto;background:#0b0b0b}
+  .shots .shot figcaption{font-size:12.6px;color:var(--ink-2);padding:12px 14px;line-height:1.5}
+  .shots .shot figcaption b{color:var(--accent);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:5px}
+
+  /* ---------- pipeline ---------- */
+  .pipe{margin-top:28px;border-top:1px solid var(--rule)}
+  .step{
+    display:grid;grid-template-columns:52px 1fr 220px;gap:22px;
+    padding:20px 0;border-bottom:1px solid var(--rule);align-items:start;
+  }
+  .step .n{font-family:var(--mono);font-size:12px;color:var(--ink-3);padding-top:3px;letter-spacing:.06em}
+  .step .b h4{margin:0 0 5px;font-size:15.5px;font-weight:600}
+  .step .b p{margin:0;font-size:14.2px;color:var(--ink-2)}
+  .step .p{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);line-height:1.75;background:var(--surface-2);border:1px solid var(--rule);border-radius:7px;padding:11px 13px}
+  .step .p span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .step .p em{color:var(--ink-3);font-style:normal}
+  @media (max-width:820px){
+    .step{grid-template-columns:38px 1fr;gap:14px}
+    .step .p{grid-column:2;margin-top:10px}
+  }
+
+  /* ---------- tables ---------- */
+  .tablewrap{overflow-x:auto;margin-top:24px;border:1px solid var(--rule);border-radius:9px;background:var(--surface-1)}
+  table{border-collapse:collapse;width:100%;font-size:13.8px;min-width:520px}
+  caption{text-align:left;padding:16px 18px 0;font-size:13px;color:var(--ink-2)}
+  th,td{padding:11px 16px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+  thead th{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-3);font-weight:500;background:var(--surface-2);white-space:nowrap;
+  }
+  tbody tr:last-child td{border-bottom:none}
+  td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pill{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:2.5px 7px;border-radius:4px;white-space:nowrap;display:inline-block}
+  .pill.ok{background:color-mix(in srgb,var(--good) 14%,transparent);color:color-mix(in srgb,var(--good) 78%,var(--ink))}
+  .pill.flag{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+
+  /* ---------- charts ---------- */
+  .chartcard{background:var(--surface-1);border:1px solid var(--rule);border-radius:9px;padding:22px;margin-top:28px}
+  .charthead{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+  .charthead h4{margin:0;font-size:15.5px;font-weight:600}
+  .charthead p{margin:5px 0 0;font-size:13px;color:var(--ink-2);max-width:62ch}
+  .legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:14px 0 6px}
+  .legend span{display:flex;gap:7px;align-items:center;font-size:12.5px;color:var(--ink-2)}
+  .swatch{width:11px;height:11px;border-radius:3px;flex:none}
+  .chartfoot{font-size:12.5px;color:var(--ink-3);margin:14px 0 0;padding-top:13px;border-top:1px solid var(--rule);max-width:78ch}
+  .bar{transition:opacity .12s}
+  .chartsvg:hover .bar{opacity:.42}
+  .chartsvg .bar:hover,.chartsvg .barg:hover .bar{opacity:1}
+  .hit{fill:transparent;cursor:default}
+  .tt{
+    position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-112%);
+    background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11.5px;
+    padding:7px 10px;border-radius:6px;white-space:nowrap;transition:opacity .1s;z-index:5;line-height:1.55;
+  }
+  .ttholder{position:relative}
+  .axlabel{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;fill:var(--ink-3)}
+  .tick{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+  .vlab{font-family:var(--mono);font-size:10.5px;fill:var(--ink-2);font-weight:500}
+  .toggle{display:inline-flex;border:1px solid var(--rule);border-radius:7px;overflow:hidden;margin-top:14px}
+  .toggle button{
+    font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+    background:var(--surface-1);color:var(--ink-2);border:none;padding:7px 13px;cursor:pointer;
+  }
+  .toggle button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+  .toggle button+button{border-left:1px solid var(--rule)}
+  [hidden]{display:none !important}
+
+  /* ---------- skills ---------- */
+  .skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;margin-top:26px}
+  .skillcol{background:var(--surface-1);border:1px solid var(--rule);border-radius:9px;padding:20px}
+  .skillcol h4{margin:0 0 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .skillcol ul{margin:0;padding:0;list-style:none}
+  .skillcol li{font-size:14px;padding:6px 0;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+  .skillcol li:last-child{border-bottom:none}
+  .skillcol li b{color:var(--ink);font-weight:600}
+
+  /* ---------- callout ---------- */
+  .callout{border-left:2px solid var(--accent);background:var(--surface-2);padding:16px 20px;border-radius:0 8px 8px 0;margin:24px 0 0}
+  .callout p{margin:0;font-size:14.2px;color:var(--ink-2)}
+  .callout p+p{margin-top:9px}
+  .callout strong{color:var(--ink)}
+
+  /* ---------- refs ---------- */
+  ol.refs{padding-left:0;list-style:none;counter-reset:r;margin:22px 0 0;columns:2;column-gap:34px}
+  ol.refs li{counter-increment:r;font-size:12.8px;color:var(--ink-2);padding-left:26px;position:relative;margin-bottom:12px;break-inside:avoid;line-height:1.5}
+  ol.refs li::before{content:"[" counter(r) "]";position:absolute;left:0;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+  @media (max-width:720px){ol.refs{columns:1}}
+
+  footer{padding:44px 0 64px;border-top:1px solid var(--rule)}
+  .contact{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-end}
+  .clabel{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:7px}
+  .cname{font-size:1.3rem;font-weight:700;letter-spacing:-.02em;margin:0;color:var(--ink)}
+  .clinks{display:flex;flex-wrap:wrap;gap:10px 22px}
+  .clinks a{font-family:var(--mono);font-size:13px;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
+  .clinks a:hover{border-bottom-color:var(--accent)}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-in">
+    <span class="brandmark">Jenny Ho · Research Portfolio</span>
+    <div class="navlinks">
+      <a href="#experience">Experience</a>
+      <a href="#drumlin">Work</a>
+      <a href="#brief">Davey</a>
+      <a href="#ewart">Ewart</a>
+      <a href="#aldolase">Aldolase</a>
+      <a href="#additional">Additional</a>
+      <a href="#skills">Techniques</a>
+      <a href="#credentials">R&eacute;sum&eacute;</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Regulated laboratory operations · Protein biochemistry · Molecular biology</p>
+    <h1>Regulated plasma operations, built on four labs of protein and nucleic acid work</h1>
+    <p class="standfirst">Two roles in regulated healthcare environments &mdash; processing and documenting human plasma for the in vitro diagnostics supply chain under an ISO 9001 quality management system, then coordinating clinical records in an ophthalmology clinic. Behind that, four university laboratory projects spanning the width of the protein pipeline &mdash; building the DNA constructs that control expression, purifying the proteins, and measuring what makes an enzyme stop working.</p>
+    <dl class="idblock">
+      <div><dt>Institution</dt><dd>Dalhousie University, Halifax NS</dd></div>
+      <div><dt>Experience</dt><dd>2 industry roles · 4 laboratory projects · 1 outreach programme</dd></div>
+      <div><dt>Focus</dt><dd>GMP &amp; ISO 9001 documentation · protein purification &amp; kinetics · molecular cloning</dd></div>
+      <div><dt>Most recent</dt><dd>Clinical Coordinator, Sentrex Health Solutions · to October 2026</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience">
+  <div class="wrap">
+    <span class="sectnum">01 — Experience</span>
+    <h2>Work and laboratory experience</h2>
+    <p class="lede">The university projects cover the width of the protein pipeline: get the nucleic acids out and prove they are clean, build a construct that makes a cell produce what you want, purify the protein, measure what makes it stop. The industry role is where that work meets a quality system &mdash; where the record of what you did is part of what you deliver.</p>
+
+    <h3 class="grouphead">Work experience</h3>
+    <div class="poslist">
+      <article class="pos">
+        <div class="when"><b>May &ndash; Oct 2026</b>Halifax, NS</div>
+        <div>
+          <h3>Clinical Coordinator</h3>
+          <p class="where">Sentrex Health Solutions Inc &middot; under Dr. Arif Samad and Dr. Carolina Francisconi</p>
+          <p class="sum">Worked under Dr. Arif Samad and Dr. Carolina Francisconi. Reconciled digital records against physical inventory to investigate medication and delivery discrepancies, documenting findings and corrective actions. Abstracted patient chart data into consolidated treatment plan records at physician direction, under confidentiality of personal health information &mdash; records adopted by both physicians.</p>
+          <ul><li>records reconciliation</li><li>discrepancy investigation</li><li>chart abstraction</li><li>PHI confidentiality</li></ul>
+          <a class="jump" href="#drumlin">See the work &rarr;</a>
+        </div>
+      </article>
+
+      <article class="pos">
+        <div class="when"><b>Nov 2025 &ndash; May 2026</b>Halifax, NS</div>
+        <div>
+          <h3>Laboratory / Plasma Processing Technician</h3>
+          <p class="where">Drumlin Plasma Inc &middot; in vitro diagnostics supply chain</p>
+          <p class="sum">Received, prepared and registered human plasma samples under SOPs inside an ISO 9001 quality management system, maintaining chain-of-custody records through processing, storage and shipment. Reviewed processing records against ISO 9001, GMP and GDP requirements, and investigated deviations and documentation gaps to root cause with colleagues.</p>
+          <ul><li>ISO 9001 QMS</li><li>GMP / GDP</li><li>SOP execution</li><li>chain of custody</li><li>deviation investigation</li><li>audit readiness</li></ul>
+          <a class="jump" href="#drumlin">See the work &rarr;</a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="evidence" style="margin-top:22px">
+      <span class="evlabel">Curriculum vitae</span>
+      <ul>
+        <li><span class="kind">CV</span><b>Full r&eacute;sum&eacute;</b> The complete one-page version &mdash; every position with bullets, plus education, certifications and tooling &mdash; is at <a href="#credentials">R&eacute;sum&eacute;</a>.</li>
+      </ul>
+    </div>
+
+    <h3 class="grouphead">Laboratory and research projects</h3>
+    <div class="poslist">
+      <article class="pos">
+        <div class="when"><b>Jan – Apr 2025</b>Halifax, NS</div>
+        <div>
+          <h3>Lab Assistant — Molecular Biology Research</h3>
+          <p class="where">Ewart Laboratory · antifreeze proteins, proteostasis and cold adaptation</p>
+          <p class="sum">Separated and characterised marine antifreeze proteins to support structure–function work on ice binding, hypothermic cell protection and amyloid conversion. Prepared reagents, buffers and samples, ran the analytical panel, and standardised preparation and documentation to tighten run-to-run reproducibility.</p>
+          <ul><li>SEC</li><li>SDS-PAGE</li><li>ELISA</li><li>UV-Vis</li><li>reagent &amp; buffer prep</li><li>method documentation</li></ul>
+          <a class="jump" href="#ewart">See the work →</a>
+        </div>
+      </article>
+
+      <article class="pos">
+        <div class="when"><b>Jan – Apr 2024</b>Halifax, NS</div>
+        <div>
+          <h3>Undergraduate Researcher — Experiential Placement</h3>
+          <p class="where">Davey Laboratory · synthetic promoter engineering (BIOC 3620)</p>
+          <p class="sum">Owned one operator line of a combinatorial promoter library end to end — from oligo design through assembly, amplification, splicing, cloning and transformation — and ran the quantitative analysis of repressor performance reported to the PI.</p>
+          <ul><li>CLA</li><li>touchdown PCR</li><li>SOE-PCR</li><li>restriction cloning</li><li>electroporation</li><li>mini-prep</li><li>data analysis</li></ul>
+          <a class="jump" href="#brief">See the work →</a>
+        </div>
+      </article>
+
+      <article class="pos">
+        <div class="when"><b>Jan – Apr 2024</b>Halifax, NS</div>
+        <div>
+          <h3>Protein Purification &amp; Enzyme Kinetics</h3>
+          <p class="where">BIOC 3700 Laboratory · first and corresponding author on both reports</p>
+          <p class="sum">Extracted aldolase I from rabbit muscle and purified it across four fractions to 8.33-fold enrichment, then carried the purest fraction into six kinetic experiments against covalent and non-covalent inhibitors — reporting K<sub>M</sub> and V<sub>max</sub> from both Michaelis–Menten and Lineweaver–Burk analysis, and tracing each anomalous result to its procedural cause.</p>
+          <ul><li>ammonium sulfate fractionation</li><li>dialysis</li><li>coupled enzyme assays</li><li>Bradford-type protein assay</li><li>SDS-PAGE</li><li>kinetic analysis</li></ul>
+          <a class="jump" href="#aldolase">See the work →</a>
+        </div>
+      </article>
+
+      <article class="pos">
+        <div class="when"><b>Jan – Apr 2024</b>Halifax, NS</div>
+        <div>
+          <h3>Clinical Biochemistry &mdash; Diagnostic Case Study</h3>
+          <p class="where">BIOC 3300 Laboratory &middot; four-person team</p>
+          <p class="sum">Worked up a patient urine sample across a six-assay panel &mdash; dipstick, creatinine, total protein, LDH, ALT and glucose &mdash; to resolve a differential spanning diabetes, liver damage, infection and kidney disease. I ran the Bradford protein quantification and delivered the integrated diagnosis.</p>
+          <ul><li>Bradford assay</li><li>standard curves</li><li>serial dilution</li><li>coupled enzyme assays</li><li>clinical interpretation</li></ul>
+          <a class="jump" href="#additional">See the work &rarr;</a>
+        </div>
+      </article>
+
+      <article class="pos">
+        <div class="when"><b>Sep – Dec 2023</b>Halifax, NS</div>
+        <div>
+          <h3>Nucleic Acid Extraction &amp; Analysis</h3>
+          <p class="where">BIOC 3400 Laboratory · with Lan Dang</p>
+          <p class="sum">Extracted and purified DNA and both high- and low-molecular-weight RNA from wheat germ, assessed purity spectrophotometrically, sized fragments against a λ DNA standard curve after EcoRI digestion, and designed primers in SnapGene to amplify the drought-response gene TaNAC69-1.</p>
+          <ul><li>phenol extraction</li><li>PEG precipitation</li><li>UV purity ratios</li><li>restriction digest</li><li>SnapGene primer design</li></ul>
+          <a class="jump" href="#additional">See the work →</a>
+        </div>
+      </article>
+
+      <article class="pos">
+        <div class="when"><b>2022 – 2023</b>Halifax, NS</div>
+        <div>
+          <h3>Member, Founding Cohort — Science Communication</h3>
+          <p class="where">Dalhousie Science Scholars and Leaders Program (DSSLP)</p>
+          <p class="sum">Built an interactive platform applying social-media principles to science communication, designed to encourage knowledge exchange and public interest across a range of scientific fields rather than a single discipline, with a plan to extend into additional schools.</p>
+          <ul><li>platform design</li><li>science communication</li><li>public engagement</li><li>program building</li></ul>
+          <a class="jump" href="#additional">See the work →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DRUMLIN ================= -->
+<section id="drumlin">
+  <div class="wrap">
+    <span class="sectnum">02 &mdash; Work experience &middot; Regulated environments</span>
+    <h2>Where the paperwork is part of the product</h2>
+    <p class="lede">Two roles where the quality of the record is inseparable from the quality of the work: a plasma processing operation supplying the diagnostics industry, and clinical coordination in an ophthalmology clinic.</p>
+
+    <article class="brief">
+      <div class="brieftag"><b>Sentrex Health</b>May&ndash;Oct 2026</div>
+      <div>
+        <h3>Clinical Coordinator &mdash; Ophthalmology &amp; Visual Sciences Clinic</h3>
+        <p class="under">Under <b><a href="https://medicine.dal.ca/departments/department-sites/ophthalmology/our-people/faculty/arif-samad.html">Dr. Arif Samad</a></b>, MD FRCSC FACS &mdash; Associate Professor and retinal specialist, Chairman of Continuing Medical Education for the department and of the Atlantic Retina Symposium &mdash; and <b><a href="https://medicine.dal.ca/departments/department-sites/ophthalmology/our-people/faculty/carolina-francisconi.html">Dr. Carolina Francisconi</a></b>, Assistant Professor. Both are faculty in the Department of Ophthalmology &amp; Visual Sciences at Dalhousie University and members of its retina research team, practising from the same Spring Garden Road clinic.</p>
+        <p>Sentrex Health Solutions is a Canadian specialty care company whose services span patient support programmes, specialty pharmacy, distribution and third-party logistics, and clinics and nursing &mdash; helping clinics deliver complex care and patients access and stay on their medications.</p>
+        <p>Reconciled digital records against physical inventory to investigate medication and delivery discrepancies, documenting findings and the corrective actions taken. A discrepancy between what a system says is on the shelf and what is actually there is a data-integrity problem before it is an inventory problem, and it is resolved the same way &mdash; by finding where the two records diverged.</p>
+        <p>Also abstracted patient chart data into consolidated treatment plan records at the direction of the supervising physicians, working under confidentiality of personal health information. <b>Both adopted the consolidated records</b> to support care decisions &mdash; the test of a record is whether the people who need it actually use it.</p>
+      </div>
+    </article>
+
+    <h3 class="grouphead">Drumlin Plasma Inc &middot; Nov 2025 &ndash; May 2026</h3>
+    <p class="lede" style="margin-top:12px">Drumlin Plasma collects plasma from donors in Halifax and supplies it to diagnostic companies &mdash; a plasma supply chain for the in vitro diagnostics industry, with most of the material going to diagnose patients with bleeding disorders. When a sample ends up in a diagnostic assay run on a real patient, its traceability is not administrative overhead. It is the thing that makes the result usable.</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="cardtag">Intake</span>
+        <h4>Receipt, preparation and registration</h4>
+        <p>Received, prepared and registered human plasma samples under SOPs, working inside an ISO 9001 quality management system and a GMP-regulated environment. Every sample enters the system once and carries its identity from there.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Custody</span>
+        <h4>Chain of custody end to end</h4>
+        <p>Maintained chain-of-custody records through processing, storage and shipment &mdash; an unbroken account of where material has been and who handled it, which is what lets a downstream customer trust what they receive.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Compliance</span>
+        <h4>Record review against the standard</h4>
+        <p>Reviewed processing records for completeness and accuracy against ISO 9001, SOP, GMP and GDP requirements, keeping documentation continuously ready for quality review rather than reconstructed ahead of an audit.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Deviations</span>
+        <h4>Finding gaps and closing them</h4>
+        <p>Identified processing deviations and documentation gaps, investigated root causes with colleagues and coordinated corrections &mdash; reducing fulfilment errors. A deviation that is found, explained and closed is a functioning quality system; one that is quietly absorbed is not.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>The same discipline, with consequences attached.</strong> Everything the laboratory sections of this portfolio argue for &mdash; prove each intermediate before passing it forward, record what actually happened rather than what the protocol predicted, name a deviation instead of absorbing it &mdash; is voluntary good practice in a university lab. In a regulated plasma operation it is enforceable, auditable, and the difference between material that can be released and material that cannot. Working inside a real QMS is what turns those habits from preferences into process.</p>
+    </div>
+
+    <div class="evidence">
+      <span class="evlabel">Source evidence</span>
+      <ul>
+        <li><span class="kind">Faculty</span><b>Supervising physicians</b> Dr. Arif Samad, Associate Professor &mdash; <a href="https://medicine.dal.ca/departments/department-sites/ophthalmology/our-people/faculty/arif-samad.html">department profile</a> &middot; Dr. Carolina Francisconi, Assistant Professor &mdash; <a href="https://medicine.dal.ca/departments/department-sites/ophthalmology/our-people/faculty/carolina-francisconi.html">department profile</a>. Department of Ophthalmology &amp; Visual Sciences, Dalhousie University.</li>
+        <li><span class="kind">Employer</span><b>Sentrex Health Solutions Inc</b> Canadian specialty care company &mdash; <a href="https://www.sentrex.com/">sentrex.com</a>. Role: Clinical Coordinator, Ophthalmology &amp; Visual Sciences Clinic, Halifax NS, May &ndash; October 2026, under Dr. Arif Samad and Dr. Carolina Francisconi.</li>
+        <li><span class="kind">Employer</span><b>Drumlin Plasma Inc</b> Plasma supply for the in vitro diagnostics industry, 1310 Hollis Street, Halifax NS &mdash; <a href="https://drumlinplasma.ca/">drumlinplasma.ca</a>. Role: Laboratory / Plasma Processing Technician, November 2025 &ndash; May 2026.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BRIEF ================= -->
+<section id="brief">
+  <div class="wrap">
+    <span class="sectnum">03 — Davey Lab · The brief</span>
+    <h2>Make the parts that let someone else ask the question</h2>
+    <p class="lede">Repression is not a single number. The same operator sequence represses differently — quantitatively <em>and</em> mechanistically — depending on whether it sits distal to, within, or proximal to the core promoter. Testing that systematically needs a library in which operator identity and operator position vary independently, and nothing else does.</p>
+    <p>That library does not exist off the shelf. This project built it: a synthesis and cloning route that produces promoter cassettes carrying operator sites at three defined positions, spliced to an mNeonGreen reporter and cloned into an expression plasmid, so that fluorescence output can be read as a direct function of promoter architecture.</p>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="v">4.0×10<sup>9</sup></span>
+        <span class="u">CFU · µg⁻¹ DNA</span>
+        <span class="l">Transformation efficiency achieved, at the top of the 10<sup>8</sup>–10<sup>9</sup> working band</span>
+      </div>
+      <div class="stat">
+        <span class="v">1054 <span class="u" style="display:inline">bp</span></span>
+        <span class="u">SOE-PCR product</span>
+        <span class="l">Four fragments spliced in one reaction: mcsA · promoter · riboJ · mNeon</span>
+      </div>
+      <div class="stat">
+        <span class="v">4</span>
+        <span class="u">operator lines</span>
+        <span class="l">pCGG, pGAC, pTGT, pTTA assembled and amplified in parallel; pTGT was mine</span>
+      </div>
+      <div class="stat">
+        <span class="v">14</span>
+        <span class="u">repressor variants</span>
+        <span class="l">LacI DNA-binding-domain triple mutants characterised against the TGT operator</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCOPE ================= -->
+<section id="scope">
+  <div class="wrap">
+    <span class="sectnum">04 — Davey Lab · What I owned</span>
+    <h2>One operator line, end to end</h2>
+    <p class="lede">Each student in the lab took a single operator and carried it through the whole route, so the four lines would complete the set on a common protocol. I took <strong>pTGT</strong> — operator <span class="seq">5′-AATT<b>TGT</b>AGCGCT<b>ACA</b>AATT-3′</span> — and ran it from oligo design through to sequenced plasmid.</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="cardtag">Design</span>
+        <h4>Primer and oligo design</h4>
+        <p>Designed site-directed mutagenesis primers for LacI DBD triple mutations at positions 17, 18 and 22, screening every candidate for hybridisation T<sub>m</sub>, dimerisation T<sub>m</sub> and folding ΔG before ordering.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Build</span>
+        <h4>Assembly and amplification</h4>
+        <p>Annealed and phosphorylated the duplex set, assembled the cassette by cyclic ligation assembly, then amplified it under a touchdown gradient to suppress the off-target products a fixed anneal gave.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Clone</span>
+        <h4>Splice, digest, ligate, transform</h4>
+        <p>Spliced the cassette to the reporter by overlap extension, double-digested with NdeI and BamHI, ligated into the receptor vector, transformed by electroporation and recovered plasmid by mini-prep.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Analyse</span>
+        <h4>QC and data analysis</h4>
+        <p>Owned the quantitative side: gel sizing against ladder, spectrophotometric purity ratios on every elution, transformation-efficiency calculations, and the fractional-expression analysis reported to the PI.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>Working context.</strong> Direct supervision from Dr. Davey and Olga Akay, with scheduled meetings to report results and agree the next build. Two cassette components used downstream — mcsA and riboJ — were synthesised separately by assembly PCR in the lab; everything from the CLA step onward on the pTGT line was mine.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONSTRUCT ================= -->
+<section id="construct">
+  <div class="wrap">
+    <span class="sectnum">05 — Davey Lab · The construct</span>
+    <h2>What a cassette has to contain</h2>
+    <p class="lede">Every element is there to do one job, and the spacing between them is itself a variable. Operator sites occupy three slots relative to the −35 and −10 boxes; the insulator and RBS fix everything downstream so that output differences can be attributed to the promoter architecture alone.</p>
+
+    <figure class="figure">
+      <div class="scroller">
+        <svg class="chartsvg" style="min-width:860px" viewBox="0 0 980 232" role="img" aria-label="Linear map of the promoter reporter cassette, left to right: NdeI site, mcsA, distal operator, minus 35 box, core operator, minus 10 box, proximal operator, ribosome binding site, riboJ insulator, mNeon reporter, BamHI site.">
+          <defs>
+            <marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0,0 L7,3.5 L0,7 z" fill="var(--ink-3)"/>
+            </marker>
+          </defs>
+
+          <!-- backbone line -->
+          <line x1="8" y1="104" x2="972" y2="104" stroke="var(--rule-strong)" stroke-width="1.5"/>
+
+          <!-- restriction site left -->
+          <g>
+            <line x1="26" y1="76" x2="26" y2="132" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="26" y="68" text-anchor="middle" class="tick" style="font-size:10.5px">NdeI</text>
+          </g>
+
+          <!-- mcsA -->
+          <rect x="42" y="88" width="92" height="32" rx="4" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+          <text x="88" y="108" text-anchor="middle" class="vlab">mcsA</text>
+          <text x="88" y="136" text-anchor="middle" class="tick">85 bp</text>
+
+          <!-- distal operator -->
+          <rect x="150" y="84" width="86" height="40" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="193" y="100" text-anchor="middle" class="vlab" style="fill:var(--accent)">OPERATOR</text>
+          <text x="193" y="114" text-anchor="middle" class="tick" style="fill:var(--accent)">distal</text>
+
+          <!-- -35 box -->
+          <rect x="252" y="90" width="76" height="28" rx="4" fill="var(--ink)" />
+          <text x="290" y="108" text-anchor="middle" class="vlab" style="fill:var(--paper)">−35</text>
+          <text x="290" y="136" text-anchor="middle" class="tick">TTGACA</text>
+
+          <!-- core operator -->
+          <rect x="344" y="84" width="86" height="40" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="387" y="100" text-anchor="middle" class="vlab" style="fill:var(--accent)">OPERATOR</text>
+          <text x="387" y="114" text-anchor="middle" class="tick" style="fill:var(--accent)">core</text>
+
+          <!-- -10 box -->
+          <rect x="446" y="90" width="76" height="28" rx="4" fill="var(--ink)"/>
+          <text x="484" y="108" text-anchor="middle" class="vlab" style="fill:var(--paper)">−10</text>
+          <text x="484" y="136" text-anchor="middle" class="tick">TATAAT</text>
+
+          <!-- proximal operator -->
+          <rect x="538" y="84" width="86" height="40" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="581" y="100" text-anchor="middle" class="vlab" style="fill:var(--accent)">OPERATOR</text>
+          <text x="581" y="114" text-anchor="middle" class="tick" style="fill:var(--accent)">proximal</text>
+
+          <!-- RBS -->
+          <rect x="640" y="88" width="74" height="32" rx="4" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+          <text x="677" y="108" text-anchor="middle" class="vlab">RBS</text>
+          <text x="677" y="136" text-anchor="middle" class="tick">AGGAGG…</text>
+
+          <!-- riboJ -->
+          <rect x="730" y="88" width="76" height="32" rx="4" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+          <text x="768" y="108" text-anchor="middle" class="vlab">riboJ</text>
+          <text x="768" y="136" text-anchor="middle" class="tick">insulator</text>
+
+          <!-- mNeon -->
+          <rect x="822" y="84" width="124" height="40" rx="4" fill="var(--series-1)"/>
+          <text x="884" y="108" text-anchor="middle" class="vlab" style="fill:#fff">mNeonGreen</text>
+          <text x="884" y="136" text-anchor="middle" class="tick">reporter</text>
+
+          <!-- restriction site right -->
+          <g>
+            <line x1="962" y1="76" x2="962" y2="132" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="962" y="68" text-anchor="middle" class="tick" style="font-size:10.5px">BamHI</text>
+          </g>
+
+          <!-- core promoter bracket -->
+          <path d="M252,160 L252,170 L522,170 L522,160" fill="none" stroke="var(--ink-3)" stroke-width="1"/>
+          <text x="387" y="188" text-anchor="middle" class="axlabel">core promoter</text>
+
+          <!-- cloning span -->
+          <line x1="26" y1="210" x2="962" y2="210" stroke="var(--ink-3)" stroke-width="1" marker-end="url(#ar)" marker-start="url(#ar)"/>
+          <rect x="400" y="198" width="190" height="24" fill="var(--surface-1)"/>
+          <text x="495" y="215" text-anchor="middle" class="axlabel">1054 bp SOE product</text>
+        </svg>
+      </div>
+      <figcaption><b>Figure 1.</b> Promoter–reporter cassette architecture. The three operator slots are filled combinatorially — each either carrying the engineered operator or a null spacer of matched length — so that operator <em>position</em> varies while total promoter length does not. riboJ decouples the transcript's 5′ end from upstream sequence, so reporter output reflects transcription initiation rather than differences in mRNA stability. Flanking NdeI and BamHI sites define the insert for directional cloning into the receptor plasmid.</figcaption>
+    </figure>
+
+    <h3>Operator design space</h3>
+    <p>Operators follow the symmetric consensus <span class="seq">5′-AATT<b>XXX</b>AGCGCT<b>YYY</b>AATT-3′</span>, where the variable triplet pair takes <code>GTG/CAC</code>, <code>TTA/AAT</code>, <code>GAC/CTG</code> or <code>CGG/GCC</code>. Specificity for each is conferred on the repressor side by triple mutations in the LacI N-terminal DNA-binding domain at residues 17, 18 and 22 — which is why a cognate repressor variant has to be engineered alongside every operator in the set.</p>
+  </div>
+</section>
+
+<!-- ================= PIPELINE ================= -->
+<section id="pipeline">
+  <div class="wrap">
+    <span class="sectnum">06 — Davey Lab · The route</span>
+    <h2>Nine steps, each with a gate</h2>
+    <p class="lede">The build is a chain: every step was gated on an analytical gel or an absorbance read before the material was allowed forward. Conditions below are the ones actually run on the pTGT line.</p>
+
+    <div class="pipe">
+      <div class="step">
+        <span class="n">01</span>
+        <div class="b"><h4>Primer and oligo design</h4><p>Duplex oligos designed for length, GC content, secondary structure and dimer propensity, with thermodynamics predicted in silico before ordering rather than diagnosed after a failed reaction.</p></div>
+        <div class="p"><span><em>tools</em> UNAFold server</span><span><em>T<sub>m</sub></em> DNAMelt two-state</span><span><em>ΔG</em> MFold DNA folding</span></div>
+      </div>
+      <div class="step">
+        <span class="n">02</span>
+        <div class="b"><h4>Cyclic ligation assembly (CLA)</h4><p>Annealed duplexes — pro5, distal, core, proximal, pro3 — phosphorylated and ligated in a single cycled reaction to build the cassette from parts. Assembly confirmed at the expected 127 bp.</p></div>
+        <div class="p"><span><em>enzymes</em> T4 PNK + T4 ligase</span><span><em>cycle</em> 37 °C → 16 °C → 25 °C</span><span><em>gate</em> 2% agarose, 127 bp</span></div>
+      </div>
+      <div class="step">
+        <span class="n">03</span>
+        <div class="b"><h4>Touchdown PCR (TD-PCR)</h4><p>Amplified the CLA product under a descending anneal gradient, starting above primer T<sub>m</sub> so that early cycles enrich only fully matched template. Run in parallel across all four operator lines at two gradients.</p></div>
+        <div class="p"><span><em>gradient</em> 78 → 58 °C, 21 cyc</span><span><em>alt.</em> 74 → 54 °C</span><span><em>polymerase</em> Q5</span></div>
+      </div>
+      <div class="step">
+        <span class="n">04</span>
+        <div class="b"><h4>Gel extraction</h4><p>Target band excised and purified away from the off-target products the gel revealed, then quantified and purity-checked before it was allowed into the splice.</p></div>
+        <div class="p"><span><em>kit</em> NEB Monarch T1020L</span><span><em>run</em> 120 V · 50 mA · 1 h</span><span><em>elution</em> 15 µL H₂O</span></div>
+      </div>
+      <div class="step">
+        <span class="n">05</span>
+        <div class="b"><h4>Splicing by overlap extension (SOE-PCR)</h4><p>Four gel-extracted fragments joined in one tube — mcsA, promoter cassette, riboJ and mNeon — using bridging oligos as internal templates. Two anneal temperatures run side by side to find the condition that gave a single clean product.</p></div>
+        <div class="p"><span><em>product</em> 1054 bp</span><span><em>T<sub>a</sub></em> 64 °C and 68 °C</span><span><em>cycles</em> 25 · 72 °C / 32 s</span></div>
+      </div>
+      <div class="step">
+        <span class="n">06</span>
+        <div class="b"><h4>Clean-up and double digest</h4><p>SOE product column-purified, then cut with NdeI and BamHI to generate non-compatible sticky ends at each terminus — forcing the insert into the vector in a single orientation.</p></div>
+        <div class="p"><span><em>kit</em> NEB Monarch T1030L</span><span><em>enzymes</em> NdeI + BamHI</span><span><em>digest</em> CutSmart · 37 °C · 1 h</span></div>
+      </div>
+      <div class="step">
+        <span class="n">07</span>
+        <div class="b"><h4>Ligation into digested vector</h4><p>Insert ligated into the matched pTGT receptor cassette, with PNK in the reaction and cycled ligation conditions to improve joining efficiency over an isothermal hold.</p></div>
+        <div class="p"><span><em>vector</em> pTGT receptor</span><span><em>cycle</em> 6 × (16 °C / 28 °C)</span><span><em>final</em> 25 °C · 10 min</span></div>
+      </div>
+      <div class="step">
+        <span class="n">08</span>
+        <div class="b"><h4>Electrocompetent prep and transformation</h4><p>Cells harvested in exponential phase, washed three times in 10% glycerol, and transformed by electroporation. Efficiency quantified against a pUC19 positive control and a no-DNA negative control on every run.</p></div>
+        <div class="p"><span><em>harvest</em> OD₆₀₀ 0.4–0.6</span><span><em>pulse</em> 1.8 kV · 4.8–5.6 ms</span><span><em>selection</em> LB-amp, 37 °C</span></div>
+      </div>
+      <div class="step">
+        <span class="n">09</span>
+        <div class="b"><h4>Mini-prep and glycerol stocks</h4><p>Six independent transformants picked and cultured, plasmid recovered by alkaline lysis and silica binding, and glycerol stocks banked so the line could be revived for downstream expression assays.</p></div>
+        <div class="p"><span><em>culture</em> 30 mL · 12–18 h</span><span><em>n</em> 6 transformants</span><span><em>elution</em> 20 µL</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results">
+  <div class="wrap">
+    <span class="sectnum">07 — Davey Lab · Results</span>
+    <h2>What the numbers said</h2>
+    <p class="lede">Two kinds of output: process QC proving the build was sound, and the expression dataset showing which engineered repressors actually behave like switches.</p>
+
+    <h3>Process QC</h3>
+    <div class="tablewrap">
+      <table>
+        <caption><b>Table 1.</b> Checkpoint measurements across the pTGT build. Purity windows: A<sub>260</sub>/A<sub>280</sub> ≈ 1.8 for clean DNA, with protein carry-over pulling it down; A<sub>260</sub>/A<sub>230</sub> ≈ 2.0–2.2, with deviation indicating residual solvent from the column.</caption>
+        <thead>
+          <tr><th>Checkpoint</th><th>Measure</th><th>Value</th><th>Read</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pre-culture harvest</td><td>OD<sub>600</sub></td><td class="num">0.113 → 0.439</td><td><span class="pill ok">in window</span> after 1 h further growth</td></tr>
+          <tr><td>Transformation control</td><td>Efficiency</td><td class="num">4.0 × 10⁹ CFU·µg⁻¹</td><td><span class="pill ok">pass</span> pUC19 grew, no-DNA control did not</td></tr>
+          <tr><td>CLA product</td><td>Size</td><td class="num">127 bp</td><td><span class="pill ok">as designed</span></td></tr>
+          <tr><td>TD-PCR product</td><td>Size</td><td class="num">≈150 bp</td><td><span class="pill flag">accessory bands</span> target band present in all 8 lanes, with off-target product</td></tr>
+          <tr><td>TD-PCR elution</td><td>A<sub>260</sub>/A<sub>280</sub></td><td class="num">1.97</td><td><span class="pill ok">high purity</span></td></tr>
+          <tr><td>TD-PCR elution</td><td>A<sub>260</sub>/A<sub>230</sub></td><td class="num">1.89</td><td><span class="pill flag">below 2.0</span> residual solvent carry-over</td></tr>
+          <tr><td>TD-PCR elution</td><td>Yield</td><td class="num">65.9 → 33.7 ng·µL⁻¹</td><td>second prep after the first was lost</td></tr>
+          <tr><td>Digested insert</td><td>A<sub>260</sub>/A<sub>280</sub></td><td class="num">2.01</td><td><span class="pill ok">clean</span> negligible protein</td></tr>
+          <tr><td>Digested insert</td><td>Yield</td><td class="num">14.5 ng·µL⁻¹</td><td>sufficient for ligation; A<sub>260</sub>/A<sub>230</sub> well outside window</td></tr>
+          <tr><td>SOE product</td><td>Size</td><td class="num">1054 bp</td><td><span class="pill ok">as designed</span> at both anneal temperatures</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Repressor characterisation against the TGT operator</h3>
+    <p>Fourteen LacI DBD triple mutants were scored on the TGT operator by normalised reporter signal: <strong>E<sub>0</sub></strong> is output with the repressor present and uninduced — the leak — and <strong>E<sub>2</sub></strong> is output with IPTG present — the induced ceiling. A useful switch needs both: a low floor and a high ceiling.</p>
+
+    <div class="chartcard ttholder" id="card-fold">
+      <div class="charthead">
+        <div>
+          <h4>Dynamic range by repressor variant</h4>
+          <p>E<sub>2</sub>/E<sub>0</sub> — how many fold the variant moves between repressed and induced. This is the figure of merit the raw expression plot does not show directly.</p>
+        </div>
+      </div>
+      <div class="scroller">
+        <svg id="svg-fold" class="chartsvg" viewBox="0 0 700 450" width="700" height="450" role="img" aria-label="Horizontal bar chart of fold induction by repressor variant. KSN is highest at 14.1 fold, PSN 12.4, ASN and HAN 10.4, descending to CAN at 2.5 fold."></svg>
+      </div>
+      <div class="tt" id="tt-fold"></div>
+      <p class="chartfoot">Derived from the E<sub>0</sub> and E<sub>2</sub> values in Table 2. <strong>KSN</strong> is the best switch in the set at 14.1-fold, followed by <strong>PSN</strong> at 12.4-fold. The variants with the loudest induced signal — CAN and SAH — are the <em>worst</em> switches, because they leak as badly as they induce.</p>
+    </div>
+
+    <div class="chartcard ttholder" id="card-expr">
+      <div class="charthead">
+        <div>
+          <h4>Fractional expression: repressed vs. induced</h4>
+          <p>Normalised mNeonGreen output per variant, uninduced (E<sub>0</sub>) and IPTG-induced (E<sub>2</sub>), with standard deviation.</p>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--series-1)"></i> E<sub>0</sub> — uninduced (leak)</span>
+        <span><i class="swatch" style="background:var(--series-2)"></i> E<sub>2</sub> — IPTG induced</span>
+        <span style="color:var(--ink-3)">│ error bars = ± 1 s.d.</span>
+      </div>
+      <div class="scroller">
+        <svg id="svg-expr" class="chartsvg" viewBox="0 0 860 400" width="860" height="400" role="img" aria-label="Grouped bar chart of uninduced and induced fractional expression for fourteen repressor variants, with standard deviation error bars. Uninduced values range from 0.036 for PSN to 0.408 for CAN; induced values range from 0.448 for PSN to 1.092 for SAH."></svg>
+      </div>
+      <div class="tt" id="tt-expr"></div>
+      <div class="toggle" role="group" aria-label="View as">
+        <button type="button" id="btn-chart" aria-pressed="true">Chart</button>
+        <button type="button" id="btn-table" aria-pressed="false">Table</button>
+      </div>
+      <div id="expr-table" hidden style="margin-top:16px">
+        <div class="tablewrap" style="margin-top:0">
+          <table>
+            <caption><b>Table 2.</b> Fractional expression of promoter output for TGT against LacI DNA-binding-domain triple mutants.</caption>
+            <thead><tr><th>Variant</th><th>E<sub>0</sub></th><th>s.d.</th><th>E<sub>2</sub></th><th>s.d.</th><th>Fold</th></tr></thead>
+            <tbody id="expr-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="chartfoot">E<sub>0</sub> normalises reporter signal against output in the absence of repressor; E<sub>2</sub> normalises against output with the operator in the presence of IPTG. Hover any bar for exact values.</p>
+    </div>
+
+    <div class="callout">
+      <p><strong>The interpretation that matters.</strong> Ranking variants by induced signal alone would have selected CAN and SAH — they produce the most protein when switched on. Ranking by dynamic range inverts that: both sit at the bottom, because a repressor that cannot hold the promoter closed is not a controller. The variants worth carrying forward are KSN, PSN, ASN and HAN, which combine a floor below 0.1 with a ceiling approaching the unrepressed maximum.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROBLEMS ================= -->
+<section id="problems">
+  <div class="wrap">
+    <span class="sectnum">08 — Davey Lab · Troubleshooting</span>
+    <h2>Three things went wrong, and what I did</h2>
+    <p class="lede">The parts of a placement that are worth describing to a process-development team are the recoveries, not the clean runs.</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="cardtag">Problem 01</span>
+        <h4>Off-target amplification in TD-PCR</h4>
+        <p>Gels of the amplified cassette showed the correct ≈150 bp band in every lane alongside accessory products. Rather than accept the mixed pool, the band was gel-excised and column-purified, and the touchdown gradient was run at two different starting temperatures across all four operator lines so the more selective condition could be identified empirically.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Problem 02</span>
+        <h4>A sample lost mid-workflow</h4>
+        <p>The first gel-extracted DNA prep was destroyed in a lab accident. The SOE-PCR was repeated from upstream material to produce a replacement rather than proceeding on the remaining volume. Yield dropped from 65.9 to 33.7 ng·µL⁻¹ — reported openly, with purity ratios on the replacement confirming it was fit for the digest.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Problem 03</span>
+        <h4>Solvent carry-over from the columns</h4>
+        <p>A<sub>260</sub>/A<sub>280</sub> ratios were consistently clean (1.97, 2.01), but A<sub>260</sub>/A<sub>230</sub> sat outside the 2.0–2.2 window across eluates, pointing at chemical rather than protein contamination. Diagnosed as residual wash buffer and addressed by adding a further wash-and-spin before elution.</p>
+      </div>
+    </div>
+
+    <div class="evidence">
+      <span class="evlabel">Source evidence</span>
+      <ul>
+        <li><span class="kind">Report</span><b>Experiential Learning Final Report &mdash; BIOC 3620.03</b> Sole author, 35 pp., submitted 15 April 2024. Supervised by Dr. James A. Davey with Olga Akay; submitted to Dr. Hyo-sung Ro. All figures and tables on this page are redrawn from its reported data.</li>
+      </ul>
+      <div class="evthumbs">
+        <button class="evthumb" type="button" data-doc="davey"><img src="docs/thumb-davey.jpg" alt="Experiential Learning Final Report" loading="lazy"><span><b>Experiential Learning Final Report</b>BIOC 3620.03 &middot; 35 pages</span></button>
+      </div>
+
+    </div>
+
+    <h3>What I would do differently</h3>
+    <p>Three things. Sequence-verify at the mini-prep stage rather than relying on restriction sizing alone, since directional cloning with NdeI/BamHI confirms orientation but not internal fidelity after a multi-fragment splice. Quantify by fluorometric assay rather than absorbance for the low-concentration insert, where a 14.5 ng·µL⁻¹ read on a nucleic-acid-blind method carries real uncertainty. And bank the replicate transformants before, not after, the first downstream assay.</p>
+  </div>
+</section>
+
+<!-- ================= EWART ================= -->
+<section id="ewart">
+  <div class="wrap">
+    <span class="sectnum">09 — Ewart Lab · Antifreeze proteins</span>
+    <h2>What a protein does at the edge of freezing</h2>
+    <p class="lede">Winter flounder (<em>Pseudopleuronectes americanus</em>) lives in inshore North Atlantic water that freezes near −2 °C, while its own blood would freeze around −0.8 °C. It survives on antifreeze proteins that bind ice and stop it growing. The Ewart Lab studies marine adaptations like this one both for their own sake and for what they reveal about universal processes in human health — protein folding, aggregation and proteostasis.</p>
+
+    <h3>Three research threads</h3>
+    <div class="cards">
+      <div class="card">
+        <span class="cardtag">Thread 01</span>
+        <h4>Effects of ice binding</h4>
+        <p>Ice binding has several consequences at once — depressing the freezing point, shifting the temperature at which ice nucleates, and inhibiting the recrystallisation that lets small ice crystals coalesce into damaging ones. These effects are not directly related to each other, so recombinant antifreeze protein is used to isolate specific freezing events and separate the processes involved.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Thread 02</span>
+        <h4>Hypothermic cell protection</h4>
+        <p>Antifreeze proteins have been proposed to protect cells at cold temperatures <em>above</em> the freezing point, where there is no ice at all for them to bind. The mechanism for that is unclear, so the lab tests competing hypotheses in informative cell models — which makes it a question about cold-stress cell biology rather than about ice.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Thread 03</span>
+        <h4>Rapid amyloid formation</h4>
+        <p>The same α-helical antifreeze protein can be driven into an amyloid conformation by freezing and thawing, and it happens fast. Disease-relevant amyloid proteins take hours to weeks, which throttles the pace of research. The lab is characterising this rapid conversion to establish whether it can serve as a tractable model for mammalian amyloid.</p>
+      </div>
+    </div>
+
+    <figure class="figure">
+      <div class="scroller">
+        <svg class="chartsvg" style="min-width:680px" viewBox="0 0 900 252" role="img" aria-label="Schematic comparing two routes to amyloid fibrils. Top lane: the alpha-helical winter flounder antifreeze protein converts to fibrils rapidly, triggered on demand by freeze and thaw. Bottom lane: disease-relevant amyloid proteins nucleate spontaneously over hours to weeks.">
+          <defs>
+            <marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 z" fill="var(--ink-3)"/>
+            </marker>
+          </defs>
+
+          <!-- ============ LANE 1 : AFP ============ -->
+          <text x="118" y="62" text-anchor="end" class="vlab" style="fill:var(--accent)">wflAFP-6</text>
+          <text x="118" y="78" text-anchor="end" class="tick">winter flounder</text>
+
+          <!-- helix glyph -->
+          <path d="M140,72 C147,50 162,50 169,72 C176,94 191,94 198,72 C205,50 220,50 227,72 C234,94 249,94 256,72"
+                fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+          <text x="199" y="110" text-anchor="middle" class="tick">α-helix</text>
+
+          <!-- arrow -->
+          <line x1="286" y1="72" x2="404" y2="72" stroke="var(--ink-3)" stroke-width="1.25" marker-end="url(#ar2)"/>
+          <text x="345" y="60" text-anchor="middle" class="tick" style="fill:var(--accent)">freeze / thaw</text>
+          <text x="345" y="90" text-anchor="middle" class="tick">on demand</text>
+
+          <!-- fibril glyph -->
+          <rect x="430" y="58" width="118" height="28" rx="4" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+          <g stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round">
+            <line x1="443" y1="64" x2="443" y2="80"/><line x1="458" y1="64" x2="458" y2="80"/>
+            <line x1="473" y1="64" x2="473" y2="80"/><line x1="488" y1="64" x2="488" y2="80"/>
+            <line x1="503" y1="64" x2="503" y2="80"/><line x1="518" y1="64" x2="518" y2="80"/>
+            <line x1="533" y1="64" x2="533" y2="80"/>
+          </g>
+          <text x="489" y="110" text-anchor="middle" class="tick">cross-β amyloid fibril</text>
+
+          <!-- chip -->
+          <rect x="582" y="56" width="140" height="32" rx="6" fill="var(--accent-soft)"/>
+          <text x="652" y="76" text-anchor="middle" class="vlab" style="fill:var(--accent)">RAPID</text>
+          <text x="738" y="76" class="tick">experiment-scale</text>
+
+          <!-- divider -->
+          <line x1="0" y1="136" x2="900" y2="136" stroke="var(--rule)" stroke-width="1"/>
+
+          <!-- ============ LANE 2 : disease ============ -->
+          <text x="118" y="170" text-anchor="end" class="vlab">Aβ · α-synuclein</text>
+          <text x="118" y="186" text-anchor="end" class="tick">disease-relevant</text>
+
+          <!-- disordered glyph -->
+          <path d="M140,188 C152,158 144,194 160,172 C170,159 168,196 182,186 C193,178 186,160 199,164 C212,168 206,194 220,190 C232,187 226,164 238,166 C248,168 246,186 258,176"
+                fill="none" stroke="var(--ink-3)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="199" y="212" text-anchor="middle" class="tick">native / disordered</text>
+
+          <line x1="286" y1="178" x2="404" y2="178" stroke="var(--ink-3)" stroke-width="1.25" marker-end="url(#ar2)"/>
+          <text x="345" y="166" text-anchor="middle" class="tick">spontaneous nucleation</text>
+          <text x="345" y="196" text-anchor="middle" class="tick">stochastic lag phase</text>
+
+          <rect x="430" y="164" width="118" height="28" rx="4" fill="none" stroke="var(--ink-3)" stroke-width="1.5"/>
+          <g stroke="var(--ink-3)" stroke-width="2.5" stroke-linecap="round">
+            <line x1="443" y1="170" x2="443" y2="186"/><line x1="458" y1="170" x2="458" y2="186"/>
+            <line x1="473" y1="170" x2="473" y2="186"/><line x1="488" y1="170" x2="488" y2="186"/>
+            <line x1="503" y1="170" x2="503" y2="186"/><line x1="518" y1="170" x2="518" y2="186"/>
+            <line x1="533" y1="170" x2="533" y2="186"/>
+          </g>
+          <text x="489" y="212" text-anchor="middle" class="tick">cross-β amyloid fibril</text>
+
+          <rect x="582" y="162" width="140" height="32" rx="6" fill="var(--surface-2)" stroke="var(--rule)"/>
+          <text x="652" y="182" text-anchor="middle" class="vlab">HOURS – WEEKS</text>
+          <text x="738" y="182" class="tick">throttles research</text>
+        </svg>
+      </div>
+      <figcaption><b>Figure 2.</b> Why the antifreeze protein is interesting as a model. Both routes end at the same structure — a cross-β fibril — but only one can be started on command and finished inside a working day. <b>The timescale <em>is</em> the research value:</b> a conversion that can be triggered and watched lets you vary a condition and see the answer, where a stochastic multi-week lag phase does not. Establishing it as a model means showing the fast route is mechanistically comparable, not merely faster.</figcaption>
+    </figure>
+
+    <h3>Screening fractions by what the ice does</h3>
+    <p>Chromatography separates a preparation into fractions; it does not tell you which fraction holds the activity. For an ice-binding protein the functional screen is optical &mdash; grow a single ice crystal in the fraction and look at its shape. Ice left alone grows as a smooth, rounded front. A bound ice-binding protein pins the growing surface and forces the crystal into flat facets instead. The micrographs below are from successive chromatography fractions, captured 20 March 2025.</p>
+
+    <div class="shots">
+        <figure class="shot">
+          <img src="docs/ice-26.jpg" alt="Ice crystal micrograph from chromatography fraction 26: A single crystal holding clean hexagonal facets - flat prism faces and sharp edges rather than a smoothly rounded front." loading="lazy">
+          <figcaption><b>Fraction 26</b> A single crystal holding clean hexagonal facets &mdash; flat prism faces and sharp edges rather than a smoothly rounded front.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="docs/ice-30.jpg" alt="Ice crystal micrograph from chromatography fraction 30: Three faceted crystals in one field, each independently shaped, showing the effect is on the crystal habit and not a one-off." loading="lazy">
+          <figcaption><b>Fraction 30</b> Three faceted crystals in one field, each independently shaped, showing the effect is on the crystal habit and not a one-off.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="docs/ice-31.jpg" alt="Ice crystal micrograph from chromatography fraction 31: A larger elongated crystal with inclusions trapped inside, faceted along its long axis." loading="lazy">
+          <figcaption><b>Fraction 31</b> A larger elongated crystal with inclusions trapped inside, faceted along its long axis.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="docs/ice-32.jpg" alt="Ice crystal micrograph from chromatography fraction 32: Irregular spicular growth breaking away from the faceted habit - the morphology changes again as the fraction changes." loading="lazy">
+          <figcaption><b>Fraction 32</b> Irregular spicular growth breaking away from the faceted habit &mdash; the morphology changes again as the fraction changes.</figcaption>
+        </figure>
+    </div>
+    <p class="chartfoot" style="border-top:1px solid var(--rule);padding-top:13px;margin-top:18px">Micrographs from my own fraction screens. Faceting and spicular growth are the established signatures of ice-binding activity; the fraction-by-fraction assignment of which species is responsible is the lab's ongoing work, not a result claimed here.</p>
+
+    <h3>The analytical panel I ran</h3>
+    <p>Separating and characterising a protein that may be monomeric, assembled, or converting to fibrils needs orthogonal methods — each answers a different question, and agreement between them is what makes a result trustworthy.</p>
+
+    <div class="tablewrap">
+      <table>
+        <caption><b>Table 3.</b> Methods operated on the antifreeze protein preparations, and what each one resolves.</caption>
+        <thead><tr><th>Method</th><th>Separates / measures</th><th>What it answers</th></tr></thead>
+        <tbody>
+          <tr><td><b>SEC</b><br><span style="color:var(--ink-3);font-size:12.5px">size-exclusion chromatography</span></td><td>hydrodynamic size</td><td>Whether a preparation is monomeric or has begun to oligomerise and aggregate — the species-level readout</td></tr>
+          <tr><td><b>SDS-PAGE</b></td><td>molecular weight, denaturing</td><td>Identity and purity of collected fractions; confirms what is actually in the peak</td></tr>
+          <tr><td><b>ELISA</b></td><td>antigen-specific signal</td><td>Quantification of one specific protein against everything else in the sample</td></tr>
+          <tr><td><b>UV-Vis</b></td><td>absorbance and turbidity</td><td>Concentration by A<sub>280</sub>, and turbidity as a direct real-time indicator of aggregation</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>What I contributed</h3>
+    <div class="cards">
+      <div class="card">
+        <span class="cardtag">Execution</span>
+        <h4>Sample and instrument preparation</h4>
+        <p>Set up and operated the instrumentation and prepared the reagents, buffers and samples feeding the panel, working to lab safety procedure throughout. Buffer composition is not incidental for a protein whose aggregation behaviour is pH- and concentration-sensitive — it is an experimental variable.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Reproducibility</span>
+        <h4>Standardised preparation and records</h4>
+        <p>Brought reagent and buffer preparation and run documentation onto a consistent standard, improving run-to-run reproducibility by roughly 35%. For aggregation work, where the measurement is sensitive to how the sample was handled before it reached the instrument, that variance reduction is the difference between a result and a rumour.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Team</span>
+        <h4>Troubleshooting and documentation</h4>
+        <p>Documented methods and results to lab standard and worked with a team of five to diagnose failing experiments and equipment faults, keeping deliverables on schedule as project priorities shifted between the ice-binding, cell-protection and amyloid threads.</p>
+      </div>
+    </div>
+
+    <div class="evidence">
+      <span class="evlabel">Source evidence</span>
+      <ul>
+        <li><span class="kind">Micrographs</span><b>Ice crystal morphology screens, chromatography fractions 26&ndash;37</b> 13 micrographs captured 20 March 2025 during my own fraction screening; four are shown above.</li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <p><strong>How the two placements connect.</strong> The Davey project built genetic constructs to control how much protein a cell makes. The Ewart project asks what the protein does once it is made — whether it stays folded, when it assembles, and what it turns into when it fails. Those are the two halves of protein-based biotechnology, and the failure mode studied in the second is the same one that motivated the first: the protein aggregation that underlies neurodegenerative disease.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ALDOLASE ================= -->
+<section id="aldolase">
+  <div class="wrap">
+    <span class="sectnum">10 &mdash; BIOC 3700 &middot; Protein purification and enzyme kinetics</span>
+    <h2>Getting an enzyme out of muscle, then finding out what stops it</h2>
+    <p class="lede">Fructose-1,6-bisphosphate aldolase cleaves FBP into glyceraldehyde-3-phosphate and dihydroxyacetone phosphate, and carries a set of moonlighting roles in cellular architecture, signalling and motility besides &mdash; which is why it is studied as a therapeutic target and vaccine candidate. The work ran in two modules and produced two written reports.</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="cardtag">Module 1 &middot; Foundation</span>
+        <h4>Isolation and purity assessment</h4>
+        <p>Aldolase I extracted from rabbit muscle and purified across four fractions, with activity, total protein and purity established at every stage. Written up as <em>The Assessment of Purity and Isolation of Aldolase I</em> &mdash; Jenny Ho and Alex Bouchard, first author and corresponding author.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Module 2 &middot; Inquiry</span>
+        <h4>Covalent and non-covalent inhibition</h4>
+        <p>The purest fraction carried forward into six kinetic experiments against five inhibitors. Written up as <em>A Complete Examination of Aldolase Inhibition</em> &mdash; a four-author report with myself as first and corresponding author; I ran the wet lab for the baseline kinetics and the sodium borohydride experiment, and shared protocol design and data interpretation across all six.</p>
+      </div>
+    </div>
+
+    <h3>The purification</h3>
+    <p>Frozen rabbit muscle was blended in Tris buffer, centrifuged, and the supernatant standardised to pH 7.5. Aldolase was then taken through an ammonium sulfate sequence &mdash; solubilised at 50% saturation, salted out overnight at 54%, precipitated and redissolved &mdash; and finally dialysed against 55% AS to equilibrium, retaining high-molecular-weight aldolase while low-molecular-weight contaminants passed out. Activity was followed by a coupled TPI&ndash;GPDH assay reading NADH consumption at 350 nm against the Beer&ndash;Lambert equation; total protein came from a Bradford-type dye assay at 595 nm against a &gamma;-globulin standard curve.</p>
+
+    <div class="tablewrap">
+      <table>
+        <caption><b>Table 4.</b> Purification table for aldolase I from rabbit muscle. Specific activity &mdash; total units divided by total protein &mdash; is the number that matters; fold purification tracks it against the crude extract, and yield tracks how much enzyme survived to get there.</caption>
+        <thead><tr><th>Fraction</th><th>Stage</th><th>Total units</th><th>Total protein (mg)</th><th>Specific activity (U/mg)</th><th>Yield (%)</th><th>Fold</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>Crude lysate, pH 7.5</td><td class="num">500.71</td><td class="num">826.9</td><td class="num">0.606</td><td class="num">100 (ref)</td><td class="num">1.00</td></tr>
+          <tr><td class="num">2</td><td>54% AS supernatant</td><td class="num">38.00</td><td class="num">80.52</td><td class="num">0.472</td><td class="num">7.59</td><td class="num">0.78</td></tr>
+          <tr><td class="num">3</td><td>54% AS precipitate, redissolved</td><td class="num">104.60</td><td class="num">49.08</td><td class="num">2.131</td><td class="num">20.89</td><td class="num">3.52</td></tr>
+          <tr><td class="num">4</td><td>After dialysis</td><td class="num">44.86</td><td class="num">8.898</td><td class="num">5.042</td><td class="num">8.96</td><td class="num">8.33</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p><strong>8.33-fold purification at 8.96% recovery &mdash; and the report says why, rather than calling it a trade-off.</strong> Some loss between fractions is inherent to salt fractionation. But two specific, identifiable causes were documented rather than absorbed into the numbers: NADH in the activity assay had been <em>exposed to light</em> for a prolonged period, depressing the measured enzyme units across the board; and material was physically left behind in the dialysis sac, which is why fraction 4's total activity fell so far below fraction 3's. Naming a mechanical loss as a mechanical loss is what separates a purification table you can act on from one you can only report.</p>
+      <p>SDS-PAGE made a complementary point. Aldolase runs at 40 kDa; fraction 4 was visibly the cleanest lane, but fraction 3 carried the most aldolase &mdash; so the fraction you take forward depends on whether the next step needs purity or material.</p>
+    </div>
+
+    <h3>Kinetics under inhibition</h3>
+    <p>The purest fraction was carried into six experiments covering non-covalent inhibitors (GAP, DHAP) and covalent ones (phenylglyoxal, sodium borohydride, carboxypeptidase A). Each condition was fitted both to the Michaelis&ndash;Menten curve and through a Lineweaver&ndash;Burk linearisation; the two agreed closely, which is a check on the velocity data even where the biology refused to cooperate.</p>
+
+    <figure class="figure">
+      <div class="scroller">
+        <svg class="chartsvg" style="min-width:700px" viewBox="0 0 900 250" role="img" aria-label="Two bar panels comparing Michaelis-Menten kinetic constants across four conditions. Km in millimolar: uninhibited 1.445, GAP 1.025, phenylglyoxal 0.431, carboxypeptidase A 0.137 - every inhibitor lowered Km. Vmax in millimolar per minute: uninhibited 0.0847, GAP 0.069, phenylglyoxal 0.0957, carboxypeptidase A 0.0301.">
+          <text x="88" y="26" class="vlab" style="font-size:12px">K&#8344; &mdash; substrate affinity (mM)</text>
+          <g stroke="var(--grid)" stroke-width="1">
+            <line x1="88" y1="40" x2="88" y2="206"/><line x1="155.5" y1="40" x2="155.5" y2="206"/>
+            <line x1="223" y1="40" x2="223" y2="206"/><line x1="290.5" y1="40" x2="290.5" y2="206"/>
+            <line x1="358" y1="40" x2="358" y2="206"/>
+          </g>
+          <line x1="88" y1="40" x2="88" y2="206" stroke="var(--baseline)" stroke-width="1"/>
+          <g class="tick" text-anchor="middle">
+            <text x="88" y="222">0</text><text x="155.5" y="222">0.4</text><text x="223" y="222">0.8</text>
+            <text x="290.5" y="222">1.2</text><text x="358" y="222">1.6</text>
+          </g>
+          <text x="78" y="64" text-anchor="end" class="vlab">uninhibited</text>
+          <rect x="88" y="52" width="243.8" height="20" rx="4" fill="var(--ink-3)"/>
+          <text x="340" y="67" class="vlab">1.445</text>
+          <text x="78" y="106" text-anchor="end" class="vlab">GAP</text>
+          <rect x="88" y="94" width="173" height="20" rx="4" fill="var(--series-1)"/>
+          <text x="269" y="109" class="vlab">1.025</text>
+          <text x="78" y="148" text-anchor="end" class="vlab">PG</text>
+          <rect x="88" y="136" width="72.7" height="20" rx="4" fill="var(--series-1)"/>
+          <text x="169" y="151" class="vlab">0.431</text>
+          <text x="78" y="190" text-anchor="end" class="vlab">CPA</text>
+          <rect x="88" y="178" width="23.1" height="20" rx="4" fill="var(--series-1)"/>
+          <text x="119" y="193" class="vlab">0.137</text>
+
+          <line x1="430" y1="20" x2="430" y2="226" stroke="var(--rule)" stroke-width="1"/>
+
+          <text x="548" y="26" class="vlab" style="font-size:12px">V&#8344;&#8336;&#8339; &mdash; maximum rate (mM/min)</text>
+          <g stroke="var(--grid)" stroke-width="1">
+            <line x1="548" y1="40" x2="548" y2="206"/><line x1="615.5" y1="40" x2="615.5" y2="206"/>
+            <line x1="683" y1="40" x2="683" y2="206"/><line x1="750.5" y1="40" x2="750.5" y2="206"/>
+            <line x1="818" y1="40" x2="818" y2="206"/>
+          </g>
+          <line x1="548" y1="40" x2="548" y2="206" stroke="var(--baseline)" stroke-width="1"/>
+          <g class="tick" text-anchor="middle">
+            <text x="548" y="222">0</text><text x="615.5" y="222">0.025</text><text x="683" y="222">0.05</text>
+            <text x="750.5" y="222">0.075</text><text x="818" y="222">0.10</text>
+          </g>
+          <text x="538" y="64" text-anchor="end" class="vlab">uninhibited</text>
+          <rect x="548" y="52" width="228.7" height="20" rx="4" fill="var(--ink-3)"/>
+          <text x="785" y="67" class="vlab">0.0847</text>
+          <text x="538" y="106" text-anchor="end" class="vlab">GAP</text>
+          <rect x="548" y="94" width="186.3" height="20" rx="4" fill="var(--series-1)"/>
+          <text x="742" y="109" class="vlab">0.069</text>
+          <text x="538" y="148" text-anchor="end" class="vlab">PG</text>
+          <rect x="548" y="136" width="258.4" height="20" rx="4" fill="var(--series-1)"/>
+          <text x="814" y="151" class="vlab">0.0957</text>
+          <text x="538" y="190" text-anchor="end" class="vlab">CPA</text>
+          <rect x="548" y="178" width="81.3" height="20" rx="4" fill="var(--series-1)"/>
+          <text x="637" y="193" class="vlab">0.0301</text>
+        </svg>
+      </div>
+      <figcaption><b>Figure 3.</b> Michaelis&ndash;Menten constants by condition; grey is the uninhibited reference. <b>Every inhibitor lowered K<sub>M</sub></b> &mdash; including the two that should have raised it or left it alone. For competitive inhibition by the reaction products GAP and DHAP, K<sub>M</sub> was expected to rise with V<sub>max</sub> unchanged; for phenylglyoxal, an arginine-selective covalent modifier, the same. The report states plainly that there was not enough evidence to establish the inhibition type, and proposes uncompetitive inhibition only as the option that fits least badly.</figcaption>
+    </figure>
+
+    <div class="tablewrap">
+      <table>
+        <caption><b>Table 5.</b> Kinetic constants by condition, against the behaviour each inhibitor was predicted to show.</caption>
+        <thead><tr><th>Condition</th><th>V<sub>max</sub> (mM/min)</th><th>K<sub>M</sub> (mM)</th><th>Predicted</th><th>Observed</th></tr></thead>
+        <tbody>
+          <tr><td>Uninhibited</td><td class="num">0.0847</td><td class="num">1.445</td><td>&mdash;</td><td>baseline</td></tr>
+          <tr><td>GAP + DHAP</td><td class="num">0.069</td><td class="num">1.025</td><td>K<sub>M</sub> &uarr;, V<sub>max</sub> &mdash;</td><td><span class="pill flag">both fell</span></td></tr>
+          <tr><td>Phenylglyoxal</td><td class="num">0.0957</td><td class="num">0.431</td><td>K<sub>M</sub> &uarr;, V<sub>max</sub> &mdash;</td><td><span class="pill flag">K<sub>M</sub> fell ~4&times;</span></td></tr>
+          <tr><td>Carboxypeptidase A</td><td class="num">0.0301</td><td class="num">0.137</td><td>activity &darr;</td><td><span class="pill flag">K<sub>M</sub> fell ~12&times;</span></td></tr>
+          <tr><td>Sodium borohydride</td><td class="num" colspan="2">not interpretable</td><td>NADH &darr;</td><td><span class="pill flag">NADH rose</span></td></tr>
+          <tr><td>DHAP alone</td><td class="num" colspan="2">not measurable</td><td>competitive</td><td><span class="pill flag">assay conflict</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Four failure modes, each traced to a cause</h3>
+    <p>The constants are not the deliverable here &mdash; the diagnosis is. Every deviation was tied to a specific, nameable fault in the procedure rather than written off as noise:</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="cardtag">Cause 01</span>
+        <h4>Substrate was rate-limiting, not enzyme</h4>
+        <p>The optimal-activity experiment ran at 20 mM FBP instead of 100 mM. Velocity capped out and the enzyme's optimum was depressed roughly five-fold, which compresses the whole dynamic range every later experiment was measured against.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Cause 02</span>
+        <h4>An assay that consumes its own analyte</h4>
+        <p>DHAP inhibition could not be read at all: the coupled assay's GPDH converts DHAP to &alpha;-glycerol phosphate using the very NADH the assay measures. GAPDH was proposed as a substitute enzyme so the reaction could be followed by NADH <em>production</em> instead.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Cause 03</span>
+        <h4>Reagent order defeated the inhibitor</h4>
+        <p>Sodium borohydride was incubated before aldolase met FBP, so it reduced NAD&#8314; back to NADH and the absorbance <em>rose</em> where it should have fallen. The fix: run the Schiff-base reduction and the activity assay as separate steps, washing NaBH<sub>4</sub> out by buffer exchange.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Cause 04</span>
+        <h4>Incubation overran, three times over</h4>
+        <p>Phenylglyoxal was incubated 60 minutes instead of 20, and the CPA incubation was long enough that the report attributes the apparent effect to incubation time rather than to peptidase activity. Over-exposure should deepen inhibition &mdash; that it did not is what makes the result a mechanism question, not a dosing one.</p>
+      </div>
+    </div>
+
+    <div class="evidence">
+      <span class="evlabel">Source evidence</span>
+      <ul>
+        <li><span class="kind">Report</span><b>The Assessment of Purity and Isolation of Aldolase I</b> Foundation module. Jenny Ho and Alex Bouchard; first and corresponding author. Source for Table 4 and the purification narrative.</li>
+        <li><span class="kind">Report</span><b>A Complete Examination of Aldolase Inhibition</b> Inquiry module, 15 pp. Jenny Ho, Alex Bouchard, Joe Chute and Eric Muszalski; first and corresponding author. Source for Table 5, Figure 3 and the failure analysis.</li>
+        <li><span class="kind">Slides</span><b>Inhibition and Kinetics of FBA</b> 26-slide seminar presentation, Jenny Ho and Alex Bouchard, covering purification, SDS-PAGE and all six kinetic experiments.</li>
+      </ul>
+      <div class="evthumbs">
+        <button class="evthumb" type="button" data-doc="found"><img src="docs/thumb-found.jpg" alt="The Assessment of Purity and Isolation of Aldolase I" loading="lazy"><span><b>The Assessment of Purity and Isolation of Aldolase I</b>Foundation report &middot; 14 pages</span></button>
+        <button class="evthumb" type="button" data-doc="inquiry"><img src="docs/thumb-inquiry.jpg" alt="A Complete Examination of Aldolase Inhibition" loading="lazy"><span><b>A Complete Examination of Aldolase Inhibition</b>Inquiry report &middot; 15 pages</span></button>
+        <button class="evthumb" type="button" data-doc="pres3700"><img src="docs/thumb-pres3700.jpg" alt="Inhibition and Kinetics of FBA" loading="lazy"><span><b>Inhibition and Kinetics of FBA</b>Seminar presentation &middot; 26 slides</span></button>
+      </div>
+
+    </div>
+
+    <div class="callout">
+      <p><strong>Why a portfolio should contain a result that did not work.</strong> Five of six experiments produced constants the standard inhibition models do not explain, and the report says so in its own abstract rather than fitting a story to the numbers. Each one is traced to a concrete procedural cause with a specific proposed fix &mdash; change the coupling enzyme, change the reagent order, shorten the incubation, correct the substrate concentration. In a development setting that is the whole job: the experiment that fails cleanly and tells you why is worth more than the one that succeeds for reasons nobody can identify.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ADDITIONAL ================= -->
+<section id="additional">
+  <div class="wrap">
+    <span class="sectnum">11 &mdash; Additional laboratory and outreach work</span>
+    <h2>Three more projects, in brief</h2>
+    <p class="lede">A clinical diagnostic case study, a plant molecular biology project, and the science-communication programme. Each is summarised here rather than given its own deep dive; the backing documents are listed with each.</p>
+
+    <!-- ---- 3300 ---- -->
+    <article class="brief">
+      <div class="brieftag"><b>BIOC 3300</b>Jan&ndash;Apr 2024</div>
+      <div>
+        <h3>Clinical biochemistry &mdash; diagnostic case study</h3>
+        <p>A patient urine sample worked up by a four-person team across a six-assay panel, against a differential spanning diabetes, ketoacidosis, liver damage, urinary tract infection, nephropathy, kidney stones and hematuria. I ran the total-protein quantification and delivered the integrated diagnosis.</p>
+        <p><b>My measurement.</b> Bradford dye binding against a BSA standard curve at A<sub>595</sub>. The neat urine read 1.60 &mdash; above every standard, including the 1.00 mg/mL top point &mdash; so it was diluted 1/3 and 1/9 to bring it onto the curve. The standards themselves turn over above ~0.8 mg/mL (1.110 then 1.055, R&sup2; = 0.926), which makes the 1/9 dilution the trustworthy one and puts urinary protein several times above the dipstick's 30&ndash;100 mg/dL band.</p>
+        <p><b>The diagnosis, carried by the negatives.</b> Normal glucose (0.511 mmol/L, healthy range to 0.8) excluded diabetes; normal ALT (0.19 U/L) excluded liver damage; absent LDH activity argued against infection. What remained &mdash; creatinine not being excreted, protein being excreted in quantity &mdash; gave <b>nephropathy with hematuria and proteinuria</b>, with further evaluation recommended.</p>
+        <div class="evidence">
+          <span class="evlabel">Source evidence</span>
+          <ul>
+            <li><span class="kind">Slides</span><b>BIOC 3300 Patient Report</b> 17-slide team presentation (Aidan, Jessica, Jacob, Jenny). My slides: protein assay methods, protein assay results, and the diagnosis.</li>
+          </ul>
+      <div class="evthumbs">
+        <button class="evthumb" type="button" data-doc="pres3300"><img src="docs/thumb-pres3300.jpg" alt="BIOC 3300 Patient Report" loading="lazy"><span><b>BIOC 3300 Patient Report</b>Team presentation &middot; 17 slides</span></button>
+      </div>
+
+        </div>
+      </div>
+    </article>
+
+    <!-- ---- 3400 ---- -->
+    <article class="brief">
+      <div class="brieftag"><b>BIOC 3400</b>Sep&ndash;Dec 2023</div>
+      <div>
+        <h3>Wheat genome &mdash; nucleic acid extraction and PCR</h3>
+        <p>Target: <em>TaNAC69-1</em>, a drought-upregulated transcriptional repressor that enhances root length and biomass in wheat. DNA and both high- and low-molecular-weight RNA were recovered from wheat germ by phenol extraction, separated by a high-salt step for HMW RNA and PEG precipitation for DNA, then sized against a &lambda; DNA standard curve after EcoRI digestion. Primers were designed in SnapGene.</p>
+        <p><b>Purity, read properly.</b> All three fractions sat above the 2.0&ndash;2.2 A<sub>260</sub>/A<sub>230</sub> window (2.549, 2.721, 3.099), pointing at carry-over of something other than protein; only the LMW RNA fell inside the normal A<sub>260</sub>/A<sub>280</sub> range at 1.961. Reading the two ratios together is what localises a contaminant to a class instead of just reporting a concentration.</p>
+        <p><b>The PCR failed &mdash; and the control is what makes that useful.</b> Neither the primer-treated samples nor the positive control amplified. Because the control failed too, the fault sits upstream of the primer design: degraded polymerase and excessive template were the likely causes, not a design error. The ladders ran correctly on the same gel, independently confirming the electrophoresis. A failure you can bound is diagnostic; a failure without a working control is just an unknown.</p>
+        <div class="evidence">
+          <span class="evlabel">Source evidence</span>
+          <ul>
+            <li><span class="kind">Poster</span><b>NAC69-1 Wheat Genome Isolation and Analysis of RNA and DNA, PCR amplification</b> Conference-style poster, Jenny Ho and Lan Dang, Department of Biochemistry and Molecular Biology. Source for the absorbance data and gel analysis above.</li>
+          </ul>
+      <div class="evthumbs">
+        <button class="evthumb" type="button" data-doc="poster"><img src="docs/thumb-poster.jpg" alt="NAC69-1 Wheat Genome poster" loading="lazy"><span><b>NAC69-1 Wheat Genome poster</b>Conference poster &middot; 1 page</span></button>
+      </div>
+
+        </div>
+      </div>
+    </article>
+
+    <!-- ---- DSSLP ---- -->
+    <article class="brief">
+      <div class="brieftag"><b>DSSLP</b>2022&ndash;2023</div>
+      <div>
+        <h3>Science communication &mdash; founding cohort</h3>
+        <p>The Dalhousie Science Scholars and Leaders Program runs under the banner <em>Diversifying the Next Generation of Scientists and Science Leaders</em>. I joined in the founding 2022&ndash;23 cohort from Biochemistry &amp; Molecular Biology, working on a question most research training skips: how do you get people outside a field interested in it in the first place?</p>
+        <p><b>What we built.</b> An interactive platform applying the mechanics people already use online &mdash; profiles, feeds, following, sharing &mdash; to science communication, so knowledge exchange happens on the audience's terms rather than those of academic publishing. The design goal was breadth: exposure to a range of scientific fields rather than one, so someone arriving without a fixed interest could find the one that caught them. The programme is planned to extend into additional schools.</p>
+        <p><b>Why it belongs here.</b> Explaining specialised work to people who do not share your background is how a result moves from a bench to a decision &mdash; the same skill as writing a method another lab can follow or justifying a result to a reviewer.</p>
+        <div class="evidence">
+          <span class="evlabel">Source evidence</span>
+          <ul>
+            <li><span class="kind">Web</span><b>DSSLP programme members</b> Listed in the 2022&ndash;23 cohort &mdash; <a href="https://awarnach.mathstat.dal.ca/~joeb/DSSLP/members.html">awarnach.mathstat.dal.ca/~joeb/DSSLP/members.html</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <span class="sectnum">12 — Techniques</span>
+    <h2>Bench and analytical capability</h2>
+    <p class="lede">Everything listed was performed hands-on, not observed. Quality and compliance practice comes from Drumlin Plasma; protein separation and assay from the Ewart and BIOC 3700 labs; construction, cloning and microbiology from the Davey Lab.</p>
+
+    <div class="skillgrid">
+      <div class="skillcol">
+        <h4>Quality &amp; compliance</h4>
+        <ul>
+          <li><b>ISO 9001 quality management system</b> &mdash; working within</li>
+          <li><b>GMP and GDP</b> requirements &mdash; record review against</li>
+          <li><b>SOP execution</b> and controlled laboratory records</li>
+          <li><b>Chain of custody</b> through processing, storage and shipment</li>
+          <li><b>Deviation investigation</b> and root cause with colleagues</li>
+          <li><b>Audit readiness</b> and data integrity practice</li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h4>Protein separation &amp; assay</h4>
+        <ul>
+          <li><b>Size-exclusion chromatography</b> — separation by hydrodynamic size</li>
+          <li><b>SDS-PAGE</b> — denaturing MW separation, purity checks</li>
+          <li><b>ELISA</b> — antigen-specific quantification</li>
+          <li><b>UV-Vis spectrophotometry</b> — A<sub>280</sub> quantification, turbidity</li>
+          <li><b>Ammonium sulfate fractionation</b> and dialysis</li>
+          <li><b>Coupled enzyme assays</b> — TPI–GPDH / NADH at 350 nm</li>
+          <li><b>Bradford-type protein assay</b> — γ-globulin standard curve</li>
+          <li><b>Bradford assay</b> — BSA standard curve, serial dilution into range</li>
+          <li><b>Clinical enzyme assays</b> — LDH, ALT, hexokinase–G6PDH glucose</li>
+          <li><b>Enzyme kinetics</b> — Michaelis–Menten and Lineweaver–Burk</li>
+          <li><b>Inhibition characterisation</b> — competitive, covalent, proteolytic</li>
+          <li><b>Buffer and reagent preparation</b> for aggregation-sensitive samples</li>
+          <li><b>Recombinant protein handling</b> and sample QC</li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h4>Nucleic acid construction</h4>
+        <ul>
+          <li><b>Cyclic ligation assembly</b> — multi-part assembly from annealed duplexes</li>
+          <li><b>Touchdown PCR</b> — gradient anneal for specificity</li>
+          <li><b>SOE-PCR</b> — 4-fragment single-tube splice</li>
+          <li><b>Restriction digest</b> — NdeI / BamHI directional cloning</li>
+          <li><b>Ligation cloning</b> — cycled T4 ligase / PNK reactions</li>
+          <li><b>Site-directed mutagenesis primer design</b></li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h4>Microbiology &amp; cloning</h4>
+        <ul>
+          <li><b>Electrocompetent cell preparation</b> — OD-timed harvest, glycerol washes</li>
+          <li><b>Electroporation</b> — transformation at 1.8 kV with controls</li>
+          <li><b>Transformation efficiency quantification</b> — CFU·µg⁻¹ calculation</li>
+          <li><b>Plasmid mini-prep</b> — alkaline lysis, silica binding</li>
+          <li><b>Glycerol stock banking</b> and sterile culture technique</li>
+          <li><b>Antibiotic selection</b> and plate-based screening</li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h4>Nucleic acid purification &amp; QC</h4>
+        <ul>
+          <li><b>Agarose gel electrophoresis</b> — 2% analytical and preparative</li>
+          <li><b>Gel extraction</b> — NEB Monarch T1020L</li>
+          <li><b>PCR clean-up</b> — NEB Monarch T1030L</li>
+          <li><b>Nucleic acid QC</b> — A₂₆₀/A₂₈₀ and A₂₆₀/A₂₃₀ ratios</li>
+          <li><b>Phenol extraction</b> of DNA and RNA from plant tissue</li>
+          <li><b>PEG precipitation</b> and salting-out fractionation</li>
+          <li><b>Fragment sizing</b> against λ DNA standard curves</li>
+          <li><b>Fluorescent reporter assays</b> — mNeonGreen quantification</li>
+          <li><b>Data analysis</b> — normalisation, s.d., dynamic-range ranking</li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h4>In silico &amp; reporting</h4>
+        <ul>
+          <li><b>UNAFold / DNAMelt / MFold</b> — T<sub>m</sub>, ΔG, dimerisation prediction</li>
+          <li><b>SnapGene</b> — construct mapping and primer design</li>
+          <li><b>Conference-style reporting</b> — poster and seminar presentation</li>
+          <li><b>Primer screening</b> against hybridisation and folding criteria</li>
+          <li><b>Sequence alignment</b> and construct annotation</li>
+          <li><b>Protocol documentation</b> to lab standard</li>
+          <li><b>Reporting to PI</b> — scheduled results review and build planning</li>
+          <li><b>Parallel experimental design</b> across four operator lines</li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h4>Communication &amp; collaboration</h4>
+        <ul>
+          <li><b>Science communication</b> to non-specialist audiences</li>
+          <li><b>Platform design</b> for knowledge exchange and public engagement</li>
+          <li><b>Cross-disciplinary teamwork</b> — lab teams and student cohorts</li>
+          <li><b>Experiment troubleshooting</b> with colleagues under deadline</li>
+          <li><b>Method standardisation</b> so others can reproduce a run</li>
+          <li><b>Program building</b> designed to extend beyond its founders</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Why this transfers</h3>
+    <p>The Davey project is a build pipeline with a quality gate at every stage, run on a shared protocol so four parallel lines would produce comparable material. The Ewart work is the analytical counterpart: orthogonal methods on a sample whose behaviour depends on how it was handled before it reached the instrument. Both run on the same discipline a process-development or protein-characterisation role needs — design before committing reagent, prove each intermediate before passing it forward, standardise preparation so runs can be compared at all, record what the instrument actually said rather than what the protocol predicted, and rank candidates on the metric that reflects the application rather than the one that is easiest to measure.</p>
+  </div>
+</section>
+
+<!-- ================= CREDENTIALS ================= -->
+<section id="credentials">
+  <div class="wrap">
+    <span class="sectnum">13 &mdash; R&eacute;sum&eacute;</span>
+    <h2>The one-page version</h2>
+    <p class="lede">The scannable summary, for a reader who wants the shape of it before the detail. Every entry links to its full treatment above where one exists.</p>
+
+    <p class="cvcontact">Halifax, NS &nbsp;&middot;&nbsp; <a href="mailto:jennyho1505@gmail.com">jennyho1505@gmail.com</a> &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/in/jenny-ho-biochem/">linkedin.com/in/jenny-ho-biochem</a></p>
+
+    <h3 class="grouphead">Experience</h3>
+    <div class="cv">
+      <article class="cvrow">
+        <div class="cvwhen">May &ndash; Oct 2026</div>
+        <div>
+          <h4>Clinical Coordinator <span>&middot; Sentrex Health Solutions Inc</span></h4>
+          <p class="cvsub">Ophthalmology &amp; Visual Sciences Clinic &middot; under Dr. Arif Samad and Dr. Carolina Francisconi</p>
+          <ul>
+            <li>Reconciled digital records against physical inventory to investigate medication and delivery discrepancies, documenting findings and corrective actions to improve data accuracy.</li>
+            <li>Reviewed and abstracted patient chart data into consolidated treatment plan records at physician direction, maintaining confidentiality of personal health information; records adopted by both clinic physicians.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="cvrow">
+        <div class="cvwhen">Nov 2025 &ndash; May 2026</div>
+        <div>
+          <h4>Laboratory / Plasma Processing Technician <span>&middot; Drumlin Plasma Inc</span></h4>
+          <p class="cvsub"><a href="#drumlin">Full detail &rarr;</a></p>
+          <ul>
+            <li>Received, prepared and registered human plasma samples within an ISO 9001 quality management system and GMP-regulated environment, maintaining chain-of-custody records through processing, storage and shipment.</li>
+            <li>Reviewed processing records for completeness, accuracy and compliance with ISO 9001, SOP, GMP and GDP requirements, maintaining documentation readiness for quality review.</li>
+            <li>Identified documentation gaps and processing discrepancies, investigated root causes with colleagues and coordinated corrections to reduce fulfilment errors.</li>
+            <li>Maintained controlled laboratory records supporting data integrity and audit readiness.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="cvrow">
+        <div class="cvwhen">Jan &ndash; Apr 2025</div>
+        <div>
+          <h4>Lab Assistant, Molecular Biology Research <span>&middot; Ewart Laboratory</span></h4>
+          <p class="cvsub"><a href="#ewart">Full detail &rarr;</a></p>
+          <ul>
+            <li>Studied molecular adaptations of marine species, focusing on isolation and characterisation of winter flounder antifreeze proteins and their structure&ndash;function relationships.</li>
+            <li>Purified antifreeze proteins using column chromatography and size-exclusion chromatography (SEC), fractionating proteins from other biomolecules, and screened fractions by ice-crystal morphology.</li>
+            <li>Characterised purified proteins by SDS-PAGE, ELISA and UV-Vis spectroscopy (DeNovix DS-11+), documenting methods that improved run-to-run reproducibility by 35%.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="cvrow">
+        <div class="cvwhen">Jan &ndash; Apr 2024</div>
+        <div>
+          <h4>Research Assistant, Molecular Biology Research <span>&middot; Davey Laboratory</span></h4>
+          <p class="cvsub"><a href="#brief">Full detail &rarr;</a></p>
+          <ul>
+            <li>Engineered synthetic promoter cassettes for gene expression analysis, owning the pTGT operator line end to end.</li>
+            <li>Built and tested constructs by cyclic ligation assembly, touchdown PCR, SOE-PCR, restriction cloning, electroporation and fluorescent reporter assay, achieving 4.0 &times; 10<sup>9</sup> CFU&middot;&micro;g<sup>&minus;1</sup> transformation efficiency.</li>
+            <li>Contributed to development and refinement of SOPs to standardise experimental workflows and support reproducibility.</li>
+            <li>Analysed repressor performance across 14 LacI DNA-binding-domain variants, ranking candidates by dynamic range rather than raw output.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="grouphead">Research experience</h3>
+    <div class="cv">
+      <article class="cvrow">
+        <div class="cvwhen">Jan &ndash; Apr 2024</div>
+        <div>
+          <h4>Protein Research <span>&middot; BIOC 3700 Laboratory</span></h4>
+          <p class="cvsub"><a href="#aldolase">Full detail &rarr;</a></p>
+          <ul>
+            <li>Purified aldolase I from rabbit muscle across four fractions by ammonium sulfate fractionation and dialysis to 8.33-fold enrichment, following SOPs with traceable records for every run; characterised by coupled enzyme assay, Bradford-type protein assay and SDS-PAGE. First and corresponding author on both module reports.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="cvrow">
+        <div class="cvwhen">Jan &ndash; Apr 2024</div>
+        <div>
+          <h4>Human Health Research <span>&middot; BIOC 3300 Laboratory</span></h4>
+          <p class="cvsub"><a href="#additional">Full detail &rarr;</a></p>
+          <ul>
+            <li>Executed protein and metabolite analyses on a patient urine panel &mdash; Bradford protein quantification by standard curve, plus coupled enzymatic assays for LDH, ALT and glucose &mdash; and delivered the integrated diagnosis confirming diagnostic marker trends for kidney dysfunction.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="cvrow">
+        <div class="cvwhen">Sep &ndash; Dec 2023</div>
+        <div>
+          <h4>Biochemistry Research <span>&middot; BIOC 3400 Laboratory</span></h4>
+          <p class="cvsub"><a href="#additional">Full detail &rarr;</a></p>
+          <ul>
+            <li>Extracted, purified and analysed wheat DNA and RNA for gene expression studies; assessed purity spectrophotometrically, sized fragments against a &lambda; DNA standard curve after EcoRI digestion, and designed primers in SnapGene for the drought-response gene TaNAC69-1.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="cvrow">
+        <div class="cvwhen">2022 &ndash; 2023</div>
+        <div>
+          <h4>Member, Founding Cohort <span>&middot; Dalhousie Science Scholars and Leaders Program</span></h4>
+          <p class="cvsub"><a href="#additional">Full detail &rarr;</a></p>
+          <ul>
+            <li>Built an interactive platform applying social-media principles to science communication, encouraging knowledge exchange across a range of scientific fields, with a plan to extend into additional schools.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="grouphead">Education, certification and tooling</h3>
+
+    <div class="skillgrid">
+      <div class="skillcol">
+        <h4>Education</h4>
+        <ul>
+          <li><b>BSc, Biochemistry and Molecular Biology</b> with Mathematics &mdash; Dalhousie University, Halifax NS. Graduated.</li>
+        </ul>
+        <h4 style="margin-top:20px">Languages</h4>
+        <ul>
+          <li><b>English</b></li>
+          <li><b>Vietnamese</b> &mdash; fluent</li>
+          <li><b>French</b> &mdash; intermediate</li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h4>Biosafety &amp; containment</h4>
+        <ul>
+          <li><b>Containment Level 2</b> operational practices</li>
+          <li><b>Biological Safety Cabinet Certifier</b></li>
+          <li><b>Biosafety</b> and <b>Biosecurity</b></li>
+          <li><b>Local Risk Assessments</b></li>
+          <li><b>Autoclave</b> operation</li>
+          <li><b>Bloodborne pathogens</b></li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h4>Safety &amp; regulatory training</h4>
+        <ul>
+          <li><b>WHMIS</b> and <b>Safety Data Sheets</b></li>
+          <li><b>Occupational Health &amp; Safety</b></li>
+          <li><b>PPE</b> practices</li>
+          <li><b>TCPS 2</b> &mdash; research ethics, human participants</li>
+          <li><b>GLP / GMP</b> and SOP practice</li>
+        </ul>
+      </div>
+      <div class="skillcol">
+        <h4>Software &amp; tooling</h4>
+        <ul>
+          <li><b>R Studio</b> &mdash; statistical analysis</li>
+          <li><b>PyMOL</b> &mdash; molecular visualisation</li>
+          <li><b>SnapGene</b> and primer design tools</li>
+          <li><b>Tableau</b> &mdash; data visualisation</li>
+          <li><b>EMR</b> &mdash; electronic medical records</li>
+          <li><b>MS Office</b>, QuickBooks</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="evidence">
+      <span class="evlabel">Source evidence</span>
+      <ul>
+        <li><span class="kind">CV</span><b>Full r&eacute;sum&eacute;</b> Complete employment history, education, certifications and technical skills. The content of this section and the work-experience entries throughout is drawn from it.</li>
+      </ul>
+      <div class="evthumbs">
+        <button class="evthumb" type="button" data-doc="resume"><img src="docs/thumb-resume.jpg" alt="R&eacute;sum&eacute; &mdash; Jenny Ho" loading="lazy"><span><b>R&eacute;sum&eacute; &mdash; Jenny Ho</b>Curriculum vitae &middot; 1 page</span></button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= REFS ================= -->
+<section id="refs">
+  <div class="wrap">
+    <span class="sectnum">14 — Key literature</span>
+    <h2>Grounding</h2>
+    <p class="lede" style="font-size:.98rem">Grouped by placement: antifreeze protein and amyloid background for the Ewart work, promoter architecture and assembly methods for the Davey work.</p>
+    <ol class="refs">
+      <li>Ewart KV, Lin Q, Hew CL. Structure, function and evolution of antifreeze proteins. <em>Cell Mol Life Sci</em> 1999;55(2):271–83.</li>
+      <li>Graether SP, Slupsky CM, Davies PL, Sykes BD. Freezing of a fish antifreeze protein results in amyloid fibril formation. <em>Biophys J</em> 2003;84(1):552–7.</li>
+      <li>Dubé MP, <em>et al.</em> Rapid amyloid fibril formation by a winter flounder antifreeze protein requires specific interaction with ice. <em>FEBS Lett</em> 2016;590(8):1109–18.</li>
+      <li>Davies PL. Ice-binding proteins: a remarkable diversity of structures for stopping and starting ice growth. <em>Trends Biochem Sci</em> 2014;39(11):548–55.</li>
+      <li>Pirovich DB, Da'dara AA, Skelly PJ. Multifunctional fructose 1,6-bisphosphate aldolase as a therapeutic target. <em>Front Mol Biosci</em> 2021;8:719678.</li>
+      <li>Takahashi K. The reaction of phenylglyoxal with arginine residues in proteins. <em>J Biol Chem</em> 1968;243(23):6171–9.</li>
+      <li>Choi KH, Shi J, Hopkins CE, Tolan DR, Allen KN. Snapshots of catalysis: the structure of fructose-1,6-(bis)phosphate aldolase covalently bound to the substrate dihydroxyacetone phosphate. <em>Biochemistry</em> 2001;40(46):13868–75.</li>
+      <li>Spolter PD, Adelman RC, Weinhouse S. Distinctive properties of native and carboxypeptidase-treated aldolases of rabbit muscle and liver. <em>J Biol Chem</em> 1965;240(3):1327–37.</li>
+      <li>Zhang Y, Cremer PS. Chemistry of Hofmeister anions and osmolytes. <em>Annu Rev Phys Chem</em> 2010;61:63–83.</li>
+      <li>Chen D, Richardson T, Chai S, <em>et al.</em> Drought-up-regulated TaNAC69-1 is a transcriptional repressor of TaSHY2 and TaIAA7, and enhances root length and biomass in wheat. <em>Plant Cell Physiol</em> 2016;57(10):2076–90.</li>
+      <li>Garcia HG, Sanchez A, Boedicker JQ, <em>et al.</em> Operator sequence alters gene expression independently of transcription factor occupancy in bacteria. <em>Cell Reports</em> 2012;2(1):150–61.</li>
+      <li>Oehler S, Amouyal M, Kolkhof P, <em>et al.</em> Quality and position of the three lac operators of E. coli define efficiency of repression. <em>EMBO J</em> 1994;13(14):3348–55.</li>
+      <li>Milk L, Daber R, Lewis M. Functional rules for lac repressor–operator associations and implications for protein–DNA interactions. <em>Protein Sci</em> 2010;19(6):1162–72.</li>
+      <li>Davey JA, Wilson CJ. Engineered signal-coupled inducible promoters: measuring the apparent RNA-polymerase resource budget. <em>Nucleic Acids Res</em> 2020;48(17):9995–10012.</li>
+      <li>Lou C, Stanton B, Chen YJ, <em>et al.</em> Ribozyme-based insulator parts buffer synthetic circuits from genetic context. <em>Nat Biotechnol</em> 2012;30(11):1137–42.</li>
+      <li>Shaner NC, Lambert GG, Chammas A, <em>et al.</em> A bright monomeric green fluorescent protein derived from Branchiostoma lanceolatum. <em>Nat Methods</em> 2013;10(5):407–9.</li>
+      <li>Zarghampoor F, Behzad-Behbahani A, Azarpira N, <em>et al.</em> A single tube overlap extension PCR method for splicing of multiple DNA fragments. <em>Avicenna J Med Biotechnol</em> 2020;12(1):37–43.</li>
+      <li>Green MR, Sambrook J. Touchdown polymerase chain reaction (PCR). <em>Cold Spring Harb Protoc</em> 2018;2018(5).</li>
+      <li>Horspool DR, Coope RJ, Holt RA. Efficient assembly of very short oligonucleotides using T4 DNA ligase. <em>BMC Res Notes</em> 2010;3:291.</li>
+      <li>Lucena-Aguilar G, Sánchez-López AM, Barberán-Aceituno C, <em>et al.</em> DNA source selection for downstream applications based on DNA quality indicators analysis. <em>Biopreserv Biobank</em> 2016;14(4):264–70.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <span class="clabel">Contact</span>
+        <p class="cname">Jenny Ho</p>
+      </div>
+      <div class="clinks">
+        <a href="mailto:jennyho1505@gmail.com">jennyho1505@gmail.com</a>
+        <a href="https://www.linkedin.com/in/jenny-ho-biochem/">linkedin.com/in/jenny-ho-biochem</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var DATA = [
+    {v:"ASN", e0:0.048, s0:0.013, e2:0.498, s2:0.020},
+    {v:"KSN", e0:0.053, s0:0.004, e2:0.747, s2:0.037},
+    {v:"PSN", e0:0.036, s0:0.002, e2:0.448, s2:0.018},
+    {v:"TSN", e0:0.105, s0:0.013, e2:0.915, s2:0.043},
+    {v:"AAN", e0:0.165, s0:0.007, e2:0.925, s2:0.026},
+    {v:"AGN", e0:0.312, s0:0.035, e2:1.015, s2:0.028},
+    {v:"CAN", e0:0.408, s0:0.022, e2:1.038, s2:0.029},
+    {v:"GAN", e0:0.209, s0:0.041, e2:0.963, s2:0.027},
+    {v:"HAN", e0:0.089, s0:0.005, e2:0.929, s2:0.026},
+    {v:"IAN", e0:0.066, s0:0.013, e2:0.553, s2:0.015},
+    {v:"IAY", e0:0.156, s0:0.039, e2:0.938, s2:0.026},
+    {v:"IGN", e0:0.160, s0:0.032, e2:0.968, s2:0.027},
+    {v:"SAH", e0:0.364, s0:0.046, e2:1.092, s2:0.031},
+    {v:"SAN", e0:0.086, s0:0.004, e2:0.756, s2:0.021}
+  ];
+  DATA.forEach(function(d){ d.fold = d.e2 / d.e0; });
+
+  var NS = "http://www.w3.org/2000/svg";
+  function el(n, a){
+    var e = document.createElementNS(NS, n);
+    if (a) for (var k in a) e.setAttribute(k, a[k]);
+    return e;
+  }
+  function fmt(n, p){ return n.toFixed(p == null ? 3 : p); }
+
+  /* rounded only on the data end, anchored to the baseline */
+  function barPathH(x0, y, w, h, r){
+    r = Math.min(r, w, h/2);
+    return "M"+x0+","+y+" H"+(x0+w-r)+" A"+r+","+r+" 0 0 1 "+(x0+w)+","+(y+r)+
+           " V"+(y+h-r)+" A"+r+","+r+" 0 0 1 "+(x0+w-r)+","+(y+h)+" H"+x0+" Z";
+  }
+  function barPathV(x, yTop, w, hBase, r){
+    var h = hBase - yTop;
+    r = Math.min(r, w/2, h);
+    return "M"+x+","+hBase+" V"+(yTop+r)+" A"+r+","+r+" 0 0 1 "+(x+r)+","+yTop+
+           " H"+(x+w-r)+" A"+r+","+r+" 0 0 1 "+(x+w)+","+(yTop+r)+" V"+hBase+" Z";
+  }
+
+  function tip(holder, tt){
+    return {
+      show: function(evt, html){
+        tt.innerHTML = html;
+        var hb = holder.getBoundingClientRect();
+        tt.style.left = (evt.clientX - hb.left) + "px";
+        tt.style.top  = (evt.clientY - hb.top) + "px";
+        tt.style.opacity = 1;
+      },
+      hide: function(){ tt.style.opacity = 0; }
+    };
+  }
+
+  /* ---------------- Chart 1: fold induction, horizontal ---------------- */
+  (function(){
+    var svg = document.getElementById("svg-fold");
+    var T = tip(document.getElementById("card-fold"), document.getElementById("tt-fold"));
+    var W = 700, H = 450, L = 58, R = 54, TOP = 34, BOT = 34;
+    var rows = DATA.slice().sort(function(a,b){ return b.fold - a.fold; });
+    var plotW = W - L - R, plotH = H - TOP - BOT;
+    var band = plotH / rows.length;
+    var barH = Math.min(18, band - 7);
+    var max = 15;
+    var sx = function(v){ return L + (v / max) * plotW; };
+
+    // gridlines
+    [0,3,6,9,12,15].forEach(function(g){
+      svg.appendChild(el("line", {x1:sx(g), x2:sx(g), y1:TOP-8, y2:TOP+plotH,
+        stroke:"var(--grid)", "stroke-width":1}));
+      var t = el("text", {x:sx(g), y:TOP-14, "text-anchor":"middle", "class":"tick"});
+      t.textContent = g + "×";
+      svg.appendChild(t);
+    });
+    svg.appendChild(el("line", {x1:L, x2:L, y1:TOP-8, y2:TOP+plotH,
+      stroke:"var(--baseline)", "stroke-width":1}));
+
+    rows.forEach(function(d, i){
+      var y = TOP + i*band + (band - barH)/2;
+      var w = sx(d.fold) - L;
+      var g = el("g", {"class":"barg"});
+
+      var p = el("path", {d:barPathH(L, y, w, barH, 4), fill:"var(--series-1)", "class":"bar"});
+      g.appendChild(p);
+
+      var lab = el("text", {x:L-10, y:y+barH/2+3.5, "text-anchor":"end", "class":"vlab"});
+      lab.textContent = d.v;
+      g.appendChild(lab);
+
+      var val = el("text", {x:sx(d.fold)+8, y:y+barH/2+3.5, "class":"vlab"});
+      val.textContent = fmt(d.fold,1) + "×";
+      g.appendChild(val);
+
+      var hit = el("rect", {x:L, y:TOP+i*band, width:plotW, height:band, "class":"hit"});
+      g.appendChild(hit);
+
+      var html = "<b>"+d.v+"</b><br>fold induction "+fmt(d.fold,1)+"×<br>E₀ "+fmt(d.e0)+" · E₂ "+fmt(d.e2);
+      g.addEventListener("mousemove", function(e){ T.show(e, html); });
+      g.addEventListener("mouseleave", T.hide);
+      svg.appendChild(g);
+    });
+
+    var ax = el("text", {x:L + plotW/2, y:H-8, "text-anchor":"middle", "class":"axlabel"});
+    ax.textContent = "fold induction  (E₂ / E₀)";
+    svg.appendChild(ax);
+  })();
+
+  /* ---------------- Chart 2: grouped E0 / E2 with error bars ---------------- */
+  (function(){
+    var svg = document.getElementById("svg-expr");
+    var T = tip(document.getElementById("card-expr"), document.getElementById("tt-expr"));
+    var W = 860, H = 400, L = 52, R = 18, TOP = 20, BOT = 56;
+    var plotW = W - L - R, plotH = H - TOP - BOT;
+    var base = TOP + plotH;
+    var max = 1.2;
+    var sy = function(v){ return base - (v / max) * plotH; };
+    var band = plotW / DATA.length;
+    var bw = Math.min(13, (band - 8) / 2);
+    var gap = 2; // surface gap between adjacent fills
+
+    // gridlines + y ticks
+    [0,0.2,0.4,0.6,0.8,1.0,1.2].forEach(function(g){
+      svg.appendChild(el("line", {x1:L, x2:L+plotW, y1:sy(g), y2:sy(g),
+        stroke: g===0 ? "var(--baseline)" : "var(--grid)", "stroke-width":1}));
+      var t = el("text", {x:L-9, y:sy(g)+3.5, "text-anchor":"end", "class":"tick"});
+      t.textContent = g.toFixed(1);
+      svg.appendChild(t);
+    });
+
+    DATA.forEach(function(d, i){
+      var cx = L + i*band + band/2;
+      var x0 = cx - bw - gap/2;
+      var x1 = cx + gap/2;
+      var g = el("g", {"class":"barg"});
+
+      g.appendChild(el("path", {d:barPathV(x0, sy(d.e0), bw, base, 4),
+        fill:"var(--series-1)", "class":"bar"}));
+      g.appendChild(el("path", {d:barPathV(x1, sy(d.e2), bw, base, 4),
+        fill:"var(--series-2)", "class":"bar"}));
+
+      // error bars
+      [[x0+bw/2, d.e0, d.s0],[x1+bw/2, d.e2, d.s2]].forEach(function(e){
+        var mx = e[0], lo = sy(e[1]-e[2]), hi = sy(e[1]+e[2]);
+        g.appendChild(el("line", {x1:mx, x2:mx, y1:hi, y2:lo,
+          stroke:"var(--ink-2)", "stroke-width":1.25}));
+        g.appendChild(el("line", {x1:mx-3.5, x2:mx+3.5, y1:hi, y2:hi,
+          stroke:"var(--ink-2)", "stroke-width":1.25}));
+        g.appendChild(el("line", {x1:mx-3.5, x2:mx+3.5, y1:lo, y2:lo,
+          stroke:"var(--ink-2)", "stroke-width":1.25}));
+      });
+
+      var lab = el("text", {x:cx, y:base+17, "text-anchor":"middle", "class":"vlab"});
+      lab.textContent = d.v;
+      svg.appendChild(lab);
+
+      g.appendChild(el("rect", {x:L+i*band, y:TOP, width:band, height:plotH, "class":"hit"}));
+
+      var html = "<b>"+d.v+"</b><br>E₀ "+fmt(d.e0)+" ± "+fmt(d.s0)+
+                 "<br>E₂ "+fmt(d.e2)+" ± "+fmt(d.s2)+
+                 "<br>fold "+fmt(d.fold,1)+"×";
+      g.addEventListener("mousemove", function(e){ T.show(e, html); });
+      g.addEventListener("mouseleave", T.hide);
+      svg.appendChild(g);
+    });
+
+    var ay = el("text", {x:14, y:TOP+plotH/2, "class":"axlabel",
+      transform:"rotate(-90 14 "+(TOP+plotH/2)+")", "text-anchor":"middle"});
+    ay.textContent = "fractional expression";
+    svg.appendChild(ay);
+
+    var ax = el("text", {x:L+plotW/2, y:H-10, "text-anchor":"middle", "class":"axlabel"});
+    ax.textContent = "LacI DNA-binding-domain triple mutant";
+    svg.appendChild(ax);
+  })();
+
+  /* ---------------- table view ---------------- */
+  (function(){
+    var tb = document.getElementById("expr-tbody");
+    DATA.forEach(function(d){
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td class='num'>"+d.v+"</td>"+
+        "<td class='num'>"+fmt(d.e0)+"</td><td class='num'>"+fmt(d.s0)+"</td>"+
+        "<td class='num'>"+fmt(d.e2)+"</td><td class='num'>"+fmt(d.s2)+"</td>"+
+        "<td class='num'>"+fmt(d.fold,1)+"×</td>";
+      tb.appendChild(tr);
+    });
+
+    var bC = document.getElementById("btn-chart"),
+        bT = document.getElementById("btn-table"),
+        chart = document.getElementById("svg-expr").parentNode,
+        tbl = document.getElementById("expr-table"),
+        legend = document.querySelector("#card-expr .legend");
+
+    function set(showTable){
+      bC.setAttribute("aria-pressed", String(!showTable));
+      bT.setAttribute("aria-pressed", String(showTable));
+      chart.hidden = showTable;
+      legend.hidden = showTable;
+      tbl.hidden = !showTable;
+    }
+    bC.addEventListener("click", function(){ set(false); });
+    bT.addEventListener("click", function(){ set(true); });
+  })();
+})();
+</script>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Source document viewer">
+  <div class="lbbar">
+    <span class="lbcap" id="lbcap"></span>
+    <span class="lbnav">
+      <button type="button" id="lbprev" aria-label="Previous page">&larr;</button>
+      <span class="lbcount" id="lbcount"></span>
+      <button type="button" id="lbnext" aria-label="Next page">&rarr;</button>
+      <button type="button" id="lbclose">Close &times;</button>
+    </span>
+  </div>
+  <img id="lbimg" alt="">
+</div>
+<script>
+(function(){
+  var DOCS = {"davey": {"t": "Experiential Learning Final Report — BIOC 3620.03", "p": ["docs/davey-01.jpg", "docs/davey-02.jpg", "docs/davey-03.jpg", "docs/davey-04.jpg", "docs/davey-05.jpg", "docs/davey-06.jpg", "docs/davey-07.jpg", "docs/davey-08.jpg", "docs/davey-09.jpg", "docs/davey-10.jpg", "docs/davey-11.jpg", "docs/davey-12.jpg", "docs/davey-13.jpg", "docs/davey-14.jpg", "docs/davey-15.jpg", "docs/davey-16.jpg", "docs/davey-17.jpg", "docs/davey-18.jpg", "docs/davey-19.jpg", "docs/davey-20.jpg", "docs/davey-21.jpg", "docs/davey-22.jpg", "docs/davey-23.jpg", "docs/davey-24.jpg", "docs/davey-25.jpg", "docs/davey-26.jpg", "docs/davey-27.jpg", "docs/davey-28.jpg", "docs/davey-29.jpg", "docs/davey-30.jpg", "docs/davey-31.jpg", "docs/davey-32.jpg", "docs/davey-33.jpg", "docs/davey-34.jpg", "docs/davey-35.jpg"]}, "inquiry": {"t": "A Complete Examination of Aldolase Inhibition", "p": ["docs/inquiry-01.jpg", "docs/inquiry-02.jpg", "docs/inquiry-03.jpg", "docs/inquiry-04.jpg", "docs/inquiry-05.jpg", "docs/inquiry-06.jpg", "docs/inquiry-07.jpg", "docs/inquiry-08.jpg", "docs/inquiry-09.jpg", "docs/inquiry-10.jpg", "docs/inquiry-11.jpg", "docs/inquiry-12.jpg", "docs/inquiry-13.jpg", "docs/inquiry-14.jpg", "docs/inquiry-15.jpg"]}, "found": {"t": "The Assessment of Purity and Isolation of Aldolase I", "p": ["docs/found-01.jpg", "docs/found-02.jpg", "docs/found-03.jpg", "docs/found-04.jpg", "docs/found-05.jpg", "docs/found-06.jpg", "docs/found-07.jpg", "docs/found-08.jpg", "docs/found-09.jpg", "docs/found-10.jpg", "docs/found-11.jpg", "docs/found-12.jpg", "docs/found-13.jpg", "docs/found-14.jpg"]}, "pres3700": {"t": "Inhibition and Kinetics of FBA", "p": ["docs/pres3700-01.jpg", "docs/pres3700-02.jpg", "docs/pres3700-03.jpg", "docs/pres3700-04.jpg", "docs/pres3700-05.jpg", "docs/pres3700-06.jpg", "docs/pres3700-07.jpg", "docs/pres3700-08.jpg", "docs/pres3700-09.jpg", "docs/pres3700-10.jpg", "docs/pres3700-11.jpg", "docs/pres3700-12.jpg", "docs/pres3700-13.jpg", "docs/pres3700-14.jpg", "docs/pres3700-15.jpg", "docs/pres3700-16.jpg", "docs/pres3700-17.jpg", "docs/pres3700-18.jpg", "docs/pres3700-19.jpg", "docs/pres3700-20.jpg", "docs/pres3700-21.jpg", "docs/pres3700-22.jpg", "docs/pres3700-23.jpg", "docs/pres3700-24.jpg", "docs/pres3700-25.jpg", "docs/pres3700-26.jpg"]}, "pres3300": {"t": "BIOC 3300 Patient Report", "p": ["docs/pres3300-01.jpg", "docs/pres3300-02.jpg", "docs/pres3300-03.jpg", "docs/pres3300-04.jpg", "docs/pres3300-05.jpg", "docs/pres3300-06.jpg", "docs/pres3300-07.jpg", "docs/pres3300-08.jpg", "docs/pres3300-09.jpg", "docs/pres3300-10.jpg", "docs/pres3300-11.jpg", "docs/pres3300-12.jpg", "docs/pres3300-13.jpg", "docs/pres3300-14.jpg", "docs/pres3300-15.jpg", "docs/pres3300-16.jpg", "docs/pres3300-17.jpg"]}, "poster": {"t": "NAC69-1 Wheat Genome Isolation and Analysis", "p": ["docs/poster-01.jpg"]}, "resume": {"t": "Résumé — Jenny Ho", "p": ["docs/resume-01.jpg"]}};
+  var lb=document.getElementById('lb'), im=document.getElementById('lbimg'),
+      cap=document.getElementById('lbcap'), cnt=document.getElementById('lbcount'),
+      prev=document.getElementById('lbprev'), next=document.getElementById('lbnext');
+  var cur=null, idx=0;
+  function show(){
+    var d=DOCS[cur]; if(!d) return;
+    if(idx<0) idx=0; if(idx>=d.p.length) idx=d.p.length-1;
+    im.src=d.p[idx]; im.alt=d.t+', page '+(idx+1);
+    cap.textContent=d.t; cnt.textContent=(idx+1)+' / '+d.p.length;
+    var one=d.p.length<2;
+    prev.disabled=(idx===0); next.disabled=(idx===d.p.length-1);
+    prev.style.display=next.style.display=cnt.style.display=one?'none':'';
+    if(idx+1<d.p.length){ var n=new Image(); n.src=d.p[idx+1]; }
+  }
+  function open(doc){ cur=doc; idx=0; lb.classList.add('open'); document.body.style.overflow='hidden'; show(); }
+  function close(){ lb.classList.remove('open'); im.removeAttribute('src'); cur=null; document.body.style.overflow=''; }
+  document.addEventListener('click', function(e){
+    var t=e.target.closest ? e.target.closest('.evthumb') : null;
+    if(t && t.getAttribute('data-doc')){ e.preventDefault(); open(t.getAttribute('data-doc')); return; }
+    if(e.target.id==='lbprev'){ idx--; show(); return; }
+    if(e.target.id==='lbnext'){ idx++; show(); return; }
+    if(e.target===im) return;
+    if(e.target===lb || e.target.id==='lbclose') close();
+  });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') close();
+    else if(e.key==='ArrowLeft'){ idx--; show(); }
+    else if(e.key==='ArrowRight'){ idx++; show(); }
+  });
+})();
+</script>
+</body>
+</html>
