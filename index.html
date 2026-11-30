@@ -129,6 +129,7 @@
   .pos h3{margin:0 0 5px;font-size:1.2rem;font-weight:700;letter-spacing:-.018em}
   .pos .where{font-size:14px;color:var(--ink-2);margin:0 0 13px;font-weight:500}
   .pos .where span{color:var(--ink-3);padding:0 2px}
+  .pos p.plain{font-size:15.6px;line-height:1.6;color:var(--ink);margin:0 0 14px;max-width:66ch;border-left:3px solid var(--accent-soft);padding-left:14px}
   .pos p.sum{margin:0 0 12px;font-size:14.6px;color:var(--ink-2)}
   .pos ul.taglist{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
   .pos ul.taglist li{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--rule);border-radius:4px;padding:3px 8px}
@@ -352,23 +353,24 @@
   <div class="topbar-in">
     <span class="brandmark">Jenny Ho · Research Portfolio</span>
     <div class="navlinks">
+      <a href="#how">How I work</a>
       <a href="#experience">Experience</a>
-      <a href="#" data-project="work">Work</a>
       <a href="#" data-project="davey">Davey</a>
       <a href="#" data-project="ewart">Ewart</a>
       <a href="#" data-project="aldolase">Aldolase</a>
-      <a href="#" data-project="additional">Additional</a>
-      <a href="#skills">Techniques</a>
+      <a href="#" data-project="additional">More labs</a>
+      <a href="#skills">Skills</a>
       <a href="#credentials">R&eacute;sum&eacute;</a>
+      <a href="#next">Next</a>
     </div>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">Regulated laboratory operations · Protein biochemistry · Molecular biology</p>
-    <h1>Regulated healthcare operations, built on five labs of protein and nucleic acid work</h1>
-    <p class="standfirst">Two roles in regulated healthcare environments &mdash; processing and documenting human plasma for the in vitro diagnostics supply chain under an ISO 9001 quality management system, then coordinating clinical records in an ophthalmology clinic. Behind that, five university laboratory projects spanning the width of the protein pipeline &mdash; building the DNA constructs that control expression, purifying the proteins, and measuring what makes an enzyme stop working.</p>
+    <p class="eyebrow">Jenny Ho &middot; Biochemistry &amp; molecular biology &middot; Halifax, NS</p>
+    <h1>A result you can&rsquo;t trace isn&rsquo;t a result.</h1>
+    <p class="standfirst">Five of the six inhibition experiments in my third-year project contradicted the model they were meant to confirm. The PCR in my wheat project failed outright &mdash; including the control. Both are in here, with the reports attached, because in each case the useful output was knowing <em>why</em>. That habit is now the job: processing and documenting human plasma under an ISO 9001 quality system, then coordinating clinical records for two ophthalmologists.</p>
     <dl class="idblock">
       <div><dt>Institution</dt><dd>Dalhousie University, Halifax NS</dd></div>
       <div><dt>Experience</dt><dd>2 industry roles · 5 laboratory projects · 1 outreach programme</dd></div>
@@ -380,10 +382,34 @@
 
 <main>
 
+<section id="how">
+  <div class="wrap">
+    <span class="sectnum">01 &mdash; How I work</span>
+    <h2>Three things I do, whatever the bench</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="cardtag">01</span>
+        <h4>Write down what happened, not what should have</h4>
+        <p>A sample was destroyed in a lab accident and the yield halved; the report says so. An assay consumed the very molecule it was measuring; the report says that too. Every number in this portfolio can be opened and checked against the page it came from.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">02</span>
+        <h4>Chase a strange result to its cause</h4>
+        <p>When three inhibitors moved the kinetics the wrong way, the answer wasn&rsquo;t to quietly refit the curve &mdash; it was a wrong substrate concentration, a reagent added in the wrong order, and an incubation run three times too long. Each one got named and each one got a fix.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">03</span>
+        <h4>Measure the thing that matters, not the thing that&rsquo;s easy</h4>
+        <p>Ranking repressors by how much protein they make picks the wrong ones. Ranking them by how far they swing between off and on picks the switches. Same data, opposite answer &mdash; the metric is the decision.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= EXPERIENCE ================= -->
 <section id="experience">
   <div class="wrap">
-    <span class="sectnum">01 — Experience</span>
+    <span class="sectnum">02 — Experience</span>
     <h2>Work and laboratory experience</h2>
     <p class="lede">The university projects cover the width of the protein pipeline: get the nucleic acids out and prove they are clean, build a construct that makes a cell produce what you want, purify the protein, measure what makes it stop. The two industry roles are where that work meets a quality system &mdash; where the record of what you did is part of what you deliver.</p>
 
@@ -394,6 +420,7 @@
         <div>
           <h3>Clinical Coordinator</h3>
           <p class="where">Sentrex Health Solutions Inc <span>&middot;</span> under Dr. Arif Samad and Dr. Carolina Francisconi</p>
+          <p class="plain">Clinic records and physical stock should tell the same story. When they didn&rsquo;t, I found where the two had diverged.</p>
           <ul class="sumlist">
             <li>Reconciled digital records against physical inventory to investigate medication and delivery discrepancies, documenting findings and corrective actions.</li>
             <li>Abstracted patient chart data into consolidated treatment plan records, under confidentiality of personal health information.</li>
@@ -409,6 +436,7 @@
         <div>
           <h3>Laboratory / Plasma Processing Technician</h3>
           <p class="where">Drumlin Plasma Inc &middot; in vitro diagnostics supply chain</p>
+          <p class="plain">Donated blood plasma becomes the raw material diagnostic tests are built on. My job was making sure every sample&rsquo;s history was complete, correct and checkable.</p>
           <ul class="sumlist">
             <li>Received, prepared and registered human plasma samples under SOPs inside an ISO 9001 quality management system.</li>
             <li>Maintained chain-of-custody records through processing, storage and shipment.</li>
@@ -435,6 +463,7 @@
         <div>
           <h3>Lab Assistant — Molecular Biology Research</h3>
           <p class="where">Ewart Laboratory · antifreeze proteins, proteostasis and cold adaptation</p>
+          <p class="plain">Some fish survive water cold enough to freeze them, because they make a protein that sticks to ice and stops it growing. I purified that protein and watched what it did to ice crystals.</p>
           <ul class="sumlist">
             <li>Purified winter flounder antifreeze proteins by column and size-exclusion chromatography, screening fractions by ice-crystal morphology.</li>
             <li>Characterised them by SDS-PAGE, ELISA and UV-Vis, and prepared the reagents, buffers and samples feeding the panel.</li>
@@ -450,6 +479,7 @@
         <div>
           <h3>Undergraduate Researcher — Experiential Placement</h3>
           <p class="where">Davey Laboratory · synthetic promoter engineering (BIOC 3620)</p>
+          <p class="plain">DNA has switches that set how much protein a cell makes. I built a library of them so the lab could test which switch settings actually work.</p>
           <ul class="sumlist">
             <li>Owned one operator line of a combinatorial promoter library end to end — oligo design through assembly, amplification, splicing, cloning and transformation.</li>
             <li>Achieved <b>4.0 × 10<sup>9</sup> CFU·µg<sup>−1</sup></b> transformation efficiency.</li>
@@ -465,6 +495,7 @@
         <div>
           <h3>Protein Purification &amp; Enzyme Kinetics</h3>
           <p class="where">BIOC 3700 Laboratory · first and corresponding author on both reports</p>
+          <p class="plain">I pulled an enzyme out of rabbit muscle, cleaned it up, then tried five ways to stop it working &mdash; and worked out why most of them didn&rsquo;t.</p>
           <ul class="sumlist">
             <li>Purified aldolase I from rabbit muscle across four fractions to <b>8.33-fold enrichment</b>.</li>
             <li>Carried the purest fraction into six kinetic experiments against covalent and non-covalent inhibitors.</li>
@@ -480,6 +511,7 @@
         <div>
           <h3>Clinical Biochemistry &mdash; Diagnostic Case Study</h3>
           <p class="where">BIOC 3300 Laboratory &middot; four-person team</p>
+          <p class="plain">One patient&rsquo;s urine sample, six tests, and a list of diseases to rule in or out. I measured the protein and delivered the diagnosis.</p>
           <ul class="sumlist">
             <li>Worked up a patient urine sample across a six-assay panel — dipstick, creatinine, total protein, LDH, ALT and glucose.</li>
             <li>Ran the Bradford protein quantification, diluting the sample into the standard curve’s linear range.</li>
@@ -495,6 +527,7 @@
         <div>
           <h3>Nucleic Acid Extraction &amp; Analysis</h3>
           <p class="where">BIOC 3400 Laboratory · with Lan Dang</p>
+          <p class="plain">I extracted DNA and RNA from wheat to find a gene that helps the plant survive drought. The copying step failed &mdash; and working out why was the useful part.</p>
           <ul class="sumlist">
             <li>Extracted and purified DNA and both high- and low-molecular-weight RNA from wheat germ.</li>
             <li>Assessed purity spectrophotometrically and sized fragments against a λ DNA standard curve after EcoRI digestion.</li>
@@ -510,6 +543,7 @@
         <div>
           <h3>Member, Founding Cohort — Science Communication</h3>
           <p class="where">Dalhousie Science Scholars and Leaders Program (DSSLP)</p>
+          <p class="plain">Science mostly gets shared in places nobody visits. We built something that works the way people already use the internet.</p>
           <ul class="sumlist">
             <li>Built an interactive platform applying social-media principles to science communication.</li>
             <li>Designed for breadth — many scientific fields rather than one — with a plan to extend into additional schools.</li>
@@ -545,7 +579,7 @@
 <!-- ================= SKILLS ================= -->
 <section id="skills">
   <div class="wrap">
-    <span class="sectnum">02 — Techniques</span>
+    <span class="sectnum">03 — Techniques</span>
     <h2>Bench and analytical capability</h2>
     <p class="lede">Everything listed was performed hands-on, not observed. Quality and compliance practice comes from Drumlin Plasma; protein separation and assay from the Ewart and BIOC 3700 labs; construction, cloning and microbiology from the Davey Lab.</p>
 
@@ -649,7 +683,7 @@
 <!-- ================= CREDENTIALS ================= -->
 <section id="credentials">
   <div class="wrap">
-    <span class="sectnum">03 &mdash; R&eacute;sum&eacute;</span>
+    <span class="sectnum">04 &mdash; R&eacute;sum&eacute;</span>
     <h2>The one-page version</h2>
     <p class="lede">The scannable summary, for a reader who wants the shape of it before the detail. Every entry links to its full treatment above where one exists.</p>
 
@@ -814,10 +848,40 @@
   </div>
 </section>
 
+<section id="next">
+  <div class="wrap">
+    <span class="sectnum">05 &mdash; Where this goes next</span>
+    <h2>What I want to do more of</h2>
+    <p class="lede">The move from university benches into a regulated plasma operation wasn&rsquo;t a change of subject. It was the same work with consequences attached &mdash; and it&rsquo;s the direction I want to keep going in.</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="cardtag">Next</span>
+        <h4>Analytical development and method QC</h4>
+        <p>The through-line of every project here is a measurement someone has to be able to trust: a purity ratio, a standard curve, a fold-purification number, a chain-of-custody record. I want to be the person who decides whether a method is sound before anyone builds on it.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Next</span>
+        <h4>Quality systems in diagnostics and biologics</h4>
+        <p>ISO 9001, GMP and GDP record review at Drumlin taught me what an auditable result actually costs. I&rsquo;d rather work where that cost is taken seriously &mdash; diagnostics, plasma products, biologics manufacturing &mdash; than where documentation is a formality.</p>
+      </div>
+      <div class="card">
+        <span class="cardtag">Open question</span>
+        <h4>What I&rsquo;d still like to learn</h4>
+        <p>Sequence verification and fluorometric quantification, both of which my own reports flag as the gaps that would have made results firmer. Mass spectrometry for identity confirmation. And enough statistics to argue properly about whether a difference is real.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>What I&rsquo;d want to be judged on.</strong> Not the cleanest gel in this portfolio. The aldolase project, where five of six experiments disagreed with the textbook and every disagreement got traced to a specific thing we did wrong &mdash; wrong substrate concentration, wrong reagent order, wrong incubation time &mdash; and each one got a proposed fix. That is the work I want more of, and it is the reason the failures are in here rather than edited out.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ================= REFS ================= -->
 <section id="refs">
   <div class="wrap">
-    <span class="sectnum">04 — Key literature</span>
+    <span class="sectnum">06 — Key literature</span>
     <h2>Grounding</h2>
     <p class="lede" style="font-size:.98rem">Grouped by placement: antifreeze protein and amyloid background for the Ewart work, promoter architecture and assembly methods for the Davey work.</p>
     <ol class="refs">
