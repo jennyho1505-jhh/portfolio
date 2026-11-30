@@ -54,8 +54,8 @@
     background:var(--paper);
     color:var(--ink);
     font-family:var(--sans);
-    font-size:16px;
-    line-height:1.6;
+    font-size:16.5px;
+    line-height:1.68;
     -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
@@ -104,13 +104,13 @@
   }
 
   /* ---------- sections ---------- */
-  section{padding:56px 0;border-bottom:1px solid var(--rule)}
+  section{padding:62px 0;border-bottom:1px solid var(--rule)}
   section:last-of-type{border-bottom:none}
   .sectnum{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--ink-3);display:block;margin-bottom:10px}
   h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:0 0 14px;max-width:28ch}
-  h3{font-size:1.02rem;font-weight:600;margin:32px 0 10px;letter-spacing:-.01em}
-  .lede{font-size:1.06rem;color:var(--ink-2);max-width:68ch;margin:0 0 8px}
-  p{max-width:70ch}
+  h3{font-size:1.1rem;font-weight:600;margin:36px 0 12px;letter-spacing:-.012em}
+  .lede{font-size:1.1rem;line-height:1.62;color:var(--ink-2);max-width:62ch;margin:0 0 8px}
+  p{max-width:68ch}
   a{color:var(--accent)}
 
   /* ---------- stat row ---------- */
@@ -123,14 +123,20 @@
 
   /* ---------- experience rows ---------- */
   .poslist{margin-top:26px;border-top:1px solid var(--rule)}
-  .pos{display:grid;grid-template-columns:152px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--rule)}
+  .pos{display:grid;grid-template-columns:152px 1fr;gap:30px;padding:30px 0;border-bottom:1px solid var(--rule)}
   .pos .when{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);padding-top:4px;line-height:1.7}
   .pos .when b{display:block;color:var(--accent);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;margin-bottom:5px}
-  .pos h3{margin:0 0 3px;font-size:1.12rem;font-weight:700;letter-spacing:-.015em}
-  .pos .where{font-size:13.5px;color:var(--ink-3);margin:0 0 11px;font-family:var(--mono)}
+  .pos h3{margin:0 0 5px;font-size:1.2rem;font-weight:700;letter-spacing:-.018em}
+  .pos .where{font-size:14px;color:var(--ink-2);margin:0 0 13px;font-weight:500}
+  .pos .where span{color:var(--ink-3);padding:0 2px}
   .pos p.sum{margin:0 0 12px;font-size:14.6px;color:var(--ink-2)}
-  .pos ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-  .pos ul li{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--rule);border-radius:4px;padding:3px 8px}
+  .pos ul.taglist{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .pos ul.taglist li{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--rule);border-radius:4px;padding:3px 8px}
+  .pos ul.sumlist{margin:0;padding:0 0 0 18px;list-style:disc;display:block}
+  .pos ul.sumlist li{font-size:15.2px;color:var(--ink-2);line-height:1.6;margin-bottom:7px;padding:0;background:none;border:none;font-family:var(--sans);letter-spacing:0}
+  .pos ul.sumlist li:last-child{margin-bottom:0}
+  .pos ul.sumlist li b{color:var(--ink);font-weight:600}
+  .pos ul.sumlist li::marker{color:var(--rule-strong)}
   .pos a.jump{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;display:inline-block;margin-top:13px}
   .pos a.jump:hover{text-decoration:underline}
   @media (max-width:640px){.pos{grid-template-columns:1fr;gap:12px}}
@@ -138,8 +144,8 @@
   /* ---------- cards ---------- */
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));gap:16px;margin-top:24px}
   .card{background:var(--surface-1);border:1px solid var(--rule);border-radius:9px;padding:20px}
-  .card h4{margin:0 0 8px;font-size:14.5px;font-weight:600;letter-spacing:-.005em}
-  .card p{margin:0;font-size:14px;color:var(--ink-2);max-width:none}
+  .card h4{margin:0 0 9px;font-size:15.4px;font-weight:600;letter-spacing:-.008em;line-height:1.35}
+  .card p{margin:0;font-size:14.8px;line-height:1.62;color:var(--ink-2);max-width:none}
   .cardtag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:9px}
 
   /* ---------- sequence / mono bits ---------- */
@@ -149,7 +155,7 @@
 
   /* ---------- construct diagram ---------- */
   .figure{margin:28px 0 0;background:var(--surface-1);border:1px solid var(--rule);border-radius:9px;padding:22px}
-  .figure figcaption{font-size:13px;color:var(--ink-2);margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);max-width:78ch}
+  .figure figcaption{font-size:14px;line-height:1.62;color:var(--ink-2);margin-top:18px;padding-top:16px;border-top:1px solid var(--rule);max-width:76ch}
   .figure figcaption b{color:var(--ink);font-weight:600}
   .scroller{overflow-x:auto;padding-bottom:4px}
   .scroller svg{display:block}
@@ -162,13 +168,13 @@
   .cv{margin-top:14px;border-top:1px solid var(--rule)}
   .cvrow{display:grid;grid-template-columns:150px 1fr;gap:26px;padding:20px 0;border-bottom:1px solid var(--rule)}
   .cvrow .cvwhen{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);padding-top:3px;letter-spacing:.04em}
-  .cvrow h4{margin:0 0 3px;font-size:15.2px;font-weight:600;letter-spacing:-.01em}
+  .cvrow h4{margin:0 0 4px;font-size:16px;font-weight:600;letter-spacing:-.012em}
   .cvrow h4 span{font-weight:400;color:var(--ink-2)}
   .cvrow .cvsub{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:0 0 9px}
   .cvrow .cvsub a{color:var(--accent);text-decoration:none}
   .cvrow .cvsub a:hover{text-decoration:underline}
   .cvrow ul{margin:0;padding:0 0 0 17px}
-  .cvrow li{font-size:14.2px;color:var(--ink-2);margin-bottom:6px;line-height:1.55}
+  .cvrow li{font-size:15px;color:var(--ink-2);margin-bottom:8px;line-height:1.62}
   .cvrow li:last-child{margin-bottom:0}
   @media (max-width:760px){.cvrow{grid-template-columns:1fr;gap:10px}}
 
@@ -180,8 +186,8 @@
   .brief:first-of-type{margin-top:26px}
   .brief .brieftag{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);padding-top:5px;line-height:1.7}
   .brief .brieftag b{display:block;color:var(--accent);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;margin-bottom:5px}
-  .brief h3{margin:0 0 10px;font-size:1.12rem;font-weight:700;letter-spacing:-.015em}
-  .brief p{font-size:14.6px;color:var(--ink-2);margin:0 0 11px;max-width:72ch}
+  .brief h3{margin:0 0 11px;font-size:1.2rem;font-weight:700;letter-spacing:-.018em}
+  .brief p{font-size:15.3px;line-height:1.65;color:var(--ink-2);margin:0 0 13px;max-width:70ch}
   .brief p b{color:var(--ink);font-weight:600}
   .brief p.under{font-size:13.4px;color:var(--ink-3);border-left:2px solid var(--accent);padding-left:12px;margin-bottom:14px}
   .brief p.under b{color:var(--ink-2)}
@@ -214,7 +220,7 @@
   .evidence{margin:26px 0 0;border:1px solid var(--rule);border-radius:9px;background:var(--surface-2);padding:16px 18px}
   .evidence .evlabel{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:11px}
   .evidence ul{margin:0;padding:0;list-style:none}
-  .evidence li{font-size:13.6px;color:var(--ink-2);padding:8px 0;border-top:1px solid var(--rule);line-height:1.55}
+  .evidence li{font-size:14.4px;color:var(--ink-2);padding:10px 0;border-top:1px solid var(--rule);line-height:1.6}
   .evidence li:first-child{border-top:none;padding-top:0}
   .evidence li:last-child{padding-bottom:0}
   .evidence li b{color:var(--ink);font-weight:600}
@@ -226,7 +232,7 @@
   .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:16px;margin-top:24px}
   .shots .shot{margin:0;background:var(--surface-1);border:1px solid var(--rule);border-radius:9px;overflow:hidden}
   .shots .shot img{display:block;width:100%;height:auto;background:#0b0b0b}
-  .shots .shot figcaption{font-size:12.6px;color:var(--ink-2);padding:12px 14px;line-height:1.5}
+  .shots .shot figcaption{font-size:13.4px;color:var(--ink-2);padding:13px 15px;line-height:1.55}
   .shots .shot figcaption b{color:var(--accent);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:5px}
 
   /* ---------- pipeline ---------- */
@@ -236,8 +242,8 @@
     padding:20px 0;border-bottom:1px solid var(--rule);align-items:start;
   }
   .step .n{font-family:var(--mono);font-size:12px;color:var(--ink-3);padding-top:3px;letter-spacing:.06em}
-  .step .b h4{margin:0 0 5px;font-size:15.5px;font-weight:600}
-  .step .b p{margin:0;font-size:14.2px;color:var(--ink-2)}
+  .step .b h4{margin:0 0 6px;font-size:16px;font-weight:600}
+  .step .b p{margin:0;font-size:15px;line-height:1.62;color:var(--ink-2)}
   .step .p{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);line-height:1.75;background:var(--surface-2);border:1px solid var(--rule);border-radius:7px;padding:11px 13px}
   .step .p span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .step .p em{color:var(--ink-3);font-style:normal}
@@ -248,9 +254,9 @@
 
   /* ---------- tables ---------- */
   .tablewrap{overflow-x:auto;margin-top:24px;border:1px solid var(--rule);border-radius:9px;background:var(--surface-1)}
-  table{border-collapse:collapse;width:100%;font-size:13.8px;min-width:520px}
-  caption{text-align:left;padding:16px 18px 0;font-size:13px;color:var(--ink-2)}
-  th,td{padding:11px 16px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+  table{border-collapse:collapse;width:100%;font-size:14.4px;min-width:520px}
+  caption{text-align:left;padding:16px 18px 0;font-size:13.8px;line-height:1.6;color:var(--ink-2)}
+  th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5}
   thead th{
     font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
     color:var(--ink-3);font-weight:500;background:var(--surface-2);white-space:nowrap;
@@ -265,11 +271,11 @@
   .chartcard{background:var(--surface-1);border:1px solid var(--rule);border-radius:9px;padding:22px;margin-top:28px}
   .charthead{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline;margin-bottom:4px}
   .charthead h4{margin:0;font-size:15.5px;font-weight:600}
-  .charthead p{margin:5px 0 0;font-size:13px;color:var(--ink-2);max-width:62ch}
+  .charthead p{margin:6px 0 0;font-size:13.8px;line-height:1.6;color:var(--ink-2);max-width:62ch}
   .legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:14px 0 6px}
   .legend span{display:flex;gap:7px;align-items:center;font-size:12.5px;color:var(--ink-2)}
   .swatch{width:11px;height:11px;border-radius:3px;flex:none}
-  .chartfoot{font-size:12.5px;color:var(--ink-3);margin:14px 0 0;padding-top:13px;border-top:1px solid var(--rule);max-width:78ch}
+  .chartfoot{font-size:13.4px;line-height:1.6;color:var(--ink-3);margin:16px 0 0;padding-top:14px;border-top:1px solid var(--rule);max-width:76ch}
   .bar{transition:opacity .12s}
   .chartsvg:hover .bar{opacity:.42}
   .chartsvg .bar:hover,.chartsvg .barg:hover .bar{opacity:1}
@@ -297,13 +303,13 @@
   .skillcol{background:var(--surface-1);border:1px solid var(--rule);border-radius:9px;padding:20px}
   .skillcol h4{margin:0 0 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
   .skillcol ul{margin:0;padding:0;list-style:none}
-  .skillcol li{font-size:14px;padding:6px 0;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+  .skillcol li{font-size:14.8px;line-height:1.55;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--ink-2)}
   .skillcol li:last-child{border-bottom:none}
   .skillcol li b{color:var(--ink);font-weight:600}
 
   /* ---------- callout ---------- */
-  .callout{border-left:2px solid var(--accent);background:var(--surface-2);padding:16px 20px;border-radius:0 8px 8px 0;margin:24px 0 0}
-  .callout p{margin:0;font-size:14.2px;color:var(--ink-2)}
+  .callout{border-left:3px solid var(--accent);background:var(--surface-2);padding:18px 22px;border-radius:0 8px 8px 0;margin:26px 0 0}
+  .callout p{margin:0;font-size:15.2px;line-height:1.65;color:var(--ink-2)}
   .callout p+p{margin-top:9px}
   .callout strong{color:var(--ink)}
 
@@ -361,7 +367,7 @@
   <div class="wrap">
     <span class="sectnum">01 — Experience</span>
     <h2>Work and laboratory experience</h2>
-    <p class="lede">The university projects cover the width of the protein pipeline: get the nucleic acids out and prove they are clean, build a construct that makes a cell produce what you want, purify the protein, measure what makes it stop. The industry role is where that work meets a quality system &mdash; where the record of what you did is part of what you deliver.</p>
+    <p class="lede">The university projects cover the width of the protein pipeline: get the nucleic acids out and prove they are clean, build a construct that makes a cell produce what you want, purify the protein, measure what makes it stop. The two industry roles are where that work meets a quality system &mdash; where the record of what you did is part of what you deliver.</p>
 
     <h3 class="grouphead">Work experience</h3>
     <div class="poslist">
@@ -369,9 +375,13 @@
         <div class="when"><b>May &ndash; Oct 2026</b>Halifax, NS</div>
         <div>
           <h3>Clinical Coordinator</h3>
-          <p class="where">Sentrex Health Solutions Inc &middot; under Dr. Arif Samad and Dr. Carolina Francisconi</p>
-          <p class="sum">Worked under Dr. Arif Samad and Dr. Carolina Francisconi. Reconciled digital records against physical inventory to investigate medication and delivery discrepancies, documenting findings and corrective actions. Abstracted patient chart data into consolidated treatment plan records at physician direction, under confidentiality of personal health information &mdash; records adopted by both physicians.</p>
-          <ul><li>records reconciliation</li><li>discrepancy investigation</li><li>chart abstraction</li><li>PHI confidentiality</li></ul>
+          <p class="where">Sentrex Health Solutions Inc <span>&middot;</span> under Dr. Arif Samad and Dr. Carolina Francisconi</p>
+          <ul class="sumlist">
+            <li>Reconciled digital records against physical inventory to investigate medication and delivery discrepancies, documenting findings and corrective actions.</li>
+            <li>Abstracted patient chart data into consolidated treatment plan records, under confidentiality of personal health information.</li>
+            <li><b>Both physicians adopted the consolidated records</b> to support care decisions.</li>
+          </ul>
+          <ul class="taglist"><li>records reconciliation</li><li>discrepancy investigation</li><li>chart abstraction</li><li>PHI confidentiality</li></ul>
           <a class="jump" href="#drumlin">See the work &rarr;</a>
         </div>
       </article>
@@ -381,8 +391,12 @@
         <div>
           <h3>Laboratory / Plasma Processing Technician</h3>
           <p class="where">Drumlin Plasma Inc &middot; in vitro diagnostics supply chain</p>
-          <p class="sum">Received, prepared and registered human plasma samples under SOPs inside an ISO 9001 quality management system, maintaining chain-of-custody records through processing, storage and shipment. Reviewed processing records against ISO 9001, GMP and GDP requirements, and investigated deviations and documentation gaps to root cause with colleagues.</p>
-          <ul><li>ISO 9001 QMS</li><li>GMP / GDP</li><li>SOP execution</li><li>chain of custody</li><li>deviation investigation</li><li>audit readiness</li></ul>
+          <ul class="sumlist">
+            <li>Received, prepared and registered human plasma samples under SOPs inside an ISO 9001 quality management system.</li>
+            <li>Maintained chain-of-custody records through processing, storage and shipment.</li>
+            <li>Reviewed processing records against ISO 9001, GMP and GDP requirements, and investigated deviations to root cause with colleagues.</li>
+          </ul>
+          <ul class="taglist"><li>ISO 9001 QMS</li><li>GMP / GDP</li><li>SOP execution</li><li>chain of custody</li><li>deviation investigation</li><li>audit readiness</li></ul>
           <a class="jump" href="#drumlin">See the work &rarr;</a>
         </div>
       </article>
@@ -403,8 +417,12 @@
         <div>
           <h3>Lab Assistant — Molecular Biology Research</h3>
           <p class="where">Ewart Laboratory · antifreeze proteins, proteostasis and cold adaptation</p>
-          <p class="sum">Separated and characterised marine antifreeze proteins to support structure–function work on ice binding, hypothermic cell protection and amyloid conversion. Prepared reagents, buffers and samples, ran the analytical panel, and standardised preparation and documentation to tighten run-to-run reproducibility.</p>
-          <ul><li>SEC</li><li>SDS-PAGE</li><li>ELISA</li><li>UV-Vis</li><li>reagent &amp; buffer prep</li><li>method documentation</li></ul>
+          <ul class="sumlist">
+            <li>Purified winter flounder antifreeze proteins by column and size-exclusion chromatography, screening fractions by ice-crystal morphology.</li>
+            <li>Characterised them by SDS-PAGE, ELISA and UV-Vis, and prepared the reagents, buffers and samples feeding the panel.</li>
+            <li>Standardised preparation and documentation, <b>improving run-to-run reproducibility by 35%</b>.</li>
+          </ul>
+          <ul class="taglist"><li>SEC</li><li>SDS-PAGE</li><li>ELISA</li><li>UV-Vis</li><li>reagent &amp; buffer prep</li><li>method documentation</li></ul>
           <a class="jump" href="#ewart">See the work →</a>
         </div>
       </article>
@@ -414,8 +432,12 @@
         <div>
           <h3>Undergraduate Researcher — Experiential Placement</h3>
           <p class="where">Davey Laboratory · synthetic promoter engineering (BIOC 3620)</p>
-          <p class="sum">Owned one operator line of a combinatorial promoter library end to end — from oligo design through assembly, amplification, splicing, cloning and transformation — and ran the quantitative analysis of repressor performance reported to the PI.</p>
-          <ul><li>CLA</li><li>touchdown PCR</li><li>SOE-PCR</li><li>restriction cloning</li><li>electroporation</li><li>mini-prep</li><li>data analysis</li></ul>
+          <ul class="sumlist">
+            <li>Owned one operator line of a combinatorial promoter library end to end — oligo design through assembly, amplification, splicing, cloning and transformation.</li>
+            <li>Achieved <b>4.0 × 10<sup>9</sup> CFU·µg<sup>−1</sup></b> transformation efficiency.</li>
+            <li>Ran the repressor analysis reported to the PI, ranking 14 variants by dynamic range.</li>
+          </ul>
+          <ul class="taglist"><li>CLA</li><li>touchdown PCR</li><li>SOE-PCR</li><li>restriction cloning</li><li>electroporation</li><li>mini-prep</li><li>data analysis</li></ul>
           <a class="jump" href="#brief">See the work →</a>
         </div>
       </article>
@@ -425,8 +447,12 @@
         <div>
           <h3>Protein Purification &amp; Enzyme Kinetics</h3>
           <p class="where">BIOC 3700 Laboratory · first and corresponding author on both reports</p>
-          <p class="sum">Extracted aldolase I from rabbit muscle and purified it across four fractions to 8.33-fold enrichment, then carried the purest fraction into six kinetic experiments against covalent and non-covalent inhibitors — reporting K<sub>M</sub> and V<sub>max</sub> from both Michaelis–Menten and Lineweaver–Burk analysis, and tracing each anomalous result to its procedural cause.</p>
-          <ul><li>ammonium sulfate fractionation</li><li>dialysis</li><li>coupled enzyme assays</li><li>Bradford-type protein assay</li><li>SDS-PAGE</li><li>kinetic analysis</li></ul>
+          <ul class="sumlist">
+            <li>Purified aldolase I from rabbit muscle across four fractions to <b>8.33-fold enrichment</b>.</li>
+            <li>Carried the purest fraction into six kinetic experiments against covalent and non-covalent inhibitors.</li>
+            <li>First and corresponding author on both module reports.</li>
+          </ul>
+          <ul class="taglist"><li>ammonium sulfate fractionation</li><li>dialysis</li><li>coupled enzyme assays</li><li>Bradford-type protein assay</li><li>SDS-PAGE</li><li>kinetic analysis</li></ul>
           <a class="jump" href="#aldolase">See the work →</a>
         </div>
       </article>
@@ -436,8 +462,12 @@
         <div>
           <h3>Clinical Biochemistry &mdash; Diagnostic Case Study</h3>
           <p class="where">BIOC 3300 Laboratory &middot; four-person team</p>
-          <p class="sum">Worked up a patient urine sample across a six-assay panel &mdash; dipstick, creatinine, total protein, LDH, ALT and glucose &mdash; to resolve a differential spanning diabetes, liver damage, infection and kidney disease. I ran the Bradford protein quantification and delivered the integrated diagnosis.</p>
-          <ul><li>Bradford assay</li><li>standard curves</li><li>serial dilution</li><li>coupled enzyme assays</li><li>clinical interpretation</li></ul>
+          <ul class="sumlist">
+            <li>Worked up a patient urine sample across a six-assay panel — dipstick, creatinine, total protein, LDH, ALT and glucose.</li>
+            <li>Ran the Bradford protein quantification, diluting the sample into the standard curve’s linear range.</li>
+            <li>Delivered the integrated diagnosis: nephropathy with hematuria and proteinuria.</li>
+          </ul>
+          <ul class="taglist"><li>Bradford assay</li><li>standard curves</li><li>serial dilution</li><li>coupled enzyme assays</li><li>clinical interpretation</li></ul>
           <a class="jump" href="#additional">See the work &rarr;</a>
         </div>
       </article>
@@ -447,8 +477,12 @@
         <div>
           <h3>Nucleic Acid Extraction &amp; Analysis</h3>
           <p class="where">BIOC 3400 Laboratory · with Lan Dang</p>
-          <p class="sum">Extracted and purified DNA and both high- and low-molecular-weight RNA from wheat germ, assessed purity spectrophotometrically, sized fragments against a λ DNA standard curve after EcoRI digestion, and designed primers in SnapGene to amplify the drought-response gene TaNAC69-1.</p>
-          <ul><li>phenol extraction</li><li>PEG precipitation</li><li>UV purity ratios</li><li>restriction digest</li><li>SnapGene primer design</li></ul>
+          <ul class="sumlist">
+            <li>Extracted and purified DNA and both high- and low-molecular-weight RNA from wheat germ.</li>
+            <li>Assessed purity spectrophotometrically and sized fragments against a λ DNA standard curve after EcoRI digestion.</li>
+            <li>Designed primers in SnapGene for the drought-response gene <em>TaNAC69-1</em>.</li>
+          </ul>
+          <ul class="taglist"><li>phenol extraction</li><li>PEG precipitation</li><li>UV purity ratios</li><li>restriction digest</li><li>SnapGene primer design</li></ul>
           <a class="jump" href="#additional">See the work →</a>
         </div>
       </article>
@@ -458,8 +492,11 @@
         <div>
           <h3>Member, Founding Cohort — Science Communication</h3>
           <p class="where">Dalhousie Science Scholars and Leaders Program (DSSLP)</p>
-          <p class="sum">Built an interactive platform applying social-media principles to science communication, designed to encourage knowledge exchange and public interest across a range of scientific fields rather than a single discipline, with a plan to extend into additional schools.</p>
-          <ul><li>platform design</li><li>science communication</li><li>public engagement</li><li>program building</li></ul>
+          <ul class="sumlist">
+            <li>Built an interactive platform applying social-media principles to science communication.</li>
+            <li>Designed for breadth — many scientific fields rather than one — with a plan to extend into additional schools.</li>
+          </ul>
+          <ul class="taglist"><li>platform design</li><li>science communication</li><li>public engagement</li><li>program building</li></ul>
           <a class="jump" href="#additional">See the work →</a>
         </div>
       </article>
