@@ -226,6 +226,37 @@
   .afpfig .seal{font-family:var(--sans);font-size:12.5px;fill:#3d5costume}
   .afpfig .seal{font-family:var(--sans);font-size:12.5px;fill:#3d5566}
   .bigfig{padding:18px}
+  /* ---------- ask box ---------- */
+  #ask{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:80;display:flex;align-items:center;pointer-events:none}
+  #ask.hide{display:none}
+  #asktab{pointer-events:auto;writing-mode:vertical-rl;transform:rotate(180deg);background:var(--accent);color:#fff;border:none;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:18px 11px;cursor:pointer;
+    border-radius:9px 0 0 9px;box-shadow:0 2px 14px rgba(0,0,0,.14)}
+  #asktab:hover{background:var(--ink)}
+  #askcard{pointer-events:auto;width:0;overflow:hidden;opacity:0;background:var(--surface-1);border:1px solid var(--rule);
+    border-right:none;border-radius:11px 0 0 11px;box-shadow:0 6px 34px rgba(0,0,0,.16);transition:width .28s ease,opacity .2s ease}
+  #ask.open #askcard{width:308px;opacity:1}
+  #ask.open #asktab{display:none}
+  .askin{padding:22px 22px 20px;width:308px;box-sizing:border-box}
+  .askin h5{margin:0 0 9px;font-size:17px;font-weight:700;letter-spacing:-.015em;color:var(--ink);line-height:1.3}
+  .askin p{margin:0 0 16px;font-size:14px;line-height:1.6;color:var(--ink-2);max-width:none}
+  .askin a{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;color:var(--accent);
+    text-decoration:none;border:1px solid var(--rule);border-radius:7px;padding:10px 12px;margin-bottom:8px;background:var(--surface-2)}
+  .askin a:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .askin a span{opacity:.6;flex:none}
+  #askclose{position:absolute;top:8px;right:10px;background:none;border:none;color:var(--ink-3);font-size:19px;
+    line-height:1;cursor:pointer;padding:5px 7px;border-radius:5px}
+  #askclose:hover{color:var(--ink);background:var(--surface-2)}
+  #askcard{position:relative}
+  @media (max-width:720px){
+    #ask{top:auto;bottom:0;right:0;left:0;transform:none;flex-direction:column;align-items:flex-end}
+    #asktab{writing-mode:horizontal-tb;transform:none;border-radius:9px 9px 0 0;margin-right:14px;padding:11px 16px}
+    #askcard{width:100%;border-right:1px solid var(--rule);border-radius:12px 12px 0 0;border-bottom:none}
+    #ask.open #askcard{width:100%}
+    .askin{width:100%}
+  }
+  @media (prefers-reduced-motion: reduce){#askcard{transition:none}}
+
   /* ---------- figure gallery ---------- */
   .figgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:28px}
   .figcard{display:block;text-align:left;background:var(--surface-1);border:1px solid var(--rule);border-radius:10px;overflow:hidden;padding:0;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,transform .15s}
@@ -2392,6 +2423,8 @@
   });
 })();
 </script>
+
+
 </main>
 
 <footer>
@@ -2617,6 +2650,19 @@
 })();
 </script>
 
+<div id="ask" class="hide" aria-live="polite">
+  <button type="button" id="asktab" aria-expanded="false" aria-controls="askcard">Questions?</button>
+  <div id="askcard" role="region" aria-label="Get in touch">
+    <button type="button" id="askclose" aria-label="Close">&times;</button>
+    <div class="askin">
+      <h5>Do you have any questions for me?</h5>
+      <p>Happy to talk through any of this &mdash; a method, a result that didn&rsquo;t work, or what I&rsquo;d bring to your lab.</p>
+      <a href="mailto:jennyho1505@gmail.com"><span>&#9993;</span>jennyho1505@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jenny-ho-biochem/"><span>&#8599;</span>linkedin.com/in/jenny-ho-biochem</a>
+    </div>
+  </div>
+</div>
+
 <div id="pm" role="dialog" aria-modal="true" aria-labelledby="pmtitle">
   <div class="pmsheet">
     <div class="pmbar">
@@ -2735,6 +2781,54 @@
     else if(e.key==='ArrowLeft'){ idx--; show(); }
     else if(e.key==='ArrowRight'){ idx++; show(); }
   });
+})();
+</script>
+<script>
+(function(){
+  var ask=document.getElementById('ask'), tab=document.getElementById('asktab'),
+      close=document.getElementById('askclose');
+  if(!ask) return;
+  var KEY='jh-ask-dismissed', dismissed=false, autoDone=false;
+  try{ dismissed = localStorage.getItem(KEY)==='1'; }catch(e){}
+
+  function openIt(){ ask.classList.add('open'); tab.setAttribute('aria-expanded','true'); }
+  function closeIt(){ ask.classList.remove('open'); tab.setAttribute('aria-expanded','false'); }
+
+  tab.addEventListener('click', openIt);
+  close.addEventListener('click', function(){
+    closeIt(); dismissed=true;
+    try{ localStorage.setItem(KEY,'1'); }catch(e){}
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && ask.classList.contains('open')){
+      var pm=document.getElementById('pm'), lb=document.getElementById('lb');
+      if((pm&&pm.classList.contains('open'))||(lb&&lb.classList.contains('open'))) return;
+      closeIt();
+    }
+  });
+
+  function vis(){
+    var pm=document.getElementById('pm'), lb=document.getElementById('lb');
+    var blocked=(pm&&pm.classList.contains('open'))||(lb&&lb.classList.contains('open'));
+    var h=document.documentElement;
+    var past=(h.scrollTop||document.body.scrollTop) > h.clientHeight*0.6;
+    ask.classList.toggle('hide', blocked || !past);
+    if(past && !blocked && !dismissed && !autoDone){
+      autoDone=true;
+      setTimeout(function(){ if(!dismissed) openIt(); }, 700);
+    }
+  }
+  window.addEventListener('scroll', vis, {passive:true});
+  document.addEventListener('click', function(){ setTimeout(vis, 60); });
+  document.addEventListener('keydown', function(){ setTimeout(vis, 60); });
+  // react to the project panel / document viewer opening or closing
+  if(window.MutationObserver){
+    ['pm','lb'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) new MutationObserver(vis).observe(el,{attributes:true,attributeFilter:['class']});
+    });
+  }
+  vis();
 })();
 </script>
 </body>
