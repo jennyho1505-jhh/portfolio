@@ -195,6 +195,52 @@
   .brief .evidence{margin-top:18px}
   @media (max-width:760px){.brief{grid-template-columns:1fr;gap:12px}}
 
+  .wflow{width:100%;height:auto}
+  .wflow .wstep{cursor:pointer}
+  .wflow .whit{fill:transparent;stroke:transparent;stroke-width:1.5;transition:fill .15s,stroke .15s}
+  .wflow .wstep:hover .whit{fill:var(--surface-2)}
+  .wflow .wstep.on .whit{fill:var(--accent-soft);stroke:var(--accent)}
+  .wflow .wnum{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;fill:var(--ink-3)}
+  .wflow .wstep.on .wnum{fill:var(--accent)}
+  .wflow .wlab{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;fill:var(--ink-2)}
+  .wflow .wstep.on .wlab{fill:var(--accent);font-weight:600}
+  .wflow .wstep:focus{outline:none}
+  .wflow .wstep:focus-visible .whit{stroke:var(--accent)}
+  .iceflow{width:100%;height:auto}
+  .iceflow .icon-lab{font-family:var(--mono);font-size:11px;fill:var(--accent);letter-spacing:.05em}
+  .iceflow .icon-note{font-family:var(--mono);font-size:10px;fill:var(--series-2);letter-spacing:.05em}
+  .iceflow .icon-h{font-family:var(--sans);font-size:15px;font-weight:600;fill:var(--ink)}
+  .icebody{font-family:var(--sans);font-size:14.2px;line-height:1.6;color:var(--ink-2)}
+  .icebody .iceh{font-size:15.4px;font-weight:600;color:var(--ink);margin:0 0 9px;line-height:1.35;max-width:none}
+  .wflow .gl{font-family:var(--mono);font-size:9px;fill:#fff;font-weight:600}
+  /* ---------- interactive demos ---------- */
+  .demo{margin:28px 0 0;background:var(--surface-1);border:1px solid var(--rule);border-radius:9px;padding:22px}
+  .demohead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+  .demohead h4{margin:0;font-size:15.6px;font-weight:600}
+  .demohead .tryit{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:3px 8px;flex:none}
+  .demohead p{margin:6px 0 0;font-size:13.8px;line-height:1.6;color:var(--ink-2);max-width:64ch}
+  .steps{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+  .steps button{font-family:var(--mono);font-size:11px;letter-spacing:.04em;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--rule);border-radius:6px;padding:7px 11px;cursor:pointer;line-height:1.3}
+  .steps button:hover{border-color:var(--accent);color:var(--accent)}
+  .steps button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .demonote{font-size:14.4px;line-height:1.6;color:var(--ink-2);margin:14px 0 0;padding-top:14px;border-top:1px solid var(--rule);min-height:3.2em}
+  .demonote b{color:var(--ink)}
+  .readout{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-top:16px}
+  .readout div{flex:1 1 120px;padding:12px 14px;border-right:1px solid var(--rule);background:var(--surface-2)}
+  .readout div:last-child{border-right:none}
+  .readout dt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 4px}
+  .readout dd{margin:0;font-family:var(--mono);font-size:17px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+  .readout dd small{font-size:11px;font-weight:400;color:var(--ink-3)}
+  .slide{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+  .slide label{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);flex:none}
+  .slide input[type=range]{flex:1 1 220px;accent-color:var(--accent);min-width:180px}
+  .slide output{font-family:var(--mono);font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums;flex:none;min-width:84px}
+  .toggles{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .toggles button{display:flex;align-items:center;gap:7px;font-size:12.5px;background:var(--surface-2);border:1px solid var(--rule);border-radius:6px;padding:6px 11px;cursor:pointer;color:var(--ink-3)}
+  .toggles button i{width:11px;height:11px;border-radius:3px;flex:none;opacity:.25}
+  .toggles button[aria-pressed="true"]{color:var(--ink);border-color:var(--rule-strong)}
+  .toggles button[aria-pressed="true"] i{opacity:1}
+
   /* ---------- project panel ---------- */
   #pstore[hidden]{display:none}
   #pm{position:fixed;inset:0;z-index:90;background:rgba(10,10,10,.55);display:none;justify-content:center;align-items:flex-start}
@@ -212,6 +258,7 @@
   .pmbody section:first-child .sectnum{display:none}
   @media (max-width:640px){.pmbar{padding:12px 18px}.pmbody .wrap{padding:0 18px}.pmbody section{padding:30px 0}}
   body.pmopen{overflow:hidden}
+  .hasdemo{display:inline-block;margin-top:15px;margin-right:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:7px 11px;vertical-align:top}
   .pos a.jump{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;display:inline-block;margin-top:15px;border:1px solid var(--rule);border-radius:7px;padding:7px 12px;background:var(--surface-1)}
   .pos a.jump:hover{text-decoration:none;border-color:var(--accent);background:var(--accent-soft)}
 
@@ -411,7 +458,7 @@
   <div class="wrap">
     <span class="sectnum">02 — Experience</span>
     <h2>Work and laboratory experience</h2>
-    <p class="lede">The university projects cover the width of the protein pipeline: get the nucleic acids out and prove they are clean, build a construct that makes a cell produce what you want, purify the protein, measure what makes it stop. The two industry roles are where that work meets a quality system &mdash; where the record of what you did is part of what you deliver.</p>
+    <p class="lede">The university projects cover the width of the protein pipeline: get the nucleic acids out and prove they are clean, build a construct that makes a cell produce what you want, purify the protein, measure what makes it stop. Each laboratory project opens as a panel with an interactive walkthrough of what was actually run at the bench. The two industry roles are where that work meets a quality system &mdash; where the record of what you did is part of what you deliver.</p>
 
     <h3 class="grouphead">Work experience</h3>
     <div class="poslist">
@@ -470,6 +517,7 @@
             <li>Standardised preparation and documentation, <b>improving run-to-run reproducibility by 35%</b>.</li>
           </ul>
           <ul class="taglist"><li>SEC</li><li>SDS-PAGE</li><li>ELISA</li><li>UV-Vis</li><li>reagent &amp; buffer prep</li><li>method documentation</li></ul>
+          <span class="hasdemo">Interactive walkthrough inside</span>
           <a class="jump" href="#" data-project="ewart">Open project →</a>
         </div>
       </article>
@@ -486,6 +534,7 @@
             <li>Ran the repressor analysis reported to the PI, ranking 14 variants by dynamic range.</li>
           </ul>
           <ul class="taglist"><li>CLA</li><li>touchdown PCR</li><li>SOE-PCR</li><li>restriction cloning</li><li>electroporation</li><li>mini-prep</li><li>data analysis</li></ul>
+          <span class="hasdemo">Interactive walkthrough inside</span>
           <a class="jump" href="#" data-project="davey">Open project →</a>
         </div>
       </article>
@@ -502,6 +551,7 @@
             <li>First and corresponding author on both module reports.</li>
           </ul>
           <ul class="taglist"><li>ammonium sulfate fractionation</li><li>dialysis</li><li>coupled enzyme assays</li><li>Bradford-type protein assay</li><li>SDS-PAGE</li><li>kinetic analysis</li></ul>
+          <span class="hasdemo">Interactive walkthrough inside</span>
           <a class="jump" href="#" data-project="aldolase">Open project →</a>
         </div>
       </article>
@@ -518,6 +568,7 @@
             <li>Delivered the integrated diagnosis: nephropathy with hematuria and proteinuria.</li>
           </ul>
           <ul class="taglist"><li>Bradford assay</li><li>standard curves</li><li>serial dilution</li><li>coupled enzyme assays</li><li>clinical interpretation</li></ul>
+          <span class="hasdemo">Interactive walkthrough inside</span>
           <a class="jump" href="#" data-project="additional">Open project &rarr;</a>
         </div>
       </article>
@@ -534,6 +585,7 @@
             <li>Designed primers in SnapGene for the drought-response gene <em>TaNAC69-1</em>.</li>
           </ul>
           <ul class="taglist"><li>phenol extraction</li><li>PEG precipitation</li><li>UV purity ratios</li><li>restriction digest</li><li>SnapGene primer design</li></ul>
+          <span class="hasdemo">Interactive walkthrough inside</span>
           <a class="jump" href="#" data-project="additional">Open project →</a>
         </div>
       </article>
@@ -1130,6 +1182,93 @@
     <h2>Nine steps, each with a gate</h2>
     <p class="lede">The build is a chain: every step was gated on an analytical gel or an absorbance read before the material was allowed forward. Conditions below are the ones actually run on the pTGT line.</p>
 
+    <div class="demo" id="demo-build">
+      <div class="demohead">
+        <div>
+          <h4>The build, step by step</h4>
+          <p>Nine stages took a set of ordered oligonucleotides to a sequenced plasmid. Click any stage to see what was actually run and what it had to pass before the material moved on.</p>
+        </div>
+        <span class="tryit">Click a stage</span>
+      </div>
+      <div class="scroller">
+        <svg class="wflow" viewBox="0 0 880 300" style="min-width:760px" role="img" aria-label="Nine-stage cloning workflow: oligo design, cyclic ligation assembly, touchdown PCR, gel extraction, splice by overlap extension, double digest, ligation, electroporation and mini-prep.">
+          <defs>
+            <marker id="wa" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <path d="M0,0 L7,3.5 L0,7 z" fill="var(--rule-strong)"/>
+            </marker>
+          </defs>
+          <line x1="132" y1="78" x2="220" y2="78" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#wa)"/>
+          <line x1="308" y1="78" x2="396" y2="78" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#wa)"/>
+          <line x1="484" y1="78" x2="572" y2="78" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#wa)"/>
+          <line x1="660" y1="78" x2="748" y2="78" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#wa)"/>
+          <path d="M792,126 q0,40 -0,56" fill="none" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#wa)"/>
+          <line x1="748" y1="232" x2="660" y2="232" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#wa)"/>
+          <line x1="572" y1="232" x2="484" y2="232" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#wa)"/>
+          <line x1="396" y1="232" x2="308" y2="232" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#wa)"/>
+          <g class="wstep" data-i="0" role="button" tabindex="0" aria-label="Step 1: Design">
+          <rect class="whit" x="40" y="32" width="96" height="92" rx="10"/>
+          <g transform="translate(62,68)"><rect x="0" y="0" width="16" height="5" rx="2.5" fill="var(--series-1)"/><rect x="0" y="8" width="16" height="5" rx="2.5" fill="var(--accent-soft)" stroke="var(--series-1)" stroke-width="1"/></g><g transform="translate(84,68)"><rect x="0" y="0" width="16" height="5" rx="2.5" fill="var(--series-1)"/><rect x="0" y="8" width="16" height="5" rx="2.5" fill="var(--accent-soft)" stroke="var(--series-1)" stroke-width="1"/></g><g transform="translate(106,68)"><rect x="0" y="0" width="16" height="5" rx="2.5" fill="var(--series-1)"/><rect x="0" y="8" width="16" height="5" rx="2.5" fill="var(--accent-soft)" stroke="var(--series-1)" stroke-width="1"/></g><g transform="translate(73,92)"><rect x="0" y="0" width="16" height="5" rx="2.5" fill="var(--series-1)"/><rect x="0" y="8" width="16" height="5" rx="2.5" fill="var(--accent-soft)" stroke="var(--series-1)" stroke-width="1"/></g><g transform="translate(95,92)"><rect x="0" y="0" width="16" height="5" rx="2.5" fill="var(--series-1)"/><rect x="0" y="8" width="16" height="5" rx="2.5" fill="var(--accent-soft)" stroke="var(--series-1)" stroke-width="1"/></g>
+          <text class="wnum" x="88" y="46" text-anchor="middle">01</text>
+          <text class="wlab" x="88" y="118" text-anchor="middle">Design</text>
+          </g>
+          <g class="wstep" data-i="1" role="button" tabindex="0" aria-label="Step 2: CLA">
+          <rect class="whit" x="216" y="32" width="96" height="92" rx="10"/>
+          <rect x="235.8" y="69" width="10.0" height="18" rx="2.5" fill="var(--ink-3)"/><rect x="247.4" y="69" width="10.0" height="18" rx="2.5" fill="var(--series-1)"/><rect x="259.0" y="69" width="10.0" height="18" rx="2.5" fill="var(--ink)"/><rect x="270.6" y="69" width="10.0" height="18" rx="2.5" fill="var(--series-1)"/><rect x="282.2" y="69" width="10.0" height="18" rx="2.5" fill="var(--ink-3)"/>
+          <text class="wnum" x="264" y="46" text-anchor="middle">02</text>
+          <text class="wlab" x="264" y="118" text-anchor="middle">CLA</text>
+          </g>
+          <g class="wstep" data-i="2" role="button" tabindex="0" aria-label="Step 3: TD-PCR">
+          <rect class="whit" x="392" y="32" width="96" height="92" rx="10"/>
+          <path d="M427,56 h26 v16 l-13,22 l-13,-22 z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6" stroke-linejoin="round"/><path d="M432,80 l8,13 l8,-13 z" fill="var(--series-1)" opacity=".85"/><path d="M416,52 q-9,12 0,24" fill="none" stroke="var(--series-2)" stroke-width="2.4" stroke-linecap="round"/><path d="M464,52 q9,12 0,24" fill="none" stroke="var(--series-2)" stroke-width="2.4" stroke-linecap="round"/>
+          <text class="wnum" x="440" y="46" text-anchor="middle">03</text>
+          <text class="wlab" x="440" y="118" text-anchor="middle">TD-PCR</text>
+          </g>
+          <g class="wstep" data-i="3" role="button" tabindex="0" aria-label="Step 4: Gel">
+          <rect class="whit" x="568" y="32" width="96" height="92" rx="10"/>
+          <rect x="588" y="54" width="56" height="48" rx="4" fill="var(--ink)" opacity=".88"/><rect x="596" y="64" width="12" height="3.4" rx="1.7" fill="#fff" opacity="0.35"/><rect x="612" y="64" width="12" height="3.4" rx="1.7" fill="#fff" opacity="0.35"/><rect x="628" y="64" width="12" height="3.4" rx="1.7" fill="#fff" opacity="0.35"/><rect x="596" y="74" width="12" height="3.4" rx="1.7" fill="#fff" opacity="0.85"/><rect x="612" y="74" width="12" height="3.4" rx="1.7" fill="#fff" opacity="0.85"/><rect x="628" y="74" width="12" height="3.4" rx="1.7" fill="#fff" opacity="0.85"/><rect x="596" y="85" width="12" height="3.4" rx="1.7" fill="#fff" opacity="0.35"/><rect x="612" y="85" width="12" height="3.4" rx="1.7" fill="#fff" opacity="0.35"/><rect x="628" y="85" width="12" height="3.4" rx="1.7" fill="#fff" opacity="0.35"/><rect x="596" y="94" width="12" height="3.4" rx="1.7" fill="#fff" opacity="0.35"/><rect x="612" y="94" width="12" height="3.4" rx="1.7" fill="#fff" opacity="0.35"/><rect x="628" y="94" width="12" height="3.4" rx="1.7" fill="#fff" opacity="0.35"/><rect x="610" y="71" width="16" height="9" rx="2" fill="none" stroke="var(--series-2)" stroke-width="1.8"/>
+          <text class="wnum" x="616" y="46" text-anchor="middle">04</text>
+          <text class="wlab" x="616" y="118" text-anchor="middle">Gel</text>
+          </g>
+          <g class="wstep" data-i="4" role="button" tabindex="0" aria-label="Step 5: SOE">
+          <rect class="whit" x="744" y="32" width="96" height="92" rx="10"/>
+          <rect x="753" y="70" width="20.4" height="16" rx="2.5" fill="var(--ink-3)"/><rect x="775" y="70" width="18.4" height="16" rx="2.5" fill="var(--series-1)"/><rect x="795" y="70" width="10.4" height="16" rx="2.5" fill="var(--accent)"/><rect x="807" y="70" width="22.4" height="16" rx="2.5" fill="var(--good)"/><path d="M762,62 q10,-9 20,0" fill="none" stroke="var(--series-2)" stroke-width="1.8" stroke-dasharray="3 2.5"/><path d="M798,62 q10,-9 20,0" fill="none" stroke="var(--series-2)" stroke-width="1.8" stroke-dasharray="3 2.5"/>
+          <text class="wnum" x="792" y="46" text-anchor="middle">05</text>
+          <text class="wlab" x="792" y="118" text-anchor="middle">SOE</text>
+          </g>
+          <g class="wstep" data-i="5" role="button" tabindex="0" aria-label="Step 6: Digest">
+          <rect class="whit" x="744" y="186" width="96" height="92" rx="10"/>
+          <rect x="763.8" y="219" width="10.0" height="18" rx="2.5" fill="var(--ink-3)"/><rect x="775.4" y="219" width="10.0" height="18" rx="2.5" fill="var(--series-1)"/><rect x="787.0" y="219" width="10.0" height="18" rx="2.5" fill="var(--ink)"/><rect x="798.5999999999999" y="219" width="10.0" height="18" rx="2.5" fill="var(--series-1)"/><rect x="810.1999999999999" y="219" width="10.0" height="18" rx="2.5" fill="var(--ink-3)"/><line x1="770" y1="212" x2="770" y2="244" stroke="var(--series-2)" stroke-width="2" stroke-dasharray="3 3"/><line x1="814" y1="212" x2="814" y2="244" stroke="var(--series-2)" stroke-width="2" stroke-dasharray="3 3"/><g transform="translate(792,254)" stroke="var(--ink-2)" stroke-width="1.8" fill="none"><path d="M-7,-8 L5,2"/><path d="M7,-8 L-5,2"/><circle cx="-6" cy="4" r="3.4"/><circle cx="6" cy="4" r="3.4"/></g>
+          <text class="wnum" x="792" y="200" text-anchor="middle">06</text>
+          <text class="wlab" x="792" y="272" text-anchor="middle">Digest</text>
+          </g>
+          <g class="wstep" data-i="6" role="button" tabindex="0" aria-label="Step 7: Ligate">
+          <rect class="whit" x="568" y="186" width="96" height="92" rx="10"/>
+          <circle cx="616" cy="232" r="22" fill="none" stroke="var(--ink-3)" stroke-width="5"/><path d="M 600.6,247.4 A 22,22 0 0 1 631.4,247.4" fill="none" stroke="var(--series-1)" stroke-width="5" stroke-linecap="round"/><path d="M 634.92,221.0 A 22,22 0 0 0 620.4,210.44" fill="none" stroke="var(--series-2)" stroke-width="5" stroke-linecap="round"/>
+          <text class="wnum" x="616" y="200" text-anchor="middle">07</text>
+          <text class="wlab" x="616" y="272" text-anchor="middle">Ligate</text>
+          </g>
+          <g class="wstep" data-i="7" role="button" tabindex="0" aria-label="Step 8: Transform">
+          <rect class="whit" x="392" y="186" width="96" height="92" rx="10"/>
+          <rect x="426" y="210" width="28" height="42" rx="3" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><rect x="430" y="228" width="20" height="20" rx="2" fill="var(--series-1)" opacity=".5"/><rect x="420" y="218" width="6" height="26" rx="2" fill="var(--ink-3)"/><rect x="454" y="218" width="6" height="26" rx="2" fill="var(--ink-3)"/><path d="M441,214 l-7,12 h7 l-5,11" fill="none" stroke="var(--series-2)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <text class="wnum" x="440" y="200" text-anchor="middle">08</text>
+          <text class="wlab" x="440" y="272" text-anchor="middle">Transform</text>
+          </g>
+          <g class="wstep" data-i="8" role="button" tabindex="0" aria-label="Step 9: Mini-prep">
+          <rect class="whit" x="216" y="186" width="96" height="92" rx="10"/>
+          <circle cx="264" cy="232" r="24" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><circle cx="255" cy="225" r="3.1" fill="var(--good)" opacity=".75"/><circle cx="269" cy="222" r="2.6" fill="var(--good)" opacity=".75"/><circle cx="274" cy="235" r="3.4" fill="var(--good)" opacity=".75"/><circle cx="259" cy="240" r="2.8" fill="var(--good)" opacity=".75"/><circle cx="251" cy="235" r="2.2" fill="var(--good)" opacity=".75"/><circle cx="266" cy="233" r="2.4" fill="var(--good)" opacity=".75"/><circle cx="277" cy="226" r="2.1" fill="var(--good)" opacity=".75"/>
+          <text class="wnum" x="264" y="200" text-anchor="middle">09</text>
+          <text class="wlab" x="264" y="272" text-anchor="middle">Mini-prep</text>
+          </g>
+        </svg>
+      </div>
+      <div class="readout">
+        <div><dt>Stage</dt><dd id="bd-n">01</dd></div>
+        <div><dt>Conditions</dt><dd id="bd-c" style="font-size:12.5px;font-weight:400;line-height:1.5">&mdash;</dd></div>
+        <div><dt>Product</dt><dd id="bd-p">&mdash;</dd></div>
+      </div>
+      <p class="demonote" id="bd-note"></p>
+    </div>
+
     <div class="pipe">
       <div class="step">
         <span class="n">01</span>
@@ -1419,6 +1558,82 @@
     </div>
     <p class="chartfoot" style="border-top:1px solid var(--rule);padding-top:13px;margin-top:18px">Micrographs from my own fraction screens. Faceting and spicular growth are the established signatures of ice-binding activity; the fraction-by-fraction assignment of which species is responsible is the lab's ongoing work, not a result claimed here.</p>
 
+    <div class="demo" id="demo-ice">
+      <div class="demohead">
+        <div>
+          <h4>Why the shape of an ice crystal is an assay</h4>
+          <p>Chromatography splits a preparation into fractions but doesn&rsquo;t say which one holds the activity. For an ice-binding protein the test is optical: grow a crystal in the fraction and look at it. Step through what the protein is doing.</p>
+        </div>
+        <span class="tryit">Step through</span>
+      </div>
+      <div class="steps">
+        <button type="button" data-s="0" aria-pressed="true">1. No protein</button>
+        <button type="button" data-s="1" aria-pressed="false">2. Protein binds</button>
+        <button type="button" data-s="2" aria-pressed="false">3. Growth pinned</button>
+        <button type="button" data-s="3" aria-pressed="false">4. Facets</button>
+        <button type="button" data-s="4" aria-pressed="false">5. Burst</button>
+      </div>
+      <div class="scroller">
+        <svg class="iceflow" viewBox="0 0 700 290" style="min-width:600px" role="img" aria-label="Five-stage diagram of antifreeze protein action on an ice crystal, from a smooth rounded front through protein adsorption and pinned growth to a faceted hexagonal crystal and finally spicular burst growth.">
+          <g class="istate" data-s="0">
+            <circle cx="168" cy="150" r="54" fill="var(--accent-soft)" stroke="var(--series-1)" stroke-width="2.4"/>
+            <g transform="translate(102.18206931238265,112.0) scale(0.9)"><circle cx="0" cy="0" r="4.2" fill="var(--series-1)" opacity=".85"/><circle cx="-4" cy="-3.4" r="2.4" fill="var(--ink-3)" opacity=".6"/><circle cx="4" cy="-3.4" r="2.4" fill="var(--ink-3)" opacity=".6"/></g>
+            <g transform="translate(161.37616355117797,74.28920294502734) scale(0.9)"><circle cx="0" cy="0" r="4.2" fill="var(--series-1)" opacity=".85"/><circle cx="-4" cy="-3.4" r="2.4" fill="var(--ink-3)" opacity=".6"/><circle cx="4" cy="-3.4" r="2.4" fill="var(--ink-3)" opacity=".6"/></g>
+            <g transform="translate(226.21937767704233,101.14814166382303) scale(0.9)"><circle cx="0" cy="0" r="4.2" fill="var(--series-1)" opacity=".85"/><circle cx="-4" cy="-3.4" r="2.4" fill="var(--ink-3)" opacity=".6"/><circle cx="4" cy="-3.4" r="2.4" fill="var(--ink-3)" opacity=".6"/></g>
+            <g transform="translate(241.41036279796919,169.67024742779157) scale(0.9)"><circle cx="0" cy="0" r="4.2" fill="var(--series-1)" opacity=".85"/><circle cx="-4" cy="-3.4" r="2.4" fill="var(--ink-3)" opacity=".6"/><circle cx="4" cy="-3.4" r="2.4" fill="var(--ink-3)" opacity=".6"/></g>
+            <g transform="translate(193.99353089275084,221.41663917972903) scale(0.9)"><circle cx="0" cy="0" r="4.2" fill="var(--series-1)" opacity=".85"/><circle cx="-4" cy="-3.4" r="2.4" fill="var(--ink-3)" opacity=".6"/><circle cx="4" cy="-3.4" r="2.4" fill="var(--ink-3)" opacity=".6"/></g>
+            <g transform="translate(124.40819083732049,212.25555536596337) scale(0.9)"><circle cx="0" cy="0" r="4.2" fill="var(--series-1)" opacity=".85"/><circle cx="-4" cy="-3.4" r="2.4" fill="var(--ink-3)" opacity=".6"/><circle cx="4" cy="-3.4" r="2.4" fill="var(--ink-3)" opacity=".6"/></g>
+            <g transform="translate(92.28920294502734,156.62383644882203) scale(0.9)"><circle cx="0" cy="0" r="4.2" fill="var(--series-1)" opacity=".85"/><circle cx="-4" cy="-3.4" r="2.4" fill="var(--ink-3)" opacity=".6"/><circle cx="4" cy="-3.4" r="2.4" fill="var(--ink-3)" opacity=".6"/></g>
+            <g transform="translate(239.41663917972903,124.00646910724917) scale(0.9)"><circle cx="0" cy="0" r="4.2" fill="var(--series-1)" opacity=".85"/><circle cx="-4" cy="-3.4" r="2.4" fill="var(--ink-3)" opacity=".6"/><circle cx="4" cy="-3.4" r="2.4" fill="var(--ink-3)" opacity=".6"/></g>
+            <text class="icon-lab" x="168" y="154" text-anchor="middle">ice</text>
+          </g>
+          <g class="istate" data-s="1" hidden>
+            <path d="M168,92 Q216,112 218,150 Q216,190 168,208 Q120,190 118,150 Q120,112 168,92" fill="var(--accent-soft)" stroke="var(--series-1)" stroke-width="2.4"/>
+            <g transform="translate(218,150) rotate(90)"><rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4" fill="var(--series-2)"/><circle cx="-4" cy="0" r="1.5" fill="#fff" opacity=".8"/><circle cx="2" cy="0" r="1.5" fill="#fff" opacity=".8"/></g>
+            <g transform="translate(118,150) rotate(90)"><rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4" fill="var(--series-2)"/><circle cx="-4" cy="0" r="1.5" fill="#fff" opacity=".8"/><circle cx="2" cy="0" r="1.5" fill="#fff" opacity=".8"/></g>
+            <g transform="translate(192,104) rotate(-35)"><rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4" fill="var(--series-2)"/><circle cx="-4" cy="0" r="1.5" fill="#fff" opacity=".8"/><circle cx="2" cy="0" r="1.5" fill="#fff" opacity=".8"/></g>
+            <g transform="translate(144,104) rotate(35)"><rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4" fill="var(--series-2)"/><circle cx="-4" cy="0" r="1.5" fill="#fff" opacity=".8"/><circle cx="2" cy="0" r="1.5" fill="#fff" opacity=".8"/></g>
+            <text class="icon-lab" x="168" y="154" text-anchor="middle">ice</text>
+          </g>
+          <g class="istate" data-s="2" hidden>
+            <path d="M168,92 Q216,112 218,150 Q216,190 168,208 Q120,190 118,150 Q120,112 168,92" fill="var(--accent-soft)" stroke="var(--series-1)" stroke-width="2.4" stroke-dasharray="5 3"/>
+            <path d="M168,88 L221,119 L221,181 L168,212 L115,181 L115,119 Z" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+            <g transform="translate(221,150) rotate(90)"><rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4" fill="var(--series-2)"/><circle cx="-4" cy="0" r="1.5" fill="#fff" opacity=".8"/><circle cx="2" cy="0" r="1.5" fill="#fff" opacity=".8"/></g>
+            <g transform="translate(115,150) rotate(90)"><rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4" fill="var(--series-2)"/><circle cx="-4" cy="0" r="1.5" fill="#fff" opacity=".8"/><circle cx="2" cy="0" r="1.5" fill="#fff" opacity=".8"/></g>
+            <g transform="translate(195,104) rotate(-30)"><rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4" fill="var(--series-2)"/><circle cx="-4" cy="0" r="1.5" fill="#fff" opacity=".8"/><circle cx="2" cy="0" r="1.5" fill="#fff" opacity=".8"/></g>
+            <g transform="translate(141,104) rotate(30)"><rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4" fill="var(--series-2)"/><circle cx="-4" cy="0" r="1.5" fill="#fff" opacity=".8"/><circle cx="2" cy="0" r="1.5" fill="#fff" opacity=".8"/></g>
+            <g transform="translate(195,196) rotate(30)"><rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4" fill="var(--series-2)"/><circle cx="-4" cy="0" r="1.5" fill="#fff" opacity=".8"/><circle cx="2" cy="0" r="1.5" fill="#fff" opacity=".8"/></g>
+            <g transform="translate(141,196) rotate(-30)"><rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4" fill="var(--series-2)"/><circle cx="-4" cy="0" r="1.5" fill="#fff" opacity=".8"/><circle cx="2" cy="0" r="1.5" fill="#fff" opacity=".8"/></g>
+            <path d="M168,78 q22,10 0,22" fill="none" stroke="var(--series-2)" stroke-width="2" stroke-dasharray="3 2"/>
+            <text class="icon-note" x="202" y="80" text-anchor="middle">curvature</text>
+          </g>
+          <g class="istate" data-s="3" hidden>
+            <path d="M168,88 L221,119 L221,181 L168,212 L115,181 L115,119 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
+            <g transform="translate(221,150) rotate(90)"><rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4" fill="var(--series-2)"/><circle cx="-4" cy="0" r="1.5" fill="#fff" opacity=".8"/><circle cx="2" cy="0" r="1.5" fill="#fff" opacity=".8"/></g>
+            <g transform="translate(115,150) rotate(90)"><rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4" fill="var(--series-2)"/><circle cx="-4" cy="0" r="1.5" fill="#fff" opacity=".8"/><circle cx="2" cy="0" r="1.5" fill="#fff" opacity=".8"/></g>
+            <g transform="translate(195,104) rotate(-30)"><rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4" fill="var(--series-2)"/><circle cx="-4" cy="0" r="1.5" fill="#fff" opacity=".8"/><circle cx="2" cy="0" r="1.5" fill="#fff" opacity=".8"/></g>
+            <g transform="translate(141,104) rotate(30)"><rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4" fill="var(--series-2)"/><circle cx="-4" cy="0" r="1.5" fill="#fff" opacity=".8"/><circle cx="2" cy="0" r="1.5" fill="#fff" opacity=".8"/></g>
+            <g transform="translate(195,196) rotate(30)"><rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4" fill="var(--series-2)"/><circle cx="-4" cy="0" r="1.5" fill="#fff" opacity=".8"/><circle cx="2" cy="0" r="1.5" fill="#fff" opacity=".8"/></g>
+            <g transform="translate(141,196) rotate(-30)"><rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4" fill="var(--series-2)"/><circle cx="-4" cy="0" r="1.5" fill="#fff" opacity=".8"/><circle cx="2" cy="0" r="1.5" fill="#fff" opacity=".8"/></g>
+            <text class="icon-lab" x="168" y="154" text-anchor="middle">faceted</text>
+          </g>
+          <g class="istate" data-s="4" hidden>
+            <path d="M168,88 L221,119 L221,181 L168,212 L115,181 L115,119 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" opacity=".55"/>
+            <path d="M168,88 L186,54 L176,86 L206,62 L190,92 L221,119 L221,181 L190,208 L206,238 L176,214 L186,246 L168,212 L150,246 L160,214 L130,238 L146,208 L115,181 L115,119 L146,92 L130,62 L160,86 L150,54 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>
+            <text class="icon-note" x="168" y="260" text-anchor="middle">spicular growth</text>
+          </g>
+          <line x1="300" y1="40" x2="300" y2="250" stroke="var(--rule)" stroke-width="1"/>
+          <foreignObject x="326" y="48" width="362" height="206">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="icebody">
+              <p class="iceh" id="ice-h"></p>
+              <div id="ice-d"></div>
+            </div>
+          </foreignObject>
+        </svg>
+      </div>
+      <p class="demonote" id="ice-note"></p>
+    </div>
+
     <h3>The analytical panel I ran</h3>
     <p>Separating and characterising a protein that may be monomeric, assembled, or converting to fibrils needs orthogonal methods — each answers a different question, and agreement between them is what makes a result trustworthy.</p>
 
@@ -1483,6 +1698,82 @@
         <h4>Covalent and non-covalent inhibition</h4>
         <p>The purest fraction carried forward into six kinetic experiments against five inhibitors. Written up as <em>A Complete Examination of Aldolase Inhibition</em> &mdash; a four-author report with myself as first and corresponding author; I ran the wet lab for the baseline kinetics and the sodium borohydride experiment, and shared protocol design and data interpretation across all six.</p>
       </div>
+    </div>
+
+    <div class="demo flowdemo" id="demo-ald" data-steps='[{"t": "Blend the muscle", "d": "Frozen rabbit muscle blended in Tris buffer to release soluble protein. Everything in the cell comes out together &mdash; aldolase is a small part of it.", "c": "Tris buffer", "p": "crude homogenate"}, {"t": "Centrifuge and standardise", "d": "Spun to drop out debris; the supernatant standardised to pH 7.50 to give the crude lysate that every later fraction is measured against.", "c": "pH 7.50", "p": "826.9 mg protein"}, {"t": "Solubilise at 50% ammonium sulfate", "d": "Sulfate is kosmotropic: raise it and proteins start coming out of solution, each at its own concentration. At 50% aldolase is still dissolved while some contaminants are not.", "c": "50% AS", "p": "aldolase in solution"}, {"t": "Precipitate at 54%, overnight", "d": "Four percent more salt is enough to drop aldolase out. The supernatant (fraction 2) keeps the proteins that stay dissolved; the precipitate (fraction 3) is the one worth keeping.", "c": "54% AS, overnight", "p": "2.13 U/mg"}, {"t": "Dialyse against 55% AS", "d": "The redissolved precipitate goes into a sac whose pores pass small molecules but not aldolase. Salt and low-molecular-weight contaminants leave; the enzyme stays. Material also stays behind in the sac &mdash; which is where much of the lost yield went.", "c": "55% AS to equilibrium", "p": "5.04 U/mg · 8.33&times;"}, {"t": "Measure activity at 350 nm", "d": "Aldolase activity is read indirectly: its product DHAP is converted by coupled TPI&ndash;GPDH, consuming NADH, and NADH absorbance falls. The rate of that fall is the enzyme rate.", "c": "TPI&ndash;GPDH · NADH · 350 nm", "p": "U/mL per fraction"}, {"t": "Quantify total protein at 595 nm", "d": "A Bradford-type dye assay against a &gamma;-globulin standard curve gives total protein. Activity divided by protein is specific activity &mdash; the number that says whether purification actually happened.", "c": "&gamma;-globulin standard · 595 nm", "p": "specific activity"}, {"t": "Fit K&#8344; and V&#8344;&#8336;&#8339;, with inhibitors", "d": "The purest fraction run against five inhibitors, each fitted to Michaelis&ndash;Menten and Lineweaver&ndash;Burk. Five of six experiments disagreed with the expected behaviour &mdash; and each disagreement was traced to a named procedural cause.", "c": "6 experiments · MM + LB", "p": "4 constants"}]'>
+      <div class="demohead">
+        <div>
+          <h4>From rabbit muscle to a kinetic constant</h4>
+          <p>Eight stages separated one enzyme from everything else it was sitting in, then measured what could stop it. Click a stage for what was run and what came out.</p>
+        </div>
+        <span class="tryit">Click a stage</span>
+      </div>
+      <div class="scroller">
+        <svg class="wflow" viewBox="0 0 880 300" style="min-width:760px" role="img" aria-label="From rabbit muscle to a kinetic constant">
+          <defs><marker id="faA" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="var(--rule-strong)"/></marker></defs>
+                    <line x1="132" y1="78" x2="220" y2="78" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faA)"/>
+          <line x1="308" y1="78" x2="396" y2="78" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faA)"/>
+          <line x1="484" y1="78" x2="572" y2="78" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faA)"/>
+          <line x1="660" y1="78" x2="748" y2="78" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faA)"/>
+          <path d="M792,126 q0,40 0,56" fill="none" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faA)"/>
+          <line x1="748" y1="232" x2="660" y2="232" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faA)"/>
+          <line x1="572" y1="232" x2="484" y2="232" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faA)"/>
+          <g class="wstep" data-i="0" role="button" tabindex="0" aria-label="Stage 1: Tissue">
+          <rect class="whit" x="40" y="32" width="96" height="92" rx="10"/>
+          <path d="M73,56 h30 l-4,30 a11,6 0 0 1 -22,0 z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><path d="M76,74 h24 l-2,12 a9,5 0 0 1 -20,0 z" fill="var(--series-2)" opacity=".5"/><rect x="79" y="90" width="18" height="9" rx="2" fill="var(--ink-3)"/><path d="M81,80 l14,0 M88,74 l0,10" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+          <text class="wnum" x="88" y="46" text-anchor="middle">01</text>
+          <text class="wlab" x="88" y="118" text-anchor="middle">Tissue</text>
+          </g>
+          <g class="wstep" data-i="1" role="button" tabindex="0" aria-label="Stage 2: Clarify">
+          <rect class="whit" x="216" y="32" width="96" height="92" rx="10"/>
+          <circle cx="264" cy="78" r="24" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><circle cx="264" cy="78" r="7" fill="var(--ink-3)"/><rect x="276.6" y="72.0" width="6.8" height="12" rx="2.4" fill="var(--series-1)" opacity=".8" transform="rotate(90 280.0 78.0)"/><rect x="268.6" y="85.85640646055101" width="6.8" height="12" rx="2.4" fill="var(--series-1)" opacity=".8" transform="rotate(150 272.0 91.85640646055101)"/><rect x="252.6" y="85.85640646055101" width="6.8" height="12" rx="2.4" fill="var(--series-1)" opacity=".8" transform="rotate(210 256.0 91.85640646055101)"/><rect x="244.6" y="72.0" width="6.8" height="12" rx="2.4" fill="var(--series-1)" opacity=".8" transform="rotate(270 248.0 78.0)"/><rect x="252.6" y="58.143593539448986" width="6.8" height="12" rx="2.4" fill="var(--series-1)" opacity=".8" transform="rotate(330 256.0 64.14359353944899)"/><rect x="268.6" y="58.143593539448986" width="6.8" height="12" rx="2.4" fill="var(--series-1)" opacity=".8" transform="rotate(390 272.0 64.14359353944899)"/><path d="M234,58 a32,32 0 0 1 10,-12" fill="none" stroke="var(--series-2)" stroke-width="2.2" stroke-linecap="round"/>
+          <text class="wnum" x="264" y="46" text-anchor="middle">02</text>
+          <text class="wlab" x="264" y="118" text-anchor="middle">Clarify</text>
+          </g>
+          <g class="wstep" data-i="2" role="button" tabindex="0" aria-label="Stage 3: Salt in">
+          <rect class="whit" x="392" y="32" width="96" height="92" rx="10"/>
+          <path d="M435,54 h10 v12 l13,24 a4,4 0 0 1 -3.4,6 h-29.2 a4,4 0 0 1 -3.4,-6 l13,-24 z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6" stroke-linejoin="round"/><path d="M426.5,82 h27 l3.4,8 a4,4 0 0 1 -3.4,6 h-27 a4,4 0 0 1 -3.4,-6 z" fill="var(--series-1)" opacity=".7"/><text class="gl" x="440" y="79" text-anchor="middle">50%</text>
+          <text class="wnum" x="440" y="46" text-anchor="middle">03</text>
+          <text class="wlab" x="440" y="118" text-anchor="middle">Salt in</text>
+          </g>
+          <g class="wstep" data-i="3" role="button" tabindex="0" aria-label="Stage 4: Salt out">
+          <rect class="whit" x="568" y="32" width="96" height="92" rx="10"/>
+          <path d="M611,54 h10 v12 l13,24 a4,4 0 0 1 -3.4,6 h-29.2 a4,4 0 0 1 -3.4,-6 l13,-24 z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6" stroke-linejoin="round"/><path d="M602.5,82 h27 l3.4,8 a4,4 0 0 1 -3.4,6 h-27 a4,4 0 0 1 -3.4,-6 z" fill="var(--series-2)" opacity=".7"/><text class="gl" x="616" y="79" text-anchor="middle">54%</text>
+          <text class="wnum" x="616" y="46" text-anchor="middle">04</text>
+          <text class="wlab" x="616" y="118" text-anchor="middle">Salt out</text>
+          </g>
+          <g class="wstep" data-i="4" role="button" tabindex="0" aria-label="Stage 5: Dialyse">
+          <rect class="whit" x="744" y="32" width="96" height="92" rx="10"/>
+          <path d="M766,64 h52 v28 h-52 z" fill="var(--accent-soft)" stroke="var(--series-1)" stroke-width="1.6" rx="4"/><path d="M770,60 q22,-8 44,0 l0,36 q-22,8 -44,0 z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/><circle cx="784" cy="74" r="3.2" fill="var(--accent)"/><circle cx="796" cy="80" r="3.2" fill="var(--accent)"/><circle cx="790" cy="85" r="3.2" fill="var(--accent)"/><circle cx="801" cy="72" r="3.2" fill="var(--accent)"/><circle cx="762" cy="70" r="2" fill="var(--ink-3)" opacity=".7"/><circle cx="824" cy="84" r="2" fill="var(--ink-3)" opacity=".7"/><circle cx="759" cy="87" r="2" fill="var(--ink-3)" opacity=".7"/><circle cx="822" cy="68" r="2" fill="var(--ink-3)" opacity=".7"/>
+          <text class="wnum" x="792" y="46" text-anchor="middle">05</text>
+          <text class="wlab" x="792" y="118" text-anchor="middle">Dialyse</text>
+          </g>
+          <g class="wstep" data-i="5" role="button" tabindex="0" aria-label="Stage 6: Activity">
+          <rect class="whit" x="744" y="186" width="96" height="92" rx="10"/>
+          <rect x="765" y="216" width="54" height="32" rx="5" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><rect x="772" y="223" width="24" height="18" rx="2" fill="var(--ink)" opacity=".85"/><path d="M776,236 q5,-14 9,-2 q4,10 8,-9" fill="none" stroke="var(--series-1)" stroke-width="1.8"/><circle cx="808" cy="228" r="4" fill="var(--series-2)"/><rect x="803" y="236" width="10" height="4" rx="2" fill="var(--ink-3)"/>
+          <text class="wnum" x="792" y="200" text-anchor="middle">06</text>
+          <text class="wlab" x="792" y="272" text-anchor="middle">Activity</text>
+          </g>
+          <g class="wstep" data-i="6" role="button" tabindex="0" aria-label="Stage 7: Protein">
+          <rect class="whit" x="568" y="186" width="96" height="92" rx="10"/>
+          <rect x="588" y="214" width="56" height="36" rx="4" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><circle cx="595.0" cy="223" r="3" fill="var(--series-1)" opacity="0.35"/><circle cx="603.4" cy="223" r="3" fill="var(--series-1)" opacity="0.47"/><circle cx="611.8" cy="223" r="3" fill="var(--series-2)" opacity="0.59"/><circle cx="620.2" cy="223" r="3" fill="var(--series-2)" opacity="0.71"/><circle cx="628.6" cy="223" r="3" fill="var(--accent)" opacity="0.83"/><circle cx="637.0" cy="223" r="3" fill="var(--ink-3)" opacity="0.95"/><circle cx="595.0" cy="232" r="3" fill="var(--series-1)" opacity="0.35"/><circle cx="603.4" cy="232" r="3" fill="var(--series-2)" opacity="0.47"/><circle cx="611.8" cy="232" r="3" fill="var(--series-2)" opacity="0.59"/><circle cx="620.2" cy="232" r="3" fill="var(--accent)" opacity="0.71"/><circle cx="628.6" cy="232" r="3" fill="var(--ink-3)" opacity="0.83"/><circle cx="637.0" cy="232" r="3" fill="var(--series-1)" opacity="0.95"/><circle cx="595.0" cy="241" r="3" fill="var(--series-2)" opacity="0.35"/><circle cx="603.4" cy="241" r="3" fill="var(--series-2)" opacity="0.47"/><circle cx="611.8" cy="241" r="3" fill="var(--accent)" opacity="0.59"/><circle cx="620.2" cy="241" r="3" fill="var(--ink-3)" opacity="0.71"/><circle cx="628.6" cy="241" r="3" fill="var(--series-1)" opacity="0.83"/><circle cx="637.0" cy="241" r="3" fill="var(--series-1)" opacity="0.95"/>
+          <text class="wnum" x="616" y="200" text-anchor="middle">07</text>
+          <text class="wlab" x="616" y="272" text-anchor="middle">Protein</text>
+          </g>
+          <g class="wstep" data-i="7" role="button" tabindex="0" aria-label="Stage 8: Kinetics">
+          <rect class="whit" x="392" y="186" width="96" height="92" rx="10"/>
+          <rect x="413" y="212" width="54" height="40" rx="4" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><path d="M421,243 L421,220" stroke="var(--ink-3)" stroke-width="1.4"/><path d="M421,243 L459,243" stroke="var(--ink-3)" stroke-width="1.4"/><path d="M421,241 q14,-26 36,-19" fill="none" stroke="var(--series-1)" stroke-width="2.4"/><circle cx="430" cy="230" r="2.4" fill="var(--series-2)"/><circle cx="439" cy="223" r="2.4" fill="var(--series-2)"/><circle cx="449" cy="220" r="2.4" fill="var(--series-2)"/>
+          <text class="wnum" x="440" y="200" text-anchor="middle">08</text>
+          <text class="wlab" x="440" y="272" text-anchor="middle">Kinetics</text>
+          </g>
+        </svg>
+      </div>
+      <div class="readout">
+        <div><dt>Stage</dt><dd class="f-n">01</dd></div>
+        <div><dt>Conditions</dt><dd class="f-c" style="font-size:12.5px;font-weight:400;line-height:1.5">&mdash;</dd></div>
+        <div><dt>Result</dt><dd class="f-p">&mdash;</dd></div>
+      </div>
+      <p class="demonote f-note"></p>
     </div>
 
     <h3>The purification</h3>
@@ -1641,6 +1932,81 @@
         <p>A patient urine sample worked up by a four-person team across a six-assay panel, against a differential spanning diabetes, ketoacidosis, liver damage, urinary tract infection, nephropathy, kidney stones and hematuria. I ran the total-protein quantification and delivered the integrated diagnosis.</p>
         <p><b>My measurement.</b> Bradford dye binding against a BSA standard curve at A<sub>595</sub>. The neat urine read 1.60 &mdash; above every standard, including the 1.00 mg/mL top point &mdash; so it was diluted 1/3 and 1/9 to bring it onto the curve. The standards themselves turn over above ~0.8 mg/mL (1.110 then 1.055, R&sup2; = 0.926), which makes the 1/9 dilution the trustworthy one and puts urinary protein several times above the dipstick's 30&ndash;100 mg/dL band.</p>
         <p><b>The diagnosis, carried by the negatives.</b> Normal glucose (0.511 mmol/L, healthy range to 0.8) excluded diabetes; normal ALT (0.19 U/L) excluded liver damage; absent LDH activity argued against infection. What remained &mdash; creatinine not being excreted, protein being excreted in quantity &mdash; gave <b>nephropathy with hematuria and proteinuria</b>, with further evaluation recommended.</p>
+            <div class="demo flowdemo" id="demo-clin" data-steps='[{"t": "Patient urine sample", "d": "One blinded sample, and a differential to resolve: diabetes, ketoacidosis, liver damage, urinary tract infection, nephropathy, kidney stones, hematuria.", "c": "blinded sample", "p": "7 possibilities"}, {"t": "Colorimetric strip panel", "d": "The fast, cheap first pass. Blood strongly positive and protein in the 30&ndash;100 mg/dL band; glucose, ketone, bilirubin, nitrite and urobilinogen all negative.", "c": "pH ~7.0 · SG 1.005", "p": "blood +++ · protein"}, {"t": "Jaffe reaction at 492 nm", "d": "Creatinine should be cleared into urine steadily. Markedly low here &mdash; which points at filtration rather than at anything downstream.", "c": "picric acid · 492 nm", "p": "low &mdash; abnormal"}, {"t": "Bradford assay at 595 nm &mdash; mine", "d": "The neat sample read above every standard, so it had to be diluted 1/3 and 1/9 to land on the curve. The standards themselves saturate above ~0.8 mg/mL, making the 1/9 dilution the trustworthy one.", "c": "BSA curve · R&sup2; 0.926", "p": "&asymp;3 mg/mL"}, {"t": "Lactate dehydrogenase at 350 nm", "d": "Released when tissue breaks down or infection is present. No meaningful activity &mdash; which argues against a urinary tract infection.", "c": "pyruvate + NADH · 350 nm", "p": "none &mdash; UTI out"}, {"t": "Alanine transaminase at 340 nm", "d": "The liver marker. 0.0012 &Delta;A/min against roughly zero in a healthy sample: no evidence of liver damage.", "c": "ALT&ndash;LDH coupled · 340 nm", "p": "0.19 U/L &mdash; liver out"}, {"t": "Hexokinase&ndash;G6PDH at 340 nm", "d": "0.511 mmol/L, inside the healthy urinary range which runs to 0.8. Diabetes excluded.", "c": "hexokinase&ndash;G6PDH · 340 nm", "p": "0.511 mmol/L &mdash; out"}, {"t": "What survived the eliminations", "d": "Normal glucose, normal ALT and absent LDH removed diabetes, liver damage and infection. What remained was creatinine not being cleared alongside protein being lost in quantity: <b>nephropathy with hematuria and proteinuria</b>, with further evaluation recommended.", "c": "by exclusion", "p": "nephropathy"}]'>
+      <div class="demohead">
+        <div>
+          <h4>One sample, six measurements, one diagnosis</h4>
+          <p>A differential is narrowed as much by what you rule out as by what you detect. Click a stage to see the result and what it removed from the list.</p>
+        </div>
+        <span class="tryit">Click a stage</span>
+      </div>
+      <div class="scroller">
+        <svg class="wflow" viewBox="0 0 880 300" style="min-width:760px" role="img" aria-label="One sample, six measurements, one diagnosis">
+          <defs><marker id="faC" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="var(--rule-strong)"/></marker></defs>
+                    <line x1="132" y1="78" x2="220" y2="78" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faC)"/>
+          <line x1="308" y1="78" x2="396" y2="78" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faC)"/>
+          <line x1="484" y1="78" x2="572" y2="78" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faC)"/>
+          <line x1="660" y1="78" x2="748" y2="78" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faC)"/>
+          <path d="M792,126 q0,40 0,56" fill="none" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faC)"/>
+          <line x1="748" y1="232" x2="660" y2="232" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faC)"/>
+          <line x1="572" y1="232" x2="484" y2="232" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faC)"/>
+          <g class="wstep" data-i="0" role="button" tabindex="0" aria-label="Stage 1: Sample">
+          <rect class="whit" x="40" y="32" width="96" height="92" rx="10"/>
+          <path d="M77,54 h22 v30 a11,11 0 0 1 -22,0 z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><path d="M77,66.0 h22 v18.0 a11,11 0 0 1 -22,0 z" fill="var(--warn)" opacity=".75"/><rect x="75" y="50" width="26" height="6" rx="2" fill="var(--ink-3)"/>
+          <text class="wnum" x="88" y="46" text-anchor="middle">01</text>
+          <text class="wlab" x="88" y="118" text-anchor="middle">Sample</text>
+          </g>
+          <g class="wstep" data-i="1" role="button" tabindex="0" aria-label="Stage 2: Dipstick">
+          <rect class="whit" x="216" y="32" width="96" height="92" rx="10"/>
+          <rect x="258" y="52" width="12" height="50" rx="2" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.5"/><rect x="259" y="55.0" width="10" height="4.6" rx="1" fill="var(--good)" opacity=".85"/><rect x="259" y="61.6" width="10" height="4.6" rx="1" fill="var(--good)" opacity=".85"/><rect x="259" y="68.2" width="10" height="4.6" rx="1" fill="var(--warn)" opacity=".85"/><rect x="259" y="74.8" width="10" height="4.6" rx="1" fill="var(--series-2)" opacity=".85"/><rect x="259" y="81.4" width="10" height="4.6" rx="1" fill="#cf4747" opacity=".85"/><rect x="259" y="88.0" width="10" height="4.6" rx="1" fill="var(--good)" opacity=".85"/><rect x="259" y="94.6" width="10" height="4.6" rx="1" fill="var(--series-1)" opacity=".85"/>
+          <text class="wnum" x="264" y="46" text-anchor="middle">02</text>
+          <text class="wlab" x="264" y="118" text-anchor="middle">Dipstick</text>
+          </g>
+          <g class="wstep" data-i="2" role="button" tabindex="0" aria-label="Stage 3: Creatinine">
+          <rect class="whit" x="392" y="32" width="96" height="92" rx="10"/>
+          <rect x="413" y="62" width="54" height="32" rx="5" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><rect x="420" y="69" width="24" height="18" rx="2" fill="var(--ink)" opacity=".85"/><path d="M424,82 q5,-14 9,-2 q4,10 8,-9" fill="none" stroke="var(--series-1)" stroke-width="1.8"/><circle cx="456" cy="74" r="4" fill="var(--series-2)"/><rect x="451" y="82" width="10" height="4" rx="2" fill="var(--ink-3)"/>
+          <text class="wnum" x="440" y="46" text-anchor="middle">03</text>
+          <text class="wlab" x="440" y="118" text-anchor="middle">Creatinine</text>
+          </g>
+          <g class="wstep" data-i="3" role="button" tabindex="0" aria-label="Stage 4: Protein">
+          <rect class="whit" x="568" y="32" width="96" height="92" rx="10"/>
+          <rect x="588" y="60" width="56" height="36" rx="4" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><circle cx="595.0" cy="69" r="3" fill="var(--series-1)" opacity="0.35"/><circle cx="603.4" cy="69" r="3" fill="var(--series-1)" opacity="0.47"/><circle cx="611.8" cy="69" r="3" fill="var(--series-2)" opacity="0.59"/><circle cx="620.2" cy="69" r="3" fill="var(--series-2)" opacity="0.71"/><circle cx="628.6" cy="69" r="3" fill="var(--accent)" opacity="0.83"/><circle cx="637.0" cy="69" r="3" fill="var(--ink-3)" opacity="0.95"/><circle cx="595.0" cy="78" r="3" fill="var(--series-1)" opacity="0.35"/><circle cx="603.4" cy="78" r="3" fill="var(--series-2)" opacity="0.47"/><circle cx="611.8" cy="78" r="3" fill="var(--series-2)" opacity="0.59"/><circle cx="620.2" cy="78" r="3" fill="var(--accent)" opacity="0.71"/><circle cx="628.6" cy="78" r="3" fill="var(--ink-3)" opacity="0.83"/><circle cx="637.0" cy="78" r="3" fill="var(--series-1)" opacity="0.95"/><circle cx="595.0" cy="87" r="3" fill="var(--series-2)" opacity="0.35"/><circle cx="603.4" cy="87" r="3" fill="var(--series-2)" opacity="0.47"/><circle cx="611.8" cy="87" r="3" fill="var(--accent)" opacity="0.59"/><circle cx="620.2" cy="87" r="3" fill="var(--ink-3)" opacity="0.71"/><circle cx="628.6" cy="87" r="3" fill="var(--series-1)" opacity="0.83"/><circle cx="637.0" cy="87" r="3" fill="var(--series-1)" opacity="0.95"/>
+          <text class="wnum" x="616" y="46" text-anchor="middle">04</text>
+          <text class="wlab" x="616" y="118" text-anchor="middle">Protein</text>
+          </g>
+          <g class="wstep" data-i="4" role="button" tabindex="0" aria-label="Stage 5: LDH">
+          <rect class="whit" x="744" y="32" width="96" height="92" rx="10"/>
+          <rect x="765" y="62" width="54" height="32" rx="5" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><rect x="772" y="69" width="24" height="18" rx="2" fill="var(--ink)" opacity=".85"/><path d="M776,82 q5,-14 9,-2 q4,10 8,-9" fill="none" stroke="var(--series-1)" stroke-width="1.8"/><circle cx="808" cy="74" r="4" fill="var(--series-2)"/><rect x="803" y="82" width="10" height="4" rx="2" fill="var(--ink-3)"/>
+          <text class="wnum" x="792" y="46" text-anchor="middle">05</text>
+          <text class="wlab" x="792" y="118" text-anchor="middle">LDH</text>
+          </g>
+          <g class="wstep" data-i="5" role="button" tabindex="0" aria-label="Stage 6: ALT">
+          <rect class="whit" x="744" y="186" width="96" height="92" rx="10"/>
+          <rect x="765" y="216" width="54" height="32" rx="5" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><rect x="772" y="223" width="24" height="18" rx="2" fill="var(--ink)" opacity=".85"/><path d="M776,236 q5,-14 9,-2 q4,10 8,-9" fill="none" stroke="var(--series-1)" stroke-width="1.8"/><circle cx="808" cy="228" r="4" fill="var(--series-2)"/><rect x="803" y="236" width="10" height="4" rx="2" fill="var(--ink-3)"/>
+          <text class="wnum" x="792" y="200" text-anchor="middle">06</text>
+          <text class="wlab" x="792" y="272" text-anchor="middle">ALT</text>
+          </g>
+          <g class="wstep" data-i="6" role="button" tabindex="0" aria-label="Stage 7: Glucose">
+          <rect class="whit" x="568" y="186" width="96" height="92" rx="10"/>
+          <rect x="589" y="216" width="54" height="32" rx="5" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><rect x="596" y="223" width="24" height="18" rx="2" fill="var(--ink)" opacity=".85"/><path d="M600,236 q5,-14 9,-2 q4,10 8,-9" fill="none" stroke="var(--series-1)" stroke-width="1.8"/><circle cx="632" cy="228" r="4" fill="var(--series-2)"/><rect x="627" y="236" width="10" height="4" rx="2" fill="var(--ink-3)"/>
+          <text class="wnum" x="616" y="200" text-anchor="middle">07</text>
+          <text class="wlab" x="616" y="272" text-anchor="middle">Glucose</text>
+          </g>
+          <g class="wstep" data-i="7" role="button" tabindex="0" aria-label="Stage 8: Diagnosis">
+          <rect class="whit" x="392" y="186" width="96" height="92" rx="10"/>
+          <rect x="421" y="208" width="38" height="48" rx="4" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><rect x="432" y="204" width="16" height="8" rx="2.5" fill="var(--ink-3)"/><rect x="427" y="219" width="22" height="3" rx="1.5" fill="var(--ink-3)" opacity="0.45"/><rect x="427" y="228" width="16" height="3" rx="1.5" fill="var(--ink-3)" opacity="0.45"/><rect x="427" y="237" width="20" height="3" rx="1.5" fill="var(--accent)" opacity="0.95"/><rect x="427" y="246" width="12" height="3" rx="1.5" fill="var(--ink-3)" opacity="0.45"/>
+          <text class="wnum" x="440" y="200" text-anchor="middle">08</text>
+          <text class="wlab" x="440" y="272" text-anchor="middle">Diagnosis</text>
+          </g>
+        </svg>
+      </div>
+      <div class="readout">
+        <div><dt>Stage</dt><dd class="f-n">01</dd></div>
+        <div><dt>Conditions</dt><dd class="f-c" style="font-size:12.5px;font-weight:400;line-height:1.5">&mdash;</dd></div>
+        <div><dt>Result</dt><dd class="f-p">&mdash;</dd></div>
+      </div>
+      <p class="demonote f-note"></p>
+    </div>
         <div class="evidence">
           <span class="evlabel">Source evidence</span>
           <ul>
@@ -1662,6 +2028,81 @@
         <p>Target: <em>TaNAC69-1</em>, a drought-upregulated transcriptional repressor that enhances root length and biomass in wheat. DNA and both high- and low-molecular-weight RNA were recovered from wheat germ by phenol extraction, separated by a high-salt step for HMW RNA and PEG precipitation for DNA, then sized against a &lambda; DNA standard curve after EcoRI digestion. Primers were designed in SnapGene.</p>
         <p><b>Purity, read properly.</b> All three fractions sat above the 2.0&ndash;2.2 A<sub>260</sub>/A<sub>230</sub> window (2.549, 2.721, 3.099), pointing at carry-over of something other than protein; only the LMW RNA fell inside the normal A<sub>260</sub>/A<sub>280</sub> range at 1.961. Reading the two ratios together is what localises a contaminant to a class instead of just reporting a concentration.</p>
         <p><b>The PCR failed &mdash; and the control is what makes that useful.</b> Neither the primer-treated samples nor the positive control amplified. Because the control failed too, the fault sits upstream of the primer design: degraded polymerase and excessive template were the likely causes, not a design error. The ladders ran correctly on the same gel, independently confirming the electrophoresis. A failure you can bound is diagnostic; a failure without a working control is just an unknown.</p>
+            <div class="demo flowdemo" id="demo-wheat" data-steps='[{"t": "Starting tissue", "d": "Wheat germ as the source. The target was <em>TaNAC69-1</em>, a drought-upregulated repressor that increases root length and biomass &mdash; a gene with real agricultural interest as growing conditions shift.", "c": "target: TaNAC69-1", "p": "tissue"}, {"t": "Phenol extraction", "d": "Phenol splits the sample into layers: protein and lipid partition away, nucleic acids stay in the aqueous phase. Everything downstream starts from that upper layer.", "c": "phenol / aqueous", "p": "mixed nucleic acids"}, {"t": "Salting-out for HMW RNA", "d": "High salt shields the charge on high-molecular-weight RNA so it stops staying in solution and precipitates, while DNA and small RNA remain behind.", "c": "high salt", "p": "HMW RNA"}, {"t": "PEG precipitation for DNA", "d": "PEG changes the water environment around the molecules so DNA aggregates selectively and drops out. Three separate fractions now exist: DNA, HMW RNA, LMW RNA.", "c": "PEG", "p": "DNA · LMW RNA"}, {"t": "Absorbance ratios", "d": "All three fractions sat above the 2.0&ndash;2.2 A&#8322;&#8326;&#8320;/A&#8322;&#8323;&#8320; window &mdash; carry-over of something that is not protein. Only the LMW RNA fell inside the normal A&#8322;&#8326;&#8320;/A&#8322;&#8328;&#8320; range.", "c": "A&#8322;&#8323;&#8320; · A&#8322;&#8326;&#8320; · A&#8322;&#8328;&#8320;", "p": "solvent carry-over"}, {"t": "Digest and size", "d": "EcoRI cuts at a defined sequence, giving fragments of predictable length. Migration distances from &lambda; DNA built a standard curve (R&sup2; = 0.9331) that fragment sizes were read off.", "c": "EcoRI · 1% agarose", "p": "R&sup2; 0.9331"}, {"t": "Primer design in SnapGene", "d": "Primers designed against the TaNAC69-1 sequence to amplify it specifically out of the whole wheat genome.", "c": "SnapGene", "p": "primer pair"}, {"t": "Amplification &mdash; and what failed", "d": "Neither the primer-treated samples nor the <b>positive control</b> amplified. Because the control failed too, the fault sits upstream of the primer design: degraded polymerase and excessive template were the likely causes. The ladders ran correctly on the same gel, so the electrophoresis itself was sound. A failure you can bound like this is diagnostic; one without a working control is just an unknown.", "c": "control failed too", "p": "no amplification"}]'>
+      <div class="demohead">
+        <div>
+          <h4>Three nucleic acids out of one tissue &mdash; then a PCR that failed</h4>
+          <p>Separating DNA from two kinds of RNA relies on each behaving differently in salt and in PEG. Click a stage to follow it, including the step that did not work.</p>
+        </div>
+        <span class="tryit">Click a stage</span>
+      </div>
+      <div class="scroller">
+        <svg class="wflow" viewBox="0 0 880 300" style="min-width:760px" role="img" aria-label="Three nucleic acids out of one tissue &mdash; then a PCR that failed">
+          <defs><marker id="faW" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="var(--rule-strong)"/></marker></defs>
+                    <line x1="132" y1="78" x2="220" y2="78" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faW)"/>
+          <line x1="308" y1="78" x2="396" y2="78" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faW)"/>
+          <line x1="484" y1="78" x2="572" y2="78" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faW)"/>
+          <line x1="660" y1="78" x2="748" y2="78" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faW)"/>
+          <path d="M792,126 q0,40 0,56" fill="none" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faW)"/>
+          <line x1="748" y1="232" x2="660" y2="232" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faW)"/>
+          <line x1="572" y1="232" x2="484" y2="232" stroke="var(--rule-strong)" stroke-width="1.6" marker-end="url(#faW)"/>
+          <g class="wstep" data-i="0" role="button" tabindex="0" aria-label="Stage 1: Wheat germ">
+          <rect class="whit" x="40" y="32" width="96" height="92" rx="10"/>
+          <path d="M88,102 L88,62" stroke="var(--warn)" stroke-width="2.4" stroke-linecap="round"/><path d="M88,64 q-11,-2 -13,7 q10,2 13,-7" fill="var(--warn)" opacity=".8"/><path d="M88,64 q11,-2 13,7 q-10,2 -13,-7" fill="var(--warn)" opacity=".6"/><path d="M88,71 q-11,-2 -13,7 q10,2 13,-7" fill="var(--warn)" opacity=".8"/><path d="M88,71 q11,-2 13,7 q-10,2 -13,-7" fill="var(--warn)" opacity=".6"/><path d="M88,78 q-11,-2 -13,7 q10,2 13,-7" fill="var(--warn)" opacity=".8"/><path d="M88,78 q11,-2 13,7 q-10,2 -13,-7" fill="var(--warn)" opacity=".6"/><path d="M88,85 q-11,-2 -13,7 q10,2 13,-7" fill="var(--warn)" opacity=".8"/><path d="M88,85 q11,-2 13,7 q-10,2 -13,-7" fill="var(--warn)" opacity=".6"/><path d="M88,92 q-11,-2 -13,7 q10,2 13,-7" fill="var(--warn)" opacity=".8"/><path d="M88,92 q11,-2 13,7 q-10,2 -13,-7" fill="var(--warn)" opacity=".6"/>
+          <text class="wnum" x="88" y="46" text-anchor="middle">01</text>
+          <text class="wlab" x="88" y="118" text-anchor="middle">Wheat germ</text>
+          </g>
+          <g class="wstep" data-i="1" role="button" tabindex="0" aria-label="Stage 2: Phenol">
+          <rect class="whit" x="216" y="32" width="96" height="92" rx="10"/>
+          <path d="M253,54 h22 v30 a11,11 0 0 1 -22,0 z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><path d="M253,68 h22 v16 a11,11 0 0 1 -22,0 z" fill="var(--series-2)" opacity=".6"/><path d="M253,56 h22 v12 h-22 z" fill="var(--series-1)" opacity=".45"/><line x1="253" y1="68" x2="275" y2="68" stroke="var(--rule-strong)" stroke-width="1.4" stroke-dasharray="3 2"/><rect x="251" y="50" width="26" height="6" rx="2" fill="var(--ink-3)"/>
+          <text class="wnum" x="264" y="46" text-anchor="middle">02</text>
+          <text class="wlab" x="264" y="118" text-anchor="middle">Phenol</text>
+          </g>
+          <g class="wstep" data-i="2" role="button" tabindex="0" aria-label="Stage 3: Salt out">
+          <rect class="whit" x="392" y="32" width="96" height="92" rx="10"/>
+          <path d="M429,54 h22 v30 a11,11 0 0 1 -22,0 z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><path d="M431,72 h18 v12 a9,9 0 0 1 -18,0 z" fill="var(--series-1)" opacity=".25"/><path d="M433,81 a7,7 0 0 0 14,0 a7,7 0 0 0 -14,0" fill="var(--accent)"/><rect x="427" y="50" width="26" height="6" rx="2" fill="var(--ink-3)"/>
+          <text class="wnum" x="440" y="46" text-anchor="middle">03</text>
+          <text class="wlab" x="440" y="118" text-anchor="middle">Salt out</text>
+          </g>
+          <g class="wstep" data-i="3" role="button" tabindex="0" aria-label="Stage 4: PEG">
+          <rect class="whit" x="568" y="32" width="96" height="92" rx="10"/>
+          <path d="M605,54 h22 v30 a11,11 0 0 1 -22,0 z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><path d="M607,72 h18 v12 a9,9 0 0 1 -18,0 z" fill="var(--series-1)" opacity=".25"/><path d="M609,81 a7,7 0 0 0 14,0 a7,7 0 0 0 -14,0" fill="var(--accent)"/><rect x="603" y="50" width="26" height="6" rx="2" fill="var(--ink-3)"/>
+          <text class="wnum" x="616" y="46" text-anchor="middle">04</text>
+          <text class="wlab" x="616" y="118" text-anchor="middle">PEG</text>
+          </g>
+          <g class="wstep" data-i="4" role="button" tabindex="0" aria-label="Stage 5: Purity">
+          <rect class="whit" x="744" y="32" width="96" height="92" rx="10"/>
+          <rect x="765" y="62" width="54" height="32" rx="5" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><rect x="772" y="69" width="24" height="18" rx="2" fill="var(--ink)" opacity=".85"/><path d="M776,82 q5,-14 9,-2 q4,10 8,-9" fill="none" stroke="var(--series-1)" stroke-width="1.8"/><circle cx="808" cy="74" r="4" fill="var(--series-2)"/><rect x="803" y="82" width="10" height="4" rx="2" fill="var(--ink-3)"/>
+          <text class="wnum" x="792" y="46" text-anchor="middle">05</text>
+          <text class="wlab" x="792" y="118" text-anchor="middle">Purity</text>
+          </g>
+          <g class="wstep" data-i="5" role="button" tabindex="0" aria-label="Stage 6: Gel + EcoRI">
+          <rect class="whit" x="744" y="186" width="96" height="92" rx="10"/>
+          <rect x="765" y="210" width="54" height="44" rx="4" fill="var(--ink)" opacity=".88"/><rect x="773" y="219" width="11" height="3.2" rx="1.6" fill="#fff" opacity="0.32"/><rect x="788" y="219" width="11" height="3.2" rx="1.6" fill="#fff" opacity="0.32"/><rect x="803" y="219" width="11" height="3.2" rx="1.6" fill="#fff" opacity="0.32"/><rect x="773" y="229" width="11" height="3.2" rx="1.6" fill="#fff" opacity="0.9"/><rect x="788" y="229" width="11" height="3.2" rx="1.6" fill="#fff" opacity="0.9"/><rect x="803" y="229" width="11" height="3.2" rx="1.6" fill="#fff" opacity="0.9"/><rect x="773" y="239" width="11" height="3.2" rx="1.6" fill="#fff" opacity="0.32"/><rect x="788" y="239" width="11" height="3.2" rx="1.6" fill="#fff" opacity="0.32"/><rect x="803" y="239" width="11" height="3.2" rx="1.6" fill="#fff" opacity="0.32"/><rect x="773" y="247" width="11" height="3.2" rx="1.6" fill="#fff" opacity="0.32"/><rect x="788" y="247" width="11" height="3.2" rx="1.6" fill="#fff" opacity="0.32"/><rect x="803" y="247" width="11" height="3.2" rx="1.6" fill="#fff" opacity="0.32"/><rect x="786" y="226" width="15" height="8" rx="2" fill="none" stroke="var(--series-2)" stroke-width="1.8"/>
+          <text class="wnum" x="792" y="200" text-anchor="middle">06</text>
+          <text class="wlab" x="792" y="272" text-anchor="middle">Gel + EcoRI</text>
+          </g>
+          <g class="wstep" data-i="6" role="button" tabindex="0" aria-label="Stage 7: Primers">
+          <rect class="whit" x="568" y="186" width="96" height="92" rx="10"/>
+          <rect x="597" y="208" width="38" height="48" rx="4" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1.6"/><rect x="608" y="204" width="16" height="8" rx="2.5" fill="var(--ink-3)"/><rect x="603" y="219" width="22" height="3" rx="1.5" fill="var(--ink-3)" opacity="0.45"/><rect x="603" y="228" width="16" height="3" rx="1.5" fill="var(--ink-3)" opacity="0.45"/><rect x="603" y="237" width="20" height="3" rx="1.5" fill="var(--accent)" opacity="0.95"/><rect x="603" y="246" width="12" height="3" rx="1.5" fill="var(--ink-3)" opacity="0.45"/>
+          <text class="wnum" x="616" y="200" text-anchor="middle">07</text>
+          <text class="wlab" x="616" y="272" text-anchor="middle">Primers</text>
+          </g>
+          <g class="wstep" data-i="7" role="button" tabindex="0" aria-label="Stage 8: PCR">
+          <rect class="whit" x="392" y="186" width="96" height="92" rx="10"/>
+          <circle cx="440" cy="232" r="22" fill="none" stroke="#cf4747" stroke-width="2.6"/><path d="M433,225 l14,14 M447,225 l-14,14" stroke="#cf4747" stroke-width="3.2" stroke-linecap="round"/>
+          <text class="wnum" x="440" y="200" text-anchor="middle">08</text>
+          <text class="wlab" x="440" y="272" text-anchor="middle">PCR</text>
+          </g>
+        </svg>
+      </div>
+      <div class="readout">
+        <div><dt>Stage</dt><dd class="f-n">01</dd></div>
+        <div><dt>Conditions</dt><dd class="f-c" style="font-size:12.5px;font-weight:400;line-height:1.5">&mdash;</dd></div>
+        <div><dt>Result</dt><dd class="f-p">&mdash;</dd></div>
+      </div>
+      <p class="demonote f-note"></p>
+    </div>
         <div class="evidence">
           <span class="evlabel">Source evidence</span>
           <ul>
@@ -1695,6 +2136,67 @@
 </section>
 </div>
 
+<script>
+(function(){
+  var D=[{"t": "Primer &amp; oligo design", "d": "Duplex oligos designed for length, GC content, secondary structure and dimer propensity. Hybridisation T<sub>m</sub>, folding &Delta;G and dimerisation predicted in UNAFold <em>before</em> ordering, rather than diagnosed after a failed reaction.", "c": "UNAFold · DNAMelt · MFold", "p": "&mdash;"}, {"t": "Cyclic ligation assembly", "d": "Five annealed duplexes — pro5, distal, core, proximal, pro3 — phosphorylated by T4 PNK and joined by T4 ligase in one cycled reaction, building the cassette from parts.", "c": "T4 PNK + T4 ligase · 37→16→25 °C", "p": "127 bp"}, {"t": "Touchdown PCR", "d": "Amplified under a descending anneal gradient that starts <em>above</em> primer T<sub>m</sub>, so early cycles enrich only fully matched template and off-target products are suppressed.", "c": "78 → 58 °C · 21 cycles · Q5", "p": "~150 bp"}, {"t": "Gel extraction", "d": "Target band excised away from the accessory products the gel revealed, then quantified and purity-checked before it was allowed into the splice.", "c": "NEB Monarch · 120 V · 1 h", "p": "~150 bp"}, {"t": "Splice by overlap extension", "d": "Four gel-extracted fragments joined in a single tube — mcsA, the promoter cassette, riboJ and mNeon — using bridging oligos as internal templates.", "c": "T&#8336; 64 °C and 68 °C · 25 cycles", "p": "1054 bp"}, {"t": "Clean-up &amp; double digest", "d": "Cut with NdeI and BamHI to leave non-compatible sticky ends at each terminus, forcing the insert into the vector in one orientation only.", "c": "NdeI + BamHI · CutSmart · 37 °C", "p": "1054 bp"}, {"t": "Ligation into vector", "d": "Insert ligated into the matched pTGT receptor plasmid, with PNK in the reaction and cycled conditions to improve joining over an isothermal hold.", "c": "6 × (16 °C / 28 °C) · T4 ligase", "p": "plasmid"}, {"t": "Electroporation", "d": "Cells harvested in exponential phase and washed three times in glycerol, then pulsed. Efficiency quantified against a pUC19 positive control and a no-DNA negative on every run.", "c": "OD₆₀₀ 0.4–0.6 · 1.8 kV", "p": "4.0×10⁹ CFU/µg"}, {"t": "Mini-prep &amp; banking", "d": "Six independent transformants picked and cultured, plasmid recovered by alkaline lysis and silica binding, and glycerol stocks banked so the line could be revived.", "c": "30 mL · 12–18 h · n = 6", "p": "20 µL eluate"}];
+  var root=document.getElementById('demo-build'); if(!root) return;
+  var note=document.getElementById('bd-note'), nn=document.getElementById('bd-n'),
+      cc=document.getElementById('bd-c'), pp=document.getElementById('bd-p');
+  var steps=root.querySelectorAll('.wstep');
+  function sel(i){
+    steps.forEach(function(g,k){ g.classList.toggle('on', k===i); });
+    var d=D[i];
+    nn.textContent=(i+1<10?'0':'')+(i+1);
+    cc.innerHTML=d.c; pp.innerHTML=d.p;
+    note.innerHTML='<b>'+d.t+'.</b> '+d.d;
+  }
+  steps.forEach(function(g,i){
+    g.addEventListener('click', function(){ sel(i); });
+    g.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); sel(i); } });
+  });
+  sel(0);
+})();
+</script>
+<script>
+(function(){
+  var S=[{"t": "No protein", "h": "Ice grows as a smooth, rounded front", "d": "Water molecules add anywhere on the surface, so the crystal stays round and keeps growing. Nothing is holding the surface back.", "m": "&mdash;"}, {"t": "Protein binds", "h": "Antifreeze protein adsorbs to specific planes", "d": "The protein sticks to particular faces of the ice lattice &mdash; not to all of them equally. Those faces stop accepting new water molecules; the unbound ones carry on.", "m": "prism planes"}, {"t": "Growth pinned", "h": "Curvature between bound proteins stops addition", "d": "Ice can still bulge out between two bound proteins, but doing so forces a tight, energetically unfavourable curve. Growth stalls, and the surface flattens into facets.", "m": "faceted"}, {"t": "Facets", "h": "A hexagonal crystal with flat faces and sharp edges", "d": "This is the signature: a crystal holding clean geometry instead of a rounded front. It is what I was looking for when screening chromatography fractions &mdash; the shape <em>is</em> the assay readout.", "m": "fraction 26"}, {"t": "Burst", "h": "Growth escapes along the unbound axis", "d": "Pushed further, ice escapes along the axis the protein does not cover and grows as irregular spicules. The habit changes again &mdash; which is why morphology is read across a whole fraction series, not from one picture.", "m": "fraction 32"}];
+  var root=document.getElementById('demo-ice'); if(!root) return;
+  var gs=root.querySelectorAll('.istate'), bs=root.querySelectorAll('.steps button'),
+      h=document.getElementById('ice-h'), d=document.getElementById('ice-d'), n=document.getElementById('ice-note');
+  function sel(i){
+    gs.forEach(function(g,k){ if(k===i) g.removeAttribute('hidden'); else g.setAttribute('hidden',''); });
+    bs.forEach(function(b,k){ b.setAttribute('aria-pressed', k===i?'true':'false'); });
+    h.textContent=S[i].h;
+    d.innerHTML=S[i].d;
+    n.innerHTML = S[i].m==='&mdash;' ? '<b>Baseline.</b> This is what ice does when nothing is bound to it.'
+      : '<b>Matches '+S[i].m+'.</b> The micrographs above are the same phenomenon, photographed across successive chromatography fractions.';
+  }
+  bs.forEach(function(b,i){ b.addEventListener('click', function(){ sel(i); }); });
+  sel(0);
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.flowdemo').forEach(function(root){
+    var D; try{ D=JSON.parse(root.getAttribute('data-steps')); }catch(e){ return; }
+    var steps=root.querySelectorAll('.wstep'),
+        nn=root.querySelector('.f-n'), cc=root.querySelector('.f-c'),
+        pp=root.querySelector('.f-p'), note=root.querySelector('.f-note');
+    function sel(i){
+      steps.forEach(function(g,k){ g.classList.toggle('on', k===i); });
+      var d=D[i];
+      nn.textContent=(i+1<10?'0':'')+(i+1);
+      cc.innerHTML=d.c; pp.innerHTML=d.p;
+      note.innerHTML='<b>'+d.t+'.</b> '+d.d;
+    }
+    steps.forEach(function(g,i){
+      g.addEventListener('click', function(){ sel(i); });
+      g.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); sel(i); } });
+    });
+    sel(0);
+  });
+})();
+</script>
 </main>
 
 <footer>
