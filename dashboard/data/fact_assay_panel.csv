@@ -1,0 +1,7 @@
+﻿project_id,assay,method,wavelength_nm,result_value,result_unit,result_text,verdict,condition_ruled_out,run_by_me
+P04,Dipstick urinalysis,Colorimetric strip,,,,"Blood +++, protein 30-100 mg/dL",Abnormal,,FALSE
+P04,Creatinine,"Jaffe reaction, picric acid",492,,,Markedly low,Abnormal,,FALSE
+P04,Total protein,"Bradford dye binding, BSA standard",595,3.07,mg/mL,Elevated,Abnormal,,TRUE
+P04,Lactate dehydrogenase,Pyruvate + NADH coupled,350,0,U/L,No meaningful activity,Normal,Urinary tract infection,FALSE
+P04,Alanine transaminase,ALT-LDH coupled,340,0.19,U/L,Within normal,Normal,Liver damage,FALSE
+P04,Glucose,Hexokinase-G6PDH coupled,340,0.511,mmol/L,Within healthy range to 0.8,Normal,Diabetes,FALSE

@@ -1,0 +1,7 @@
+﻿project_id,sample,a230,a260,a280,ratio_260_280,ratio_260_230,concentration_ng_per_ul,nucleic_acid_type
+P01,TD-PCR elution (prep 1),,,,1.97,1.89,65.9,DNA
+P01,"TD-PCR elution (prep 2, repeat)",,,,1.97,1.89,33.7,DNA
+P01,Digested insert,,,,2.01,,14.5,DNA
+P05,Wheat DNA,0.164,0.418,0.206,2.029,2.549,,DNA
+P05,Wheat HMW RNA,0.061,0.166,0.071,2.338,2.721,,RNA
+P05,Wheat LMW RNA,0.131,0.406,0.207,1.961,3.099,,RNA

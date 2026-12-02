@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab data dashboard — Jenny Ho</title>
+<meta name="description" content="An interactive dashboard over five undergraduate and research laboratory projects: purification, enzyme kinetics, promoter expression, nucleic acid QC and a clinical assay panel. Every value traces to a source report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --paper:     #f7f5f1;
+  --surface-1: #ffffff;
+  --surface-2: #fbfaf8;
+  --border:    #e3dfd8;
+  --rule-strong:#c9c4ba;
+  --accent:    #1b64be;
+  --accent-soft:#eaf1fb;
+  --text-primary:   #161513;
+  --text-secondary: #5c5a55;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --good: #0aac23;
+  --warning: #b46a06;
+  --critical: #dc3c3d;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --paper:     #0d0d0c;
+    --surface-1: #191919;
+    --surface-2: #141413;
+    --border:    #2c2b29;
+    --rule-strong:#413f3c;
+    --accent:    #6aabf1;
+    --accent-soft:#17243a;
+    --text-primary:   #efefef;
+    --text-secondary: #a8a5a0;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --grid: #303030;
+    --axis: #474747;
+    --warning: #fbb315;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text-primary);
+  font: 400 16px/1.6 var(--sans);
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 72px; }
+
+header.top { padding: 48px 0 8px; }
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--text-secondary); margin: 0 0 10px;
+}
+h1 { font-size: clamp(27px, 4.4vw, 40px); line-height: 1.18; margin: 0 0 14px; letter-spacing: -.02em; }
+.lede { font-size: 17.5px; color: var(--text-secondary); max-width: 62ch; margin: 0 0 20px; }
+.backlink {
+  display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px;
+  color: var(--accent); text-decoration: none; font-weight: 500;
+}
+.backlink:hover { text-decoration: underline; }
+
+/* filter row */
+.filters {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--paper); border-bottom: 1px solid var(--border);
+  padding: 14px 0 13px; margin-bottom: 28px;
+}
+.filters .inner { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filters .label {
+  font-family: var(--mono);
+  font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--text-secondary); margin-right: 4px;
+}
+.chip {
+  font: inherit; font-size: 13.5px; line-height: 1;
+  padding: 8px 13px; border-radius: 999px; cursor: pointer;
+  background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); transition: background .13s, border-color .13s, color .13s;
+}
+.chip:hover { border-color: var(--axis); }
+.chip[aria-pressed="true"] {
+  background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500;
+}
+
+/* cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 14px; margin-bottom: 30px; }
+.card {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px;
+  padding: 17px 18px 16px;
+}
+.card .k { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 7px; line-height: 1.35; }
+.card .v { font-family: var(--mono); font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.05; }
+.card .u { font-size: 14px; font-weight: 400; color: var(--text-secondary); margin-left: 3px; }
+.card .n { font-size: 12.5px; color: var(--text-secondary); margin-top: 7px; line-height: 1.4; }
+
+section.panel {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px;
+  padding: 26px 26px 24px; margin-bottom: 22px; box-shadow: var(--shadow);
+}
+section.panel[hidden] { display: none; }
+section.panel { scroll-margin-top: 76px; }
+.panel > h2 { font-size: 20px; margin: 0 0 6px; letter-spacing: -.01em; }
+.panel .tagline { color: var(--text-secondary); font-size: 13px; margin: 0 0 12px; }
+.finding { font-size: 16px; margin: 0 0 20px; max-width: 72ch; }
+.note { font-size: 14px; color: var(--text-secondary); margin: 16px 0 0; max-width: 74ch; }
+.chartbox { width: 100%; overflow-x: auto; overflow-y: hidden; }
+.chartbox svg { display: block; overflow: visible; }
+
+/* data table toggle */
+.datatoggle {
+  margin-top: 14px; font: inherit; font-size: 13px; cursor: pointer;
+  background: none; border: 0; padding: 4px 0; color: var(--accent); font-weight: 500;
+}
+.datatoggle:hover { text-decoration: underline; }
+.tablewrap { overflow-x: auto; margin-top: 10px; }
+.tablewrap[hidden] { display: none; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { font-family: var(--mono); font-weight: 500; color: var(--text-secondary); font-size: 11.5px; letter-spacing: .03em; text-transform: uppercase; }
+td.num, th.num { font-variant-numeric: tabular-nums; text-align: right; padding-right: 18px; }
+.statusdot {
+  display: inline-flex; align-items: center; gap: 6px; font-weight: 500;
+}
+.statusdot i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+
+/* tooltip */
+.tip {
+  position: fixed; z-index: 90; pointer-events: none; opacity: 0;
+  transition: opacity .1s; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px;
+  font-size: 13px; line-height: 1.5; box-shadow: var(--shadow); max-width: 280px;
+}
+.tip.on { opacity: 1; }
+.tip b { font-weight: 600; }
+.tip .muted { color: var(--text-secondary); }
+
+/* caveats */
+.caveats { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 26px; }
+.caveats h2 { font-size: 19px; margin: 0 0 8px; }
+.caveats ul { margin: 14px 0 0; padding-left: 20px; }
+.caveats li { margin-bottom: 11px; font-size: 14.5px; color: var(--text-secondary); max-width: 78ch; }
+.caveats li b { color: var(--text-primary); font-weight: 600; }
+
+footer { margin-top: 36px; font-size: 13.5px; color: var(--text-secondary); }
+footer a { color: var(--accent); }
+.empty { color: var(--text-secondary); font-size: 15px; padding: 28px 0; text-align: center; }
+.empty[hidden] { display: none; }
+@media (max-width: 620px) {
+  .panel { padding: 20px 16px; }
+  .wrap { padding: 0 14px 56px; }
+  th, td { padding-right: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">Laboratory data · 2023–2025</p>
+  <h1>Five projects, thirteen tables, nothing invented.</h1>
+  <p class="lede">
+    Every figure here is read off a lab report I wrote or co-wrote. Where an experiment
+    failed or a result contradicted what I expected, it is on the chart rather than left off it.
+  </p>
+  <a class="backlink" href="../">← Back to the portfolio</a>
+</header>
+
+<div class="filters">
+  <div class="inner" id="filters" role="group" aria-label="Filter by project"></div>
+</div>
+
+<div class="cards" id="cards"></div>
+
+<p class="empty" id="empty" hidden>No recorded measurements for this project yet — see the portfolio for the write-up.</p>
+
+<!-- ===================== OVERVIEW ===================== -->
+<section class="panel" id="p-matrix" data-projects="ALL">
+  <h2>Method coverage</h2>
+  <p class="tagline">Techniques per project, by category</p>
+  <p class="finding">
+    Twenty-three distinct techniques across five projects. The overlap matters more than the
+    count: protein separation and nucleic acid construction each recur in three projects,
+    which is where the hands-on hours actually went.
+  </p>
+  <div class="chartbox" id="c-matrix"></div>
+  <button class="datatoggle" data-for="t-matrix">Show the numbers</button>
+  <div class="tablewrap" id="t-matrix" hidden></div>
+</section>
+
+<!-- ===================== PURIFICATION ===================== -->
+<section class="panel" id="p-purif" data-projects="P03">
+  <h2>Aldolase purification</h2>
+  <p class="tagline">BIOC 3700 · four-step enrichment from crude lysate</p>
+  <p class="finding">
+    Eight-fold enrichment cost ninety-one percent of the starting activity. The dialysis step
+    bought the last 2.4-fold of purity and gave up more than half the protein that survived
+    the ammonium sulfate cut to get it.
+  </p>
+  <div class="chartbox" id="c-fold"></div>
+  <div class="chartbox" id="c-yield"></div>
+  <p class="note">
+    Two charts on one shared x axis rather than one chart with two y axes. Fold runs 1&ndash;8.3 and
+    yield runs 100&ndash;9; on a dual axis the crossing point could be placed wherever it flattered the method.
+  </p>
+  <button class="datatoggle" data-for="t-purif">Show the numbers</button>
+  <div class="tablewrap" id="t-purif" hidden></div>
+</section>
+
+<!-- ===================== KINETICS ===================== -->
+<section class="panel" id="p-kinetics" data-projects="P03">
+  <h2>Inhibition kinetics</h2>
+  <p class="tagline">BIOC 3700 · Michaelis–Menten constants by condition</p>
+  <p class="finding">
+    Three inhibitors, and not one behaved as the textbook predicted. Every K<sub>m</sub> fell when it
+    should have risen, so the inhibition type could not be established from these data. That is
+    the result, and it is reported as such rather than fitted to the expectation.
+  </p>
+  <div class="chartbox" id="c-kinetics"></div>
+  <p class="note">
+    Both constants on one scatter instead of two bar charts: the pair is what distinguishes
+    inhibition types, so splitting them would hide the thing being measured. Two further
+    conditions &mdash; sodium borohydride and DHAP alone &mdash; are not plotted because the assay consumed
+    the analyte and produced no interpretable constants.
+  </p>
+  <button class="datatoggle" data-for="t-kinetics">Show the numbers</button>
+  <div class="tablewrap" id="t-kinetics" hidden></div>
+</section>
+
+<!-- ===================== EXPRESSION ===================== -->
+<section class="panel" id="p-expr" data-projects="P01">
+  <h2>Promoter library induction</h2>
+  <p class="tagline">Davey Laboratory · 14 LacI variants, uninduced vs induced</p>
+  <p class="finding">
+    KSN gave the widest dynamic range at 14.1-fold, but the reason is a tight off-state rather
+    than a strong on-state: its induced output sits mid-pack. Variants that lead on raw induced
+    signal leak badly, which is the trade-off the whole screen exists to surface.
+  </p>
+  <div class="chartbox" id="c-expr"></div>
+  <p class="note">Error bars are the reported standard deviations. Paired bars rather than two charts, because the gap between the pair <em>is</em> the measurement.</p>
+  <div class="chartbox" id="c-fold-ind"></div>
+  <button class="datatoggle" data-for="t-expr">Show the numbers</button>
+  <div class="tablewrap" id="t-expr" hidden></div>
+</section>
+
+<!-- ===================== BUILD ===================== -->
+<section class="panel" id="p-build" data-projects="P01">
+  <h2>Construct assembly</h2>
+  <p class="tagline">Davey Laboratory · nine stages from oligo to plasmid</p>
+  <p class="finding">
+    The cassette grows from a 127&nbsp;bp ligation product to a 1054&nbsp;bp spliced construct across
+    three amplification and splicing steps, then stays that length through digest and ligation.
+    Transformation came in at 4&times;10<sup>9</sup>&nbsp;CFU/&micro;g, at the top of the working band.
+  </p>
+  <div class="chartbox" id="c-build"></div>
+  <button class="datatoggle" data-for="t-build">Show the numbers</button>
+  <div class="tablewrap" id="t-build" hidden></div>
+</section>
+
+<!-- ===================== FRACTIONS ===================== -->
+<section class="panel" id="p-fractions" data-projects="P02">
+  <h2>Ice-crystal fraction screen</h2>
+  <p class="tagline">Ewart Laboratory · 13 micrographs across 8 chromatography fractions</p>
+  <p class="finding">
+    Imaging effort was not spread evenly. Fraction 26 drew three micrographs and fractions 28,
+    29 and 32 two apiece &mdash; the fractions where crystal morphology was worth a second and third look.
+  </p>
+  <div class="chartbox" id="c-fractions"></div>
+  <p class="note">
+    Sample label on every micrograph is <b>stickleback</b>. This is an open question against a
+    résumé line reading winter flounder, and it is flagged rather than quietly reconciled.
+  </p>
+  <button class="datatoggle" data-for="t-fractions">Show the numbers</button>
+  <div class="tablewrap" id="t-fractions" hidden></div>
+</section>
+
+<!-- ===================== PURITY ===================== -->
+<section class="panel" id="p-purity" data-projects="P01,P05">
+  <h2>Nucleic acid purity</h2>
+  <p class="tagline">Davey Laboratory and BIOC 3400 · A260/A230 against the acceptance window</p>
+  <p class="finding">
+    Not one sample landed inside the 2.0&ndash;2.2 window. The two PCR eluates sit low at 1.89,
+    consistent with guanidine or phenol carryover; the three wheat extractions sit high at
+    2.5&ndash;3.1. Both directions point at the clean-up step, not the extraction.
+  </p>
+  <div class="chartbox" id="c-purity"></div>
+  <button class="datatoggle" data-for="t-purity">Show the numbers</button>
+  <div class="tablewrap" id="t-purity" hidden></div>
+</section>
+
+<!-- ===================== CURVE ===================== -->
+<section class="panel" id="p-curve" data-projects="P04">
+  <h2>Bradford standard curve</h2>
+  <p class="tagline">BIOC 3300 · BSA standards and the patient dilution series</p>
+  <p class="finding">
+    The curve fits at R&sup2;&nbsp;=&nbsp;0.926 &mdash; good enough to interpolate, loose enough that derived
+    concentrations carry real uncertainty. The neat sample reads past the top standard, so only
+    the diluted readings were used; the 1/9 dilution gives 3.07&nbsp;mg/mL.
+  </p>
+  <div class="chartbox" id="c-curve"></div>
+  <button class="datatoggle" data-for="t-curve">Show the numbers</button>
+  <div class="tablewrap" id="t-curve" hidden></div>
+</section>
+
+<!-- ===================== PANEL ===================== -->
+<section class="panel" id="p-panel" data-projects="P04">
+  <h2>Clinical assay panel</h2>
+  <p class="tagline">BIOC 3300 · six assays, three conditions excluded</p>
+  <p class="finding">
+    Three normal results did the diagnostic work. Normal glucose, normal ALT and no measurable
+    LDH ruled out diabetes, liver damage and urinary tract infection in turn, which is what
+    left proteinuria with haematuria as the finding that mattered.
+  </p>
+  <div class="tablewrap" id="t-panel"></div>
+  <p class="note">Status colour is paired with a written verdict in every row &mdash; colour never carries the meaning on its own.</p>
+</section>
+
+<!-- ===================== OUTCOMES ===================== -->
+<section class="panel" id="p-outcomes" data-projects="ALL">
+  <h2>Recorded outcomes</h2>
+  <p class="tagline">Eleven headline numbers, across all five projects</p>
+  <p class="finding">
+    These metrics are not comparable to one another, so they are a table rather than a chart.
+    Included is the one that did not work: zero of the BIOC&nbsp;3400 PCR reactions amplified, and
+    the positive control failed alongside them.
+  </p>
+  <div class="tablewrap" id="t-outcomes"></div>
+</section>
+
+<section class="caveats">
+  <h2>What these numbers will not support</h2>
+  <p class="note" style="margin-top:4px">
+    A dashboard makes data look more certain than it is. Six things are worth saying plainly.
+  </p>
+  <ul>
+    <li><b>Most values are n&nbsp;=&nbsp;1.</b> Only the expression screen carries replicate standard deviations. No difference on any other chart here is a tested difference.</li>
+    <li><b>Inhibition type is undetermined.</b> K<sub>m</sub> fell under all three inhibitors. The Inquiry Report states the type could not be established, and nothing here labels it competitive.</li>
+    <li><b>Every A260/A230 is out of window,</b> and one ratio was never recorded. It is drawn as absent, not as zero.</li>
+    <li><b>The standard curve is loose.</b> R&sup2;&nbsp;=&nbsp;0.926 over six points. Derived protein concentrations inherit that scatter.</li>
+    <li><b>Species is unresolved.</b> The ice-work micrographs are labelled stickleback; a résumé line says winter flounder. One of the two is wrong.</li>
+    <li><b>Four résumé claims have no rows here</b> &mdash; mass spectrometry, CE-SDS, GMP/UHPLC work and a 100% amplification rate &mdash; because the source reports do not contain them.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>
+    Built from thirteen source tables — <a href="data.js">data.js</a> holds every row, and the
+    <a href="https://github.com/jennyho1505-jhh/portfolio/tree/main/dashboard">source is on GitHub</a>.
+    Charts are hand-drawn SVG; no chart library, no tracking, no network calls.
+  </p>
+  <p>Jenny Ho · <a href="mailto:jennyho1505@gmail.com">jennyho1505@gmail.com</a> · <a href="https://www.linkedin.com/in/jenny-ho-biochem/">LinkedIn</a></p>
+</footer>
+
+</div>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="figures.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+﻿project_id,stage_no,stage,conditions,product,product_bp
+P01,1,Primer and oligo design,"UNAFold, DNAMelt, MFold",Ordered oligos,
+P01,2,Cyclic ligation assembly,"T4 PNK + T4 ligase, 37/16/25 C",Cassette,127
+P01,3,Touchdown PCR,"78 to 58 C, 21 cycles, Q5",Amplified cassette,150
+P01,4,Gel extraction,"2% agarose, 120 V, 1 h",Purified band,150
+P01,5,SOE-PCR,"Ta 64 C and 68 C, 25 cycles",Spliced construct,1054
+P01,6,Clean-up and double digest,"NdeI + BamHI, CutSmart, 37 C",Sticky-ended insert,1054
+P01,7,Ligation,"6 x (16/28 C), T4 ligase",Recombinant plasmid,
+P01,8,Electroporation,"OD600 0.4-0.6, 1.8 kV",Transformants,
+P01,9,Mini-prep,"30 mL, 12-18 h, n = 6",Plasmid eluate,

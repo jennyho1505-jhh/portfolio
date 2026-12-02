@@ -1,0 +1,6 @@
+﻿project_id,project,lab,course,domain,role,term_start,term_end,authorship,source_document
+P01,Synthetic promoter library,Davey Laboratory,BIOC 3620,Molecular biology,Undergraduate researcher,2024-01-01,2024-04-15,Sole author,Experiential Learning Final Report
+P02,Antifreeze protein characterisation,Ewart Laboratory,,Protein biochemistry,Lab assistant,2025-01-01,2025-04-30,,"Fraction micrographs, 20 Mar 2025"
+P03,Aldolase purification and inhibition,BIOC 3700 Laboratory,BIOC 3700,Protein biochemistry,First and corresponding author,2024-01-01,2024-04-30,First author,Foundation + Inquiry reports
+P04,Clinical diagnostic case study,BIOC 3300 Laboratory,BIOC 3300,Clinical biochemistry,"Team member (protein assay, diagnosis)",2024-01-01,2024-04-30,Team of 4,BIOC 3300 Patient Report
+P05,Wheat genome extraction,BIOC 3400 Laboratory,BIOC 3400,Molecular biology,Co-author,2023-09-01,2023-12-31,Co-author,NAC69-1 poster

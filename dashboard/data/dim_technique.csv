@@ -1,0 +1,24 @@
+﻿technique_id,technique,category
+T01,Cyclic ligation assembly,Nucleic acid construction
+T02,Touchdown PCR,Nucleic acid construction
+T03,SOE-PCR,Nucleic acid construction
+T04,Restriction digest,Nucleic acid construction
+T05,Ligation cloning,Nucleic acid construction
+T06,Electroporation,Microbiology
+T07,Plasmid mini-prep,Microbiology
+T08,Agarose gel electrophoresis,Purification and analysis
+T09,Gel extraction,Purification and analysis
+T10,UV spectrophotometry,Purification and analysis
+T11,Size-exclusion chromatography,Protein separation
+T12,Column chromatography,Protein separation
+T13,SDS-PAGE,Protein separation
+T14,ELISA,Protein assay
+T15,Bradford protein assay,Protein assay
+T16,Coupled enzyme assay,Protein assay
+T17,Ammonium sulfate fractionation,Protein separation
+T18,Dialysis,Protein separation
+T19,Enzyme kinetics (MM / LB),Data analysis
+T20,Phenol extraction,Nucleic acid construction
+T21,PEG precipitation,Nucleic acid construction
+T22,Ice-crystal morphology screening,Protein assay
+T23,Primer design (SnapGene / UNAFold),In silico

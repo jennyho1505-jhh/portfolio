@@ -1,0 +1,7 @@
+﻿project_id,condition,inhibitor_class,vmax_mm_per_min,km_mm,expected_behaviour,observed_behaviour,matched_expectation,interpretable
+P03,Uninhibited,None,0.0847,1.445,Baseline,Baseline,,TRUE
+P03,GAP + DHAP,Non-covalent (product),0.069,1.025,"Km rises, Vmax flat",Both fell,FALSE,TRUE
+P03,Phenylglyoxal,Covalent (arginine),0.0957,0.431,"Km rises, Vmax flat","Km fell ~4x, Vmax rose",FALSE,TRUE
+P03,Carboxypeptidase A,Proteolytic,0.0301,0.137,Activity falls,Km fell ~12x,FALSE,TRUE
+P03,Sodium borohydride,Covalent (Schiff base),,,NADH falls,NADH rose,FALSE,FALSE
+P03,DHAP alone,Non-covalent (product),,,Competitive,Assay consumes analyte,FALSE,FALSE

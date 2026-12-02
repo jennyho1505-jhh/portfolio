@@ -1,0 +1,12 @@
+﻿project_id,metric,value,unit,note
+P01,Transformation efficiency,4000000000.0,CFU per ug,Top of the 1e8-1e9 working band
+P01,Repressor variants screened,14,variants,LacI DBD triple mutants
+P01,Best fold induction,14.1,fold,KSN variant
+P03,Maximum fold purification,8.326,fold,Fraction 4
+P03,Yield at maximum purity,8.959,percent,Fraction 4
+P03,Kinetic conditions tested,6,experiments,4 interpretable
+P02,Chromatography fractions screened,8,fractions,13 micrographs
+P04,Assays in panel,6,assays,"3 normal, 3 abnormal"
+P04,Conditions excluded,3,conditions,"Diabetes, liver damage, UTI"
+P05,Nucleic acid fractions,3,fractions,"DNA, HMW RNA, LMW RNA"
+P05,PCR reactions amplified,0,reactions,Positive control also failed

@@ -1,0 +1,7 @@
+﻿project_id,curve,x_value,x_unit,y_absorbance
+P04,BSA Bradford,0.0,mg/mL,0.396
+P04,BSA Bradford,0.2,mg/mL,0.544
+P04,BSA Bradford,0.4,mg/mL,0.76
+P04,BSA Bradford,0.6,mg/mL,0.78
+P04,BSA Bradford,0.8,mg/mL,1.11
+P04,BSA Bradford,1.0,mg/mL,1.055

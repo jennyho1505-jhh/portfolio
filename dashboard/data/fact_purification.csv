@@ -1,0 +1,5 @@
+﻿project_id,fraction,stage,volume_ml,activity_u_per_ml,total_units,protein_mg_per_ml,total_protein_mg,specific_activity_u_per_mg,yield_pct,fold_purification
+P03,1,"Crude lysate, pH 7.50",28.3,17.69,500.71,29.22,826.9,0.606,100.0,1.0
+P03,2,54% AS supernatant,30.5,1.246,38.003,2.64,80.52,0.472,7.59,0.779
+P03,3,"54% AS precipitate, redissolved",6.0,17.44,104.6,8.18,49.08,2.131,20.89,3.52
+P03,4,After dialysis,6.0,7.48,44.86,1.483,8.898,5.042,8.959,8.326
