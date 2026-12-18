@@ -502,7 +502,7 @@
   #how{--tone:var(--c-blue)} #figures{--tone:var(--c-pink)} #motion{--tone:var(--c-violet)} #experience{--tone:var(--c-teal)}
   #skills{--tone:var(--c-orange)} #credentials{--tone:var(--c-green)} #next{--tone:var(--c-pink)} #refs{--tone:var(--c-blue)}
   #drumlin{--tone:var(--c-teal)} #brief,#scope,#construct,#pipeline,#results,#problems{--tone:var(--c-orange)}
-  #ewart{--tone:#0a9fd8} #aldolase{--tone:var(--c-pink)} #additional{--tone:var(--c-green)}
+  #ewart{--tone:#0a9fd8} #aldolase{--tone:var(--c-pink)} #bioc3300,#bioc3400,#dsslp{--tone:var(--c-green)}
   .sectnum{display:inline-block!important;color:#fff!important;background:var(--tone);padding:5px 12px;border-radius:999px;font-weight:600;letter-spacing:.12em!important}
   section h2::after{content:"";display:block;width:64px;height:5px;border-radius:5px;margin-top:12px;background:linear-gradient(90deg,var(--tone),color-mix(in srgb,var(--tone) 30%,#f9b915))}
   .card{border-top:4px solid var(--tone)!important;transition:transform .2s,box-shadow .2s}
@@ -511,6 +511,10 @@
   #how .card:nth-child(1){--tone:var(--c-blue)} #how .card:nth-child(2){--tone:var(--c-pink)} #how .card:nth-child(3){--tone:var(--c-teal)}
   #how .card h4{text-transform:uppercase;letter-spacing:.04em;font-size:1rem;color:color-mix(in srgb,var(--tone) 80%,#000)}
   #how .card p{color:#000}
+  .capcards .card h4{text-transform:uppercase;letter-spacing:.04em;font-size:1rem;color:color-mix(in srgb,var(--tone) 80%,#000)}
+  @media (prefers-color-scheme: dark){.capcards .card h4{color:var(--tone)}}
+  .pmbody .wrap,#pstore .wrap{container-type:inline-size}
+  @container (min-width:740px) and (max-width:991px){.cards > .card:last-child:nth-child(3n+1){grid-column:2}}
   #next .card:nth-child(1){--tone:var(--c-pink)} #next .card:nth-child(2){--tone:var(--c-violet)} #next .card:nth-child(3){--tone:var(--c-orange)}
   #next .card h4,#next .callout strong{text-transform:uppercase;letter-spacing:.04em;font-size:1rem;color:color-mix(in srgb,var(--tone) 80%,#000)}
   #next .callout strong{display:block;margin-bottom:6px;color:color-mix(in srgb,var(--c-blue) 70%,#000)}
@@ -521,7 +525,7 @@
 
   .figcard{border-top:5px solid var(--tone)!important}
   .figcard[data-project=ewart]{--tone:#0a9fd8} .figcard[data-project=davey]{--tone:var(--c-orange)}
-  .figcard[data-project=aldolase]{--tone:var(--c-pink)} .figcard[data-project=additional]{--tone:var(--c-green)} .figcard[data-project=work]{--tone:var(--c-teal)}
+  .figcard[data-project=aldolase]{--tone:var(--c-pink)} .figcard[data-project=bioc3300],.figcard[data-project=bioc3400]{--tone:var(--c-green)} .figcard[data-project=work]{--tone:var(--c-teal)}
   .figcard:hover{border-color:var(--tone)!important;box-shadow:0 14px 30px color-mix(in srgb,var(--tone) 25%,transparent)}
   .figlab,.figopen{color:var(--tone)!important}
 
@@ -554,7 +558,7 @@
   #pm[data-p=davey]{--pmtone:linear-gradient(90deg,#f9b915,#fb7a1e,#d9480f)}
   #pm[data-p=aldolase]{--pmtone:linear-gradient(90deg,#7209b7,#f72585,#ff9f1c)}
   #pm[data-p=work]{--pmtone:linear-gradient(90deg,#06d6a0,#118ab2,#8338ec)}
-  #pm[data-p=additional]{--pmtone:linear-gradient(90deg,#90be6d,#2fb344,#06b6a4)}
+  #pm[data-p=bioc3300],#pm[data-p=bioc3400],#pm[data-p=dsslp]{--pmtone:linear-gradient(90deg,#90be6d,#2fb344,#06b6a4)}
   #pm.open .pmbody > section > .wrap > *{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
   #pm.open .pmbody > section > .wrap > *:nth-child(2){animation-delay:.06s}
   #pm.open .pmbody > section > .wrap > *:nth-child(3){animation-delay:.12s}
@@ -665,7 +669,8 @@
       <a href="#" data-project="davey">Davey</a>
       <a href="#" data-project="ewart">Ewart</a>
       <a href="#" data-project="aldolase">Aldolase</a>
-      <a href="#" data-project="additional">More labs</a>
+      <a href="#" data-project="bioc3300">BIOC 3300</a>
+      <a href="#" data-project="bioc3400">BIOC 3400</a>
       <a href="#skills">Skills</a>
       <a href="dashboard/">Data</a>
       <a href="#credentials">R&eacute;sum&eacute;</a>
@@ -779,7 +784,7 @@
           <span class="figopen">Open the project &rarr;</span>
         </span>
       </button>
-      <button class="figcard" type="button" data-project="additional">
+      <button class="figcard" type="button" data-project="bioc3300">
         <img src="docs/fig-clin.jpg" alt="One sample, six measurements, one diagnosis" loading="lazy">
         <span class="figmeta">
           <span class="figlab">BIOC 3300</span>
@@ -788,7 +793,7 @@
           <span class="figopen">Open the project &rarr;</span>
         </span>
       </button>
-      <button class="figcard" type="button" data-project="additional">
+      <button class="figcard" type="button" data-project="bioc3400">
         <img src="docs/fig-wheat.jpg" alt="Three nucleic acids out of one tissue" loading="lazy">
         <span class="figmeta">
           <span class="figlab">BIOC 3400</span>
@@ -857,7 +862,7 @@
           <rect class="tagbg" x="410" y="398" width="124" height="28" rx="14" fill="#f72585"/><text x="472" y="417" text-anchor="middle" fill="#fff">Glycolysis</text>
         </g>
         <!-- vesicle: diagnostics -> additional -->
-        <g class="hot" tabindex="0" data-k="additional" aria-label="Nucleic Acids and diagnostics">
+        <g class="hot" tabindex="0" data-k="bioc3400" aria-label="Nucleic Acids: wheat DNA and RNA">
           <circle class="ring" cx="235" cy="360" r="50" stroke="#2fb344"/>
           <circle cx="235" cy="360" r="38" fill="#c7f0d2" stroke="#86d39a" stroke-width="3"/>
           <path d="M215,360 q10,-14 20,0 t20,0" fill="none" stroke="#2d6a4f" stroke-width="4" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="2s" repeatCount="indefinite"/></path>
@@ -1028,7 +1033,7 @@
           </ul>
           <ul class="taglist"><li>Bradford assay</li><li>standard curves</li><li>serial dilution</li><li>coupled enzyme assays</li><li>clinical interpretation</li></ul>
           <span class="hasdemo">Interactive walkthrough inside</span>
-          <a class="jump" href="#" data-project="additional">Open project &rarr;</a>
+          <a class="jump" href="#" data-project="bioc3300">Open project &rarr;</a>
         </div>
       </article>
 
@@ -1045,7 +1050,7 @@
           </ul>
           <ul class="taglist"><li>phenol extraction</li><li>PEG precipitation</li><li>UV purity ratios</li><li>restriction digest</li><li>SnapGene primer design</li></ul>
           <span class="hasdemo">Interactive walkthrough inside</span>
-          <a class="jump" href="#" data-project="additional">Open project →</a>
+          <a class="jump" href="#" data-project="bioc3400">Open project →</a>
         </div>
       </article>
 
@@ -1060,7 +1065,7 @@
             <li>Designed for breadth — many scientific fields rather than one — with a plan to extend into additional schools.</li>
           </ul>
           <ul class="taglist"><li>platform design</li><li>science communication</li><li>public engagement</li><li>program building</li></ul>
-          <a class="jump" href="#" data-project="additional">Open project →</a>
+          <a class="jump" href="#" data-project="dsslp">Open project →</a>
         </div>
       </article>
     </div>
@@ -1271,7 +1276,7 @@
         <div class="cvwhen">Jan &ndash; Apr 2024</div>
         <div>
           <h4>Human Health Research <span>&middot; BIOC 3300 Laboratory</span></h4>
-          <p class="cvsub"><a href="#additional">Full detail &rarr;</a></p>
+          <p class="cvsub"><a href="#bioc3300">Full detail &rarr;</a></p>
           <ul>
             <li>Executed protein and metabolite analyses on a patient urine panel &mdash; Bradford protein quantification by standard curve, plus coupled enzymatic assays for LDH, ALT and glucose &mdash; and delivered the integrated diagnosis confirming diagnostic marker trends for kidney dysfunction.</li>
           </ul>
@@ -1281,7 +1286,7 @@
         <div class="cvwhen">Sep &ndash; Dec 2023</div>
         <div>
           <h4>Biochemistry Research <span>&middot; BIOC 3400 Laboratory</span></h4>
-          <p class="cvsub"><a href="#additional">Full detail &rarr;</a></p>
+          <p class="cvsub"><a href="#bioc3400">Full detail &rarr;</a></p>
           <ul>
             <li>Extracted, purified and analysed wheat DNA and RNA for gene expression studies; assessed purity spectrophotometrically, sized fragments against a &lambda; DNA standard curve after EcoRI digestion, and designed primers in SnapGene for the drought-response gene TaNAC69-1.</li>
           </ul>
@@ -1291,7 +1296,7 @@
         <div class="cvwhen">2022 &ndash; 2023</div>
         <div>
           <h4>Member, Founding Cohort <span>&middot; Dalhousie Science Scholars and Leaders Program</span></h4>
-          <p class="cvsub"><a href="#additional">Full detail &rarr;</a></p>
+          <p class="cvsub"><a href="#dsslp">Full detail &rarr;</a></p>
           <ul>
             <li>Built an interactive platform applying social-media principles to science communication, encouraging knowledge exchange across a range of scientific fields, with a plan to extend into additional schools.</li>
           </ul>
@@ -1443,33 +1448,33 @@
     </article>
 
     <h3 class="grouphead">Drumlin Plasma Inc &middot; Nov 2025 &ndash; May 2026</h3>
-    <p class="lede" style="margin-top:12px">Drumlin Plasma collects plasma from donors in Halifax and supplies it to diagnostic companies &mdash; a plasma supply chain for the in vitro diagnostics industry, with most of the material going to diagnose patients with bleeding disorders. When a sample ends up in a diagnostic assay run on a real patient, its traceability is not administrative overhead. It is the thing that makes the result usable.</p>
+    <p class="lede" style="margin-top:12px">After my university lab projects, Drumlin Plasma was my first job in a regulated lab. The company collects plasma from donors in Halifax and supplies it to diagnostic companies, and most of it goes toward diagnosing patients with bleeding disorders. The record-keeping habits I built at university suddenly had real stakes: if a sample&rsquo;s history wasn&rsquo;t complete, the test it went into couldn&rsquo;t be trusted.</p>
 
     <div class="cards">
       <div class="card">
         <span class="cardtag">Intake</span>
-        <h4>Receipt, preparation and registration</h4>
-        <p>Received, prepared and registered human plasma samples under SOPs, working inside an ISO 9001 quality management system and a GMP-regulated environment. Every sample enters the system once and carries its identity from there.</p>
+        <h4>Receiving and registering samples</h4>
+        <p>I received, prepared and registered human plasma samples by SOP, inside an ISO 9001 quality system and a GMP lab. Getting a sample&rsquo;s identity right at intake meant everything after it could be traced.</p>
       </div>
       <div class="card">
         <span class="cardtag">Custody</span>
-        <h4>Chain of custody end to end</h4>
-        <p>Maintained chain-of-custody records through processing, storage and shipment &mdash; an unbroken account of where material has been and who handled it, which is what lets a downstream customer trust what they receive.</p>
+        <h4>Keeping the chain of custody</h4>
+        <p>I kept chain-of-custody records through processing, storage and shipment, so anyone could see where a sample had been and who had handled it. That&rsquo;s what lets a customer trust what arrives.</p>
       </div>
       <div class="card">
         <span class="cardtag">Compliance</span>
-        <h4>Record review against the standard</h4>
-        <p>Reviewed processing records for completeness and accuracy against ISO 9001, SOP, GMP and GDP requirements, keeping documentation continuously ready for quality review rather than reconstructed ahead of an audit.</p>
+        <h4>Checking records against the standard</h4>
+        <p>I reviewed processing records against ISO 9001, SOP, GMP and GDP requirements and kept them ready for quality review at any time, not just before an audit.</p>
       </div>
       <div class="card">
         <span class="cardtag">Deviations</span>
-        <h4>Finding gaps and closing them</h4>
-        <p>Identified processing deviations and documentation gaps, investigated root causes with colleagues and coordinated corrections &mdash; reducing fulfilment errors. A deviation that is found, explained and closed is a functioning quality system; one that is quietly absorbed is not.</p>
+        <h4>Finding gaps and fixing them</h4>
+        <p>When records didn&rsquo;t add up, I worked with colleagues to find the root cause and coordinate the fix, which reduced fulfilment errors. In my BIOC 3700 lab I learned to trace every odd result back to a cause; here the same habit kept the records trustworthy.</p>
       </div>
     </div>
 
     <div class="callout">
-      <p><strong>The same discipline, with consequences attached.</strong> Everything the laboratory sections of this portfolio argue for &mdash; prove each intermediate before passing it forward, record what actually happened rather than what the protocol predicted, name a deviation instead of absorbing it &mdash; is voluntary good practice in a university lab. In a regulated plasma operation it is enforceable, auditable, and the difference between material that can be released and material that cannot. Working inside a real QMS is what turns those habits from preferences into process.</p>
+      <p><strong>From habit to requirement.</strong> At university, checking each step before moving on and writing down what really happened were habits I chose to keep. At Drumlin they were the rules, and they decided whether material could be released. Working inside a real quality system turned the way I already liked to work into a process I was accountable for.</p>
     </div>
 
     <div class="evidence">
@@ -2446,29 +2451,29 @@
       </table>
     </div>
 
-    <h3>Four failure modes, each traced to a cause</h3>
-    <p>The constants are not the deliverable here &mdash; the diagnosis is. Every deviation was tied to a specific, nameable fault in the procedure rather than written off as noise:</p>
+    <h3>Four Things That Went Wrong, and Why</h3>
+    <p>Five of my six experiments didn&rsquo;t match the textbook. Instead of calling it noise, I went back through the procedure and found a specific cause for each one.</p>
 
-    <div class="cards">
+    <div class="cards capcards">
       <div class="card">
         <span class="cardtag">Cause 01</span>
-        <h4>Substrate was rate-limiting, not enzyme</h4>
-        <p>The optimal-activity experiment ran at 20 mM FBP instead of 100 mM. Velocity capped out and the enzyme's optimum was depressed roughly five-fold, which compresses the whole dynamic range every later experiment was measured against.</p>
+        <h4>Not enough substrate</h4>
+        <p>We ran the optimal-activity test at 20 mM FBP instead of 100 mM. The enzyme ran out of substrate, so its peak looked about five times lower, and every later experiment was measured against that smaller range.</p>
       </div>
       <div class="card">
         <span class="cardtag">Cause 02</span>
-        <h4>An assay that consumes its own analyte</h4>
-        <p>DHAP inhibition could not be read at all: the coupled assay's GPDH converts DHAP to &alpha;-glycerol phosphate using the very NADH the assay measures. GAPDH was proposed as a substitute enzyme so the reaction could be followed by NADH <em>production</em> instead.</p>
+        <h4>An assay that used up its own signal</h4>
+        <p>DHAP couldn&rsquo;t be measured at all. The GPDH in our coupled assay turns DHAP into &alpha;-glycerol phosphate using the same NADH we were tracking. I suggested swapping in GAPDH so we could follow NADH being <em>made</em> instead.</p>
       </div>
       <div class="card">
         <span class="cardtag">Cause 03</span>
-        <h4>Reagent order defeated the inhibitor</h4>
-        <p>Sodium borohydride was incubated before aldolase met FBP, so it reduced NAD&#8314; back to NADH and the absorbance <em>rose</em> where it should have fallen. The fix: run the Schiff-base reduction and the activity assay as separate steps, washing NaBH<sub>4</sub> out by buffer exchange.</p>
+        <h4>Reagents in the wrong order</h4>
+        <p>Sodium borohydride went in before aldolase met FBP, so it turned NAD&#8314; back into NADH and the absorbance went <em>up</em> when it should have gone down. The fix is to run the reduction and the activity assay as separate steps, washing the NaBH<sub>4</sub> out in between.</p>
       </div>
       <div class="card">
         <span class="cardtag">Cause 04</span>
-        <h4>Incubation overran, three times over</h4>
-        <p>Phenylglyoxal was incubated 60 minutes instead of 20, and the CPA incubation was long enough that the report attributes the apparent effect to incubation time rather than to peptidase activity. Over-exposure should deepen inhibition &mdash; that it did not is what makes the result a mechanism question, not a dosing one.</p>
+        <h4>Incubations that ran too long</h4>
+        <p>Phenylglyoxal sat for 60 minutes instead of 20, and the CPA incubation also ran long. Longer exposure should have made inhibition stronger. It didn&rsquo;t, which points to how the inhibitor works rather than how much we added.</p>
       </div>
     </div>
 
@@ -2492,12 +2497,11 @@
     </div>
   </div>
 </section>
-<section id="additional">
+<section id="bioc3300">
   <div class="wrap">
-    <span class="sectnum">Additional Laboratory and Outreach Work</span>
-    <h2>Three More Projects, in Brief</h2>
-    <figure class="storyv"><video class="sv" controls muted playsinline preload="metadata" poster="motion/story-more-poster.jpg" src="motion/story-more.mp4"></video><figcaption>Video walkthrough (60 s): a clinical diagnosis and wheat nucleic acid extraction.</figcaption></figure>
-    <p class="lede">A clinical diagnostic case study, a plant molecular biology project, and the science-communication programme. Each is summarised here rather than given its own deep dive; the backing documents are listed with each.</p>
+    <span class="sectnum">BIOC 3300 &middot; Clinical Biochemistry</span>
+    <h2>One Sample, Six Tests, One Diagnosis</h2>
+    <figure class="storyv"><video class="sv" controls muted playsinline preload="metadata" poster="motion/story-3300-poster.jpg" src="motion/story-3300.mp4"></video><figcaption>Video walkthrough (49 s): a patient urine panel, my Bradford protein assay, and the diagnosis.</figcaption></figure>
 
     <!-- ---- 3300 ---- -->
     <article class="brief">
@@ -2594,6 +2598,14 @@
         </div>
       </div>
     </article>
+  </div>
+</section>
+
+<section id="bioc3400">
+  <div class="wrap">
+    <span class="sectnum">BIOC 3400 &middot; Wheat Genome</span>
+    <h2>Three Nucleic Acids Out of One Tissue</h2>
+    <figure class="storyv"><video class="sv" controls muted playsinline preload="metadata" poster="motion/story-3400-poster.jpg" src="motion/story-3400.mp4"></video><figcaption>Video walkthrough (50 s): separating DNA and two kinds of RNA, reading purity, and the PCR that failed.</figcaption></figure>
 
     <!-- ---- 3400 ---- -->
     <article class="brief">
@@ -2690,6 +2702,13 @@
         </div>
       </div>
     </article>
+  </div>
+</section>
+
+<section id="dsslp">
+  <div class="wrap">
+    <span class="sectnum">DSSLP &middot; Science Communication</span>
+    <h2>Science Communication, Founding Cohort</h2>
 
     <!-- ---- DSSLP ---- -->
     <article class="brief">
@@ -3038,8 +3057,8 @@
 </div>
 <script>
 (function(){
-  var G={"work": ["drumlin"], "davey": ["brief", "scope", "construct", "pipeline", "results", "problems"], "ewart": ["ewart"], "aldolase": ["aldolase"], "additional": ["additional"]};
-  var T={"work": "Work experience — regulated environments", "davey": "Davey Lab — synthetic promoter engineering", "ewart": "Ewart Lab — antifreeze proteins", "aldolase": "BIOC 3700 — protein purification and enzyme kinetics", "additional": "Additional laboratory and outreach work"};
+  var G={"work": ["drumlin"], "davey": ["brief", "scope", "construct", "pipeline", "results", "problems"], "ewart": ["ewart"], "aldolase": ["aldolase"], "bioc3300": ["bioc3300"], "bioc3400": ["bioc3400"], "dsslp": ["dsslp"]};
+  var T={"work": "Work experience — regulated environments", "davey": "Davey Lab — synthetic promoter engineering", "ewart": "Ewart Lab — antifreeze proteins", "aldolase": "BIOC 3700 — protein purification and enzyme kinetics", "bioc3300": "BIOC 3300 — clinical biochemistry", "bioc3400": "BIOC 3400 — wheat genome", "dsslp": "DSSLP — science communication"};
   var store=document.getElementById('pstore'),
       pm=document.getElementById('pm'), body=document.getElementById('pmbody'),
       ttl=document.getElementById('pmtitle');
@@ -3226,7 +3245,7 @@
     davey:{c:'#fb7a1e',k:'Davey Lab · nucleus',t:'DNA that decides how much protein gets made',p:'Built a synthetic promoter library: operators at three positions, spliced to a fluorescent reporter by PCR and cloned into a plasmid.',ch:['PCR & SOE-PCR','Cloning','Electroporation','4.0×10⁹ CFU/µg']},
     ewart:{c:'#0a9fd8',k:'Ewart Lab · ribosome & protein',t:'A protein that stops ice from growing',p:'Purified winter flounder antifreeze protein by chromatography and found it in fractions by how ice crystals changed shape.',ch:['Chromatography','SDS-PAGE','ELISA','Ice micrographs']},
     aldolase:{c:'#f72585',k:'BIOC 3700 · cytoplasm',t:'The glycolysis enzyme I purified',p:'Purified aldolase from rabbit muscle, then ran six kinetic experiments against five inhibitors. First author on both reports.',ch:['Salt fractionation','Dialysis','Enzyme kinetics','Inhibition']},
-    additional:{c:'#2fb344',k:'More labs · nucleic acids & diagnostics',t:'From wheat RNA to a patient diagnosis',p:'Extracted DNA and RNA from wheat germ and read their purity, and worked up a clinical urine panel to a diagnosis.',ch:['Phenol extraction','A260/A280','Bradford','Clinical panel']},
+    bioc3400:{c:'#2fb344',k:'BIOC 3400 · nucleic acids',t:'Three nucleic acids out of one tissue',p:'Extracted DNA and two kinds of RNA from wheat germ, read their purity, and worked out why the PCR failed using its control.',ch:['Phenol extraction','PEG precipitation','A260 ratios','Troubleshooting']},
     work:{c:'#06b6a4',k:'Work · plasma & records',t:'Human plasma, handled to GMP',p:'Processed and registered plasma in an ISO 9001 and GMP lab with full chain of custody, then coordinated clinical records in an ophthalmology clinic.',ch:['GMP / GDP','ISO 9001','SOP review','EMR']}
   };
   var panel=document.getElementById('cellpanel'); if(!panel) return;
