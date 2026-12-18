@@ -4,7 +4,7 @@ A single-page research portfolio covering work in regulated laboratory
 environments and five university laboratory projects in biochemistry and
 molecular biology.
 
-**Live site:** https://jennyho1505-jhh.github.io/jennyhoportfolio/
+**Live site:** https://jennyho1505-jhh.github.io/portfolio/
 
 ## Contents
 
