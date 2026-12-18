@@ -648,6 +648,17 @@
   @media (max-width:640px){.pos{grid-template-columns:1fr}}
   @media (max-width:760px){.cvrow{grid-template-columns:1fr}}
 
+  /* soft colour washes across the whole portfolio (light mode only) */
+  @media not (prefers-color-scheme: dark){
+    body{background:linear-gradient(180deg,#f3f7ff 0%,#fdf3f8 35%,#f2fbf7 70%,#fff8ec 100%) fixed}
+    #how{--tone2:#4cc9f0} #figures{--tone2:#f9b915} #cell{--tone2:#4cc9f0} #motion{--tone2:#f72585}
+    #experience{--tone2:#2f6bff} #skills{--tone2:#f72585} #credentials{--tone2:#4cc9f0} #next{--tone2:#7209b7} #refs{--tone2:#06b6a4}
+    #drumlin{--tone2:#4cc9f0} #ewart{--tone2:#7209b7} #aldolase{--tone2:#fb7a1e} #bioc3300,#bioc3400{--tone2:#f9b915} #dsslp{--tone2:#2f6bff}
+    #brief,#scope,#construct,#pipeline,#results,#problems{--tone:var(--c-orange);--tone2:#f9b915}
+    main section,section:nth-of-type(even),.pmbody section{background:linear-gradient(150deg,color-mix(in srgb,var(--tone) 10%,#fff) 0%,color-mix(in srgb,var(--tone2,var(--c-yellow)) 8%,#fff) 100%)!important}
+    .pmsheet{background:linear-gradient(180deg,#f7f9ff,#fff7fb)}
+  }
+
   /* darker, easier-to-read coloured labels on light backgrounds */
   @media not (prefers-color-scheme: dark){
     .cardtag,.figopen{color:color-mix(in srgb,var(--tone) 62%,#000)!important}
