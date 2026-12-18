@@ -10,9 +10,9 @@
     --paper:#f7f5f1;
     --surface-1:#ffffff;
     --surface-2:#fbfaf8;
-    --ink:#161513;
-    --ink-2:#5c5a55;
-    --ink-3:#8b8880;
+    --ink:#0f0e0c;
+    --ink-2:#33312d;
+    --ink-3:#57544e;
     --rule:#e3dfd8;
     --rule-strong:#c9c4ba;
     --accent:#1b64be;
@@ -32,9 +32,9 @@
       --paper:#0d0d0c;
       --surface-1:#191919;
       --surface-2:#141413;
-      --ink:#efefef;
-      --ink-2:#a8a5a0;
-      --ink-3:#7d7a75;
+      --ink:#f6f6f6;
+      --ink-2:#d2cfca;
+      --ink-3:#aaa7a1;
       --rule:#2c2b29;
       --rule-strong:#413f3c;
       --accent:#6aabf1;
@@ -608,6 +608,11 @@
   .storyv video{display:block;width:100%;aspect-ratio:1200/750;height:auto}
   .storyv figcaption{font-size:13.5px;color:var(--ink-2);padding:10px 16px;background:var(--surface-1);border-top:4px solid var(--tone)}
   .watchbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tone)}
+  /* darker, easier-to-read coloured labels on light backgrounds */
+  @media not (prefers-color-scheme: dark){
+    .cardtag,.figopen{color:color-mix(in srgb,var(--tone) 62%,#000)!important}
+    .motcard .ml,.motcard .mo,.watchbtn{color:color-mix(in srgb,var(--tone) 62%,#000)}
+  }
 </style>
 </head>
 <body>
