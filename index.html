@@ -266,6 +266,11 @@
   .figlab{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
   .figttl{display:block;font-size:15.6px;font-weight:600;color:var(--ink);line-height:1.35;margin-bottom:7px}
   .figdesc{display:block;font-size:14px;line-height:1.58;color:var(--ink-2)}
+  /* equal figure cards: same picture frame, link pinned to the bottom */
+  .figcard{display:flex;flex-direction:column;height:100%}
+  .figcard img{aspect-ratio:16/9;height:auto;object-fit:contain;background:#fff;padding:10px;box-sizing:border-box}
+  .figmeta{flex:1 1 auto;display:flex;flex-direction:column}
+  .figmeta .figopen{margin-top:auto;padding-top:12px}
   .figopen{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:12px}
   .figcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -435,6 +440,9 @@
 
   /* ---------- skills ---------- */
   .skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;margin-top:26px}
+  /* a lone box on the last row sits in the middle column */
+  #skills .wrap,#credentials .wrap{container-type:inline-size}
+  @container (min-width:827px){.skillgrid > :last-child:nth-child(3n+1){grid-column:2}}
   .skillcol{background:var(--surface-1);border:1px solid var(--rule);border-radius:9px;padding:20px}
   .skillcol h4{margin:0 0 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
   .skillcol ul{margin:0;padding:0;list-style:none}
