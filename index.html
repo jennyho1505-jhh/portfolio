@@ -501,6 +501,9 @@
   .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px color-mix(in srgb,var(--tone) 22%,transparent)}
   .cardtag{color:var(--tone)!important}
   #how .card:nth-child(1){--tone:var(--c-blue)} #how .card:nth-child(2){--tone:var(--c-pink)} #how .card:nth-child(3){--tone:var(--c-teal)}
+  #how .card h4{text-transform:uppercase;letter-spacing:.04em;font-size:1rem;color:color-mix(in srgb,var(--tone) 80%,#000)}
+  #how .card p{color:#000}
+  @media (prefers-color-scheme: dark){#how .card h4{color:var(--tone)} #how .card p{color:var(--ink)}}
   section:nth-of-type(even){background:color-mix(in srgb,var(--tone) 4%,var(--paper))}
 
   .figcard{border-top:5px solid var(--tone)!important}
@@ -677,18 +680,18 @@
     <div class="cards">
       <div class="card">
         <span class="cardtag">01</span>
-        <h4>Write down what happened, not what should have</h4>
-        <p>A sample was destroyed in a lab accident and the yield halved; the report says so. An assay consumed the very molecule it was measuring; the report says that too. Every number in this portfolio can be opened and checked against the page it came from.</p>
+        <h4>Write down what really happened</h4>
+        <p>A sample got destroyed in a lab accident and the yield dropped by half, so the report says that. Every number on this site links back to the page it came from.</p>
       </div>
       <div class="card">
         <span class="cardtag">02</span>
         <h4>Chase a strange result to its cause</h4>
-        <p>When three inhibitors moved the kinetics the wrong way, the answer wasn&rsquo;t to quietly refit the curve &mdash; it was a wrong substrate concentration, a reagent added in the wrong order, and an incubation run three times too long. Each one got named and each one got a fix.</p>
+        <p>Three inhibitors moved the kinetics the wrong way. Instead of refitting the curve, I traced it to a wrong substrate concentration, a reagent added out of order and an incubation that ran too long, then fixed each one.</p>
       </div>
       <div class="card">
         <span class="cardtag">03</span>
-        <h4>Measure the thing that matters, not the thing that&rsquo;s easy</h4>
-        <p>Ranking repressors by how much protein they make picks the wrong ones. Ranking them by how far they swing between off and on picks the switches. Same data, opposite answer &mdash; the metric is the decision.</p>
+        <h4>Measure what matters</h4>
+        <p>Ranking repressors by how much protein they made picked the wrong ones. Ranking them by how well they switch on and off picked the right ones. Same data, different answer.</p>
       </div>
     </div>
   </div>
