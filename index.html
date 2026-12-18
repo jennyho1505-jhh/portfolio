@@ -511,6 +511,11 @@
   #how .card:nth-child(1){--tone:var(--c-blue)} #how .card:nth-child(2){--tone:var(--c-pink)} #how .card:nth-child(3){--tone:var(--c-teal)}
   #how .card h4{text-transform:uppercase;letter-spacing:.04em;font-size:1rem;color:color-mix(in srgb,var(--tone) 80%,#000)}
   #how .card p{color:#000}
+  #next .card:nth-child(1){--tone:var(--c-pink)} #next .card:nth-child(2){--tone:var(--c-violet)} #next .card:nth-child(3){--tone:var(--c-orange)}
+  #next .card h4,#next .callout strong{text-transform:uppercase;letter-spacing:.04em;font-size:1rem;color:color-mix(in srgb,var(--tone) 80%,#000)}
+  #next .callout strong{display:block;margin-bottom:6px;color:color-mix(in srgb,var(--c-blue) 70%,#000)}
+  #next .card p,#next .callout p,#next .lede{color:#000}
+  @media (prefers-color-scheme: dark){#next .card h4{color:var(--tone)} #next .callout strong{color:var(--c-blue)} #next .card p,#next .callout p,#next .lede{color:var(--ink)}}
   @media (prefers-color-scheme: dark){#how .card h4{color:var(--tone)} #how .card p{color:var(--ink)}}
   section:nth-of-type(even){background:color-mix(in srgb,var(--tone) 4%,var(--paper))}
 
@@ -1360,28 +1365,28 @@
   <div class="wrap">
     <span class="sectnum">06 &mdash; Where This Goes Next</span>
     <h2>What I Want to Do More Of</h2>
-    <p class="lede">The move from university benches into a regulated plasma operation wasn&rsquo;t a change of subject. It was the same work with consequences attached &mdash; and it&rsquo;s the direction I want to keep going in.</p>
+    <p class="lede">Going from university labs to a regulated plasma lab didn&rsquo;t feel like switching fields. It was the same careful work, except now real samples and real customers depended on it. That&rsquo;s the direction I want to keep going.</p>
 
     <div class="cards">
       <div class="card">
         <span class="cardtag">Next</span>
-        <h4>Analytical development and method QC</h4>
-        <p>The through-line of every project here is a measurement someone has to be able to trust: a purity ratio, a standard curve, a fold-purification number, a chain-of-custody record. I want to be the person who decides whether a method is sound before anyone builds on it.</p>
+        <h4>Method development and QC</h4>
+        <p>In every project I&rsquo;ve done, someone had to trust a number I produced, whether it was a purity ratio, a standard curve or a sample record. I want to be the person who checks a method is solid before anyone builds on it.</p>
       </div>
       <div class="card">
         <span class="cardtag">Next</span>
-        <h4>Quality systems in diagnostics and biologics</h4>
-        <p>ISO 9001, GMP and GDP record review at Drumlin taught me what an auditable result actually costs. I&rsquo;d rather work where that cost is taken seriously &mdash; diagnostics, plasma products, biologics manufacturing &mdash; than where documentation is a formality.</p>
+        <h4>Quality in diagnostics and biologics</h4>
+        <p>Reviewing records against ISO 9001, GMP and GDP at Drumlin showed me how much work goes into a result you can audit. I want to keep doing that in diagnostics, plasma products or biologics manufacturing.</p>
       </div>
       <div class="card">
-        <span class="cardtag">Open question</span>
-        <h4>What I&rsquo;d still like to learn</h4>
-        <p>Sequence verification and fluorometric quantification, both of which my own reports flag as the gaps that would have made results firmer. Mass spectrometry for identity confirmation. And enough statistics to argue properly about whether a difference is real.</p>
+        <span class="cardtag">Still learning</span>
+        <h4>What I want to learn next</h4>
+        <p>Sequence verification and fluorometric quantification, because my own reports said they would have made my results stronger. Mass spectrometry for confirming a protein&rsquo;s identity, and more statistics so I can tell when a difference is real.</p>
       </div>
     </div>
 
     <div class="callout">
-      <p><strong>What I&rsquo;d want to be judged on.</strong> Not the cleanest gel in this portfolio. The aldolase project, where five of six experiments disagreed with the textbook and every disagreement got traced to a specific thing we did wrong &mdash; wrong substrate concentration, wrong reagent order, wrong incubation time &mdash; and each one got a proposed fix. That is the work I want more of, and it is the reason the failures are in here rather than edited out.</p>
+      <p><strong>What I&rsquo;m proudest of</strong> It isn&rsquo;t my cleanest gel. It&rsquo;s the aldolase project, where five of six experiments didn&rsquo;t match the textbook. I traced each one to something specific we did wrong, like the substrate concentration, the order we added a reagent or how long we incubated, and suggested a fix for each. That&rsquo;s why I left the failures in this portfolio instead of cutting them out.</p>
     </div>
   </div>
 </section>
