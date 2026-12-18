@@ -619,6 +619,26 @@
   .storyv video{display:block;width:100%;aspect-ratio:1200/750;height:auto}
   .storyv figcaption{font-size:13.5px;color:var(--ink-2);padding:10px 16px;background:var(--surface-1);border-top:4px solid var(--tone)}
   .watchbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tone)}
+  /* bigger dates and text in experience and résumé entries */
+  .pos{grid-template-columns:185px 1fr}
+  .pos .when{font-size:14px;color:var(--ink-2);font-weight:500}
+  .pos .when b{font-size:14.5px;font-weight:700;letter-spacing:.06em;margin-bottom:6px}
+  .pos h3{font-size:1.45rem}
+  .pos .where{font-size:16.5px;color:var(--ink);font-weight:600}
+  .pos p.plain{font-size:17.5px;line-height:1.6}
+  .pos p.sum{font-size:16.5px}
+  .pos ul.sumlist li{font-size:17px;color:var(--ink)}
+  .pos ul.sumlist li b{font-weight:700}
+  .pos ul.taglist li{font-size:13px;color:var(--ink)}
+  .pos a.jump{font-size:13px;font-weight:600}
+  .cvrow{grid-template-columns:175px 1fr}
+  .cvrow .cvwhen{font-size:14px;font-weight:700;color:var(--ink-2)}
+  .cvrow h4{font-size:18.5px;font-weight:700}
+  .cvrow .cvsub{font-size:13px}
+  .cvrow li{font-size:16.5px;color:var(--ink)}
+  @media (max-width:640px){.pos{grid-template-columns:1fr}}
+  @media (max-width:760px){.cvrow{grid-template-columns:1fr}}
+
   /* darker, easier-to-read coloured labels on light backgrounds */
   @media not (prefers-color-scheme: dark){
     .cardtag,.figopen{color:color-mix(in srgb,var(--tone) 62%,#000)!important}
