@@ -318,6 +318,19 @@
   .pos a.jump{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;display:inline-block;margin-top:15px;border:1px solid var(--rule);border-radius:7px;padding:7px 12px;background:var(--surface-1)}
   .pos a.jump:hover{text-decoration:none;border-color:var(--accent);background:var(--accent-soft)}
 
+  /* ---------- back to top ---------- */
+  #totop{position:fixed;right:22px;bottom:22px;z-index:95;width:50px;height:50px;border-radius:50%;border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    background:linear-gradient(135deg,var(--c-blue),var(--c-violet) 55%,var(--c-pink));
+    box-shadow:0 8px 26px rgba(47,107,255,.35);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;
+    transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+  #totop.show{opacity:1;transform:none;pointer-events:auto}
+  #totop:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(247,37,133,.4)}
+  #totop:focus-visible{outline:3px solid var(--c-yellow);outline-offset:3px}
+  #totop svg{width:22px;height:22px}
+  @media (max-width:720px){#totop{right:auto;left:16px;bottom:16px;width:46px;height:46px}}
+  @media (prefers-reduced-motion:reduce){#totop{transition:opacity .2s}}
+
   /* ---------- evidence viewer ---------- */
   .evthumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:11px}
   .evthumb{display:block;border:1px solid var(--rule);border-radius:7px;overflow:hidden;background:var(--surface-1);cursor:zoom-in;padding:0;width:132px;flex:none;text-align:left}
@@ -515,7 +528,7 @@
 
   /* project sheet: open animation + coloured bar */
   #pm.open .pmsheet{animation:sheetIn .6s cubic-bezier(.2,.8,.2,1)}
-  @keyframes sheetIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes sheetIn{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
   .pmbar{border-bottom:none!important;position:relative}
   .pmbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--pmtone,var(--rainbow))}
   #pm[data-p=ewart]{--pmtone:linear-gradient(90deg,#4cc9f0,#0a9fd8,#ff9f1c)}
@@ -635,7 +648,7 @@
   <g class="fl2"><circle cx="60" cy="330" r="22" fill="#2fb344" opacity=".8"/><circle cx="96" cy="356" r="12" fill="#f72585" opacity=".8"/><circle cx="40" cy="380" r="9" fill="#4cc9f0"/></g>
 </svg>
   <div class="wrap">
-    <p class="eyebrow">Jenny Ho &middot; Biochemistry &amp; molecular biology &middot; Halifax, NS</p>
+    <p class="eyebrow">Jenny Ho &middot; Biochemistry &amp; Molecular Biology</p>
     <h1>A result you can&rsquo;t trace <span class="hl">isn&rsquo;t a result.</span></h1>
     <p class="standfirst">Five of the six inhibition experiments in my third-year project contradicted the model they were meant to confirm. The PCR in my wheat project failed outright &mdash; including the control. Both are in here, with the reports attached, because in each case the useful output was knowing <em>why</em>. That habit is now the job: processing and documenting human plasma under an ISO 9001 quality system, then coordinating clinical records for two ophthalmologists.</p>
     <dl class="idblock">
@@ -774,7 +787,7 @@
           <circle cx="300" cy="225" r="80" fill="url(#nuc)" stroke="#b69cf2" stroke-width="3"/>
           <path d="M240,205 C260,185 280,245 300,225 S340,185 360,225" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round" stroke-dasharray="160" stroke-dashoffset="160"><animate attributeName="stroke-dashoffset" values="160;0;0;160" dur="5s" repeatCount="indefinite"/></path>
           <path d="M240,245 C260,265 280,205 300,225 S340,265 360,225" fill="none" stroke="#06d6a0" stroke-width="5" stroke-linecap="round" stroke-dasharray="160" stroke-dashoffset="160"><animate attributeName="stroke-dashoffset" values="160;0;0;160" dur="5s" begin=".3s" repeatCount="indefinite"/></path>
-          <rect class="tagbg" x="236" y="122" width="128" height="28" rx="14" fill="#fb7a1e"/><text x="300" y="141" text-anchor="middle" fill="#fff">DNA &amp; promoters</text>
+          <rect class="tagbg" x="226" y="122" width="148" height="28" rx="14" fill="#fb7a1e"/><text x="300" y="141" text-anchor="middle" fill="#fff">DNA &amp; Promoters</text>
         </g>
         <!-- ribosome + protein chain -> ewart -->
         <g class="hot" tabindex="0" data-k="ewart" aria-label="Ribosome: making and folding protein">
@@ -787,7 +800,7 @@
             <circle cx="496" cy="126" r="6"><animate attributeName="r" values="0;0;0;6;6" dur="3s" repeatCount="indefinite"/></circle>
             <circle cx="508" cy="134" r="6"><animate attributeName="r" values="0;0;0;0;6;6" dur="3s" repeatCount="indefinite"/></circle>
           </g>
-          <rect class="tagbg" x="420" y="86" width="140" height="28" rx="14" fill="#0a9fd8"/><text x="490" y="105" text-anchor="middle" fill="#fff">Protein &amp; folding</text>
+          <rect class="tagbg" x="412" y="86" width="156" height="28" rx="14" fill="#0a9fd8"/><text x="490" y="105" text-anchor="middle" fill="#fff">Proteins &amp; Folding</text>
         </g>
         <!-- glycolysis -> aldolase -->
         <g class="hot" tabindex="0" data-k="aldolase" aria-label="Cytoplasm: glycolysis and aldolase">
@@ -800,11 +813,11 @@
           <rect class="tagbg" x="410" y="398" width="124" height="28" rx="14" fill="#f72585"/><text x="472" y="417" text-anchor="middle" fill="#fff">Glycolysis</text>
         </g>
         <!-- vesicle: diagnostics -> additional -->
-        <g class="hot" tabindex="0" data-k="additional" aria-label="Nucleic acids and diagnostics">
+        <g class="hot" tabindex="0" data-k="additional" aria-label="Nucleic Acids and diagnostics">
           <circle class="ring" cx="235" cy="360" r="50" stroke="#2fb344"/>
           <circle cx="235" cy="360" r="38" fill="#c7f0d2" stroke="#86d39a" stroke-width="3"/>
           <path d="M215,360 q10,-14 20,0 t20,0" fill="none" stroke="#2d6a4f" stroke-width="4" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="2s" repeatCount="indefinite"/></path>
-          <rect class="tagbg" x="170" y="410" width="132" height="28" rx="14" fill="#2fb344"/><text x="236" y="429" text-anchor="middle" fill="#fff">Nucleic acids</text>
+          <rect class="tagbg" x="170" y="410" width="132" height="28" rx="14" fill="#2fb344"/><text x="236" y="429" text-anchor="middle" fill="#fff">Nucleic Acids</text>
         </g>
         <!-- outside: plasma -> work -->
         <g class="hot" tabindex="0" data-k="work" aria-label="Plasma samples and records">
@@ -2996,7 +3009,7 @@
   }
   function show(proj){
     if(!G[proj]) return;
-    if(open===proj){ return; }
+    if(open===proj){ toTop(); return; }
     putBack();
     open=proj;
     G[proj].forEach(function(id){
@@ -3004,11 +3017,17 @@
       if(el) body.appendChild(el);
     });
     ttl.textContent=T[proj]||'';
-    body.scrollTop=0;
     pm.classList.add('open');
     document.body.classList.add('pmopen');
     if(location.hash!=='#'+proj){ history.replaceState(null,'','#'+proj); }
-    document.getElementById('pmclose').focus();
+    document.getElementById('pmclose').focus({preventScroll:true});
+    toTop();
+  }
+  // every project opens at its very top
+  function toTop(){
+    body.style.scrollBehavior='auto';
+    body.scrollTop=0;
+    requestAnimationFrame(function(){ body.scrollTop=0; requestAnimationFrame(function(){ body.scrollTop=0; body.style.scrollBehavior=''; }); });
   }
   function close(){
     pm.classList.remove('open');
@@ -3184,6 +3203,29 @@
     new MutationObserver(function(){ var o=ask.classList.contains('open');
       if(o&&!was){ ask.classList.add('typingnow'); setTimeout(function(){ask.classList.remove('typingnow')},1100); }
       was=o; }).observe(ask,{attributes:true,attributeFilter:['class']}); }
+})();
+</script>
+<button type="button" id="totop" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+<script>
+(function(){
+  var btn=document.getElementById('totop'), pm=document.getElementById('pm'), pb=document.getElementById('pmbody');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function inPanel(){ return pm&&pm.classList.contains('open'); }
+  function update(){
+    var y=inPanel()?pb.scrollTop:(window.scrollY||document.documentElement.scrollTop);
+    btn.classList.toggle('show', y>500);
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  if(pb) pb.addEventListener('scroll',update,{passive:true});
+  if(pm) new MutationObserver(update).observe(pm,{attributes:true,attributeFilter:['class']});
+  btn.addEventListener('click',function(){
+    var how=reduce?'auto':'smooth';
+    if(inPanel()) pb.scrollTo({top:0,behavior:how});
+    else window.scrollTo({top:0,behavior:how});
+  });
+  update();
 })();
 </script>
 </body>
